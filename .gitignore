@@ -1,0 +1,14 @@
+.qa_deps/
+node_modules/
+qa/**/raw/
+respaldo.log
+desktop.ini
+*.gdoc
+*.gsheet
+*.gslides
+.DS_Store
+_orig/
+*_v1
+*_v1.*
+qa_harness_playwright.py
+PROMPT_Codex_rumbos.md
