@@ -1,5 +1,28 @@
 # Cambios de Sala del Oleaje 3D
 
+## Etapa J · Física, ambiente y sensación de juego
+
+- La física responde a las opciones de forma coherente:
+  - **Laguna del Final.** Las olas viajan hacia la dirección del viento más 180°, igual que el mar y la pileta. Antes giraban 90°. Suma un tren de mar de fondo con su propia dirección y período. Junto a la rompiente de Caro las olas llegan refractadas, paralelas a la playa.
+  - **Flotadores.** La boya de Walter, el barquito de la sala «Olas de todas partes» y el bote de Claudia se inclinan con la superficie del agua. Antes lo hacían hacia el lado contrario.
+  - **Bandera de Sergio.** Flamea a favor del viento y cuelga cuando el viento afloja.
+  - **Cambios rápidos de controles.** El mar, la pileta y el canal ya no saltan: cada cambio espera a que termine la mezcla en curso.
+  - **Mar de fondo.** Cambiar sólo su dirección ya actualiza el mar.
+  - **Sin saltos.** El bote de Inicio, la paleta del canal y la pecera ya no saltan al cambiar el período o la altura.
+  - **Boya del canal.** Ya no queda en el aire.
+  - **Espuma del canal.** Crece con el viento.
+- La ola de Caro usa el material toon del resto del museo, con espuma en manchas limpias. Su altura y su labio siguen la altura significativa del mar. Su ritmo sigue el período pico.
+- La espuma de los pilotes son manchas que nacen junto a cada pilote y derivan con el oleaje. Las salpicaduras también son manchas de espuma, no aros.
+- Hay mejillones y percebes en algunos pilotes. De vez en cuando un cangrejo trepa un pilote, una ballena asoma el lomo, sopla y muestra la cola, y un pelícano planea bajo y a veces se zambulle. Aparecen en mar abierto, nunca detrás de una sala ni durante el tutorial, un panel abierto o un cambio de rumbo.
+- El logo de PlayaConCiencia pasa a la esquina inferior derecha. «by Anarcomedia» queda a la izquierda.
+- **Globo del guía.** Busca un lugar libre sin tapar pines, HUD ni panel. Tiene cola hacia el guía y líneas balanceadas. En móvil se acomoda sobre la barra de salas cuando el guía queda fuera de cuadro.
+- **Pines.** Sólo late con fuerza el pin sugerido. Los pines del reloj, la repisa, las barras, el faro y el póster ya no tapan carteles ni piezas.
+- **Barra de salas.** En móvil las flechas quedan fijas en los extremos.
+- **Inicio.** El anillo de Sergio se distingue sobre la alfombra.
+- **Cambio de rumbo.** Al cambiar de rumbo, el guía dice su propia frase y ya no repite el aviso.
+- **Rendimiento.** El mar precalcula la parte espacial de cada componente de ola y da el mismo resultado con muchas menos operaciones por cuadro. A 1366 × 800 en Chromium, la Sala 01 pasa de 49 a 60 fps y el Final, de 42 a 55 fps.
+- **Laguna del Final.** El fondo de agua queda sobre la arena y las trincheras son más planas que las crestas, así que la arena ya no se ve a través del agua.
+
 ## Etapa I · Contactos, ola de Caro y cambio de rumbo
 
 - La rosa de los vientos de la sala «Olas de todas partes» ya no atraviesa el tanque. El tanque retrocede medio metro y la brújula, al 80 %, queda en la esquina delantera con piso libre entre ambos. El guía tampoco roza la base de piedra.

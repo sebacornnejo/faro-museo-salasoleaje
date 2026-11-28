@@ -3,13 +3,13 @@
 </p>
 <p align="center">
   <a href="https://playaconciencia.ar/"><img src="docs/img/playaconciencia-64.png" alt="PlayaConCiencia" height="32"></a>
-  &nbsp;&nbsp;by&nbsp;&nbsp;
-  <img src="docs/img/Avatar1_54px.png" alt="Anarcomedia" height="32">
+  &nbsp;&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;&nbsp;
+  Sala del Oleaje by&nbsp;&nbsp;<img src="docs/img/Avatar1_54px.png" alt="Anarcomedia" height="32">
 </p>
 
 # Sala del Oleaje 3D
 
-Un faro-museo interactivo del proyecto PlayaConCiencia. Recorre el muelle con Walter, Claudia, Caro o Sergio para experimentar cómo se forman las olas, cómo se miden y qué revelan sobre el mar. Cada sala propone piezas para explorar y una forma de ganar un sello para tu pasaporte.
+Un faro-museo interactivo del proyecto PlayaConCiencia. Recorre el muelle con Walter, Claudia, Caro o Sergio para experimentar cómo se forman las olas, cómo se miden y qué revelan sobre el mar. Cada sala propone piezas para explorar y una forma de ganar un sello para tu pasaporte. Con suerte verás pasar gaviotas, un pelícano o el lomo de una ballena.
 
 ## Elige tu rumbo
 
@@ -43,4 +43,4 @@ La versión actual usa conexión a internet para cargar React, ReactDOM, Babel, 
 
 ## Créditos
 
-Proyecto [PlayaConCiencia](https://playaconciencia.ar/) · by Anarcomedia. El recorrido toma como base la infografía «Understanding a Sea State» (Coastal Sediment Transport). Los datos de las salas son simulados con espectros JONSWAP.
+Proyecto [PlayaConCiencia](https://playaconciencia.ar/). Sala del Oleaje by Anarcomedia. El recorrido toma como base la infografía «Understanding a Sea State» (Coastal Sediment Transport). Los datos de las salas son simulados con espectros JONSWAP.

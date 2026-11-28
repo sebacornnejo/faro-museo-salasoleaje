@@ -239,3 +239,64 @@ Dos agentes revisaron el trabajo por separado. Uno evaluó la sensación de jueg
   - la altura de la espuma no seguía la transición del oleaje;
   - la inclinación no entraba en la instantánea;
   - la ola hacía asignaciones en cada cuadro.
+
+## Etapa J · Física, ambiente y sensación de juego
+
+Esta etapa responde a un pedido explícito: revisar si la física responde a las opciones y pulir la sensación de juego sin alterar la estética. En cada ronda trabajaron dos agentes por separado sobre una copia congelada. Uno auditó la física con pruebas medidas en el navegador; el otro recorrió las salas, las vistas móviles y los finales como revisor de sensación de juego. Una segunda ronda revisó el código nuevo y la experiencia resultante.
+
+### Física
+
+| Hallazgo | Medición antes | Después |
+|---|---|---|
+| Laguna del Final girada 90° respecto del mar | Para thW 0/90/190/270 viajaba hacia 86/184/287/5° | Viaja hacia thW + 180°, igual que el mar y la pileta. Suma un tren de mar de fondo con su propia dirección. |
+| Boya de Walter y barquito de la pileta inclinados hacia el lado contrario | Error de 25° en pendientes aleatorias | 0,1° |
+| Bote de Claudia con giros en el orden equivocado | Desalineación media de 4,5° | 0,01° |
+| Bandera de Sergio siempre hacia el este | — | Flamea hacia thW + 180° y cuelga con viento flojo |
+| Cambiar sólo la dirección del mar de fondo no movía el mar | El mar de fondo seguía viajando hacia 47–53° | Viaja hacia 277–283° |
+| Saltos al mover controles rápido | Hasta 60 veces el cambio normal entre cuadros | Hasta 2,4 veces. Cada cambio espera a que termine la mezcla en curso. |
+| Bote de Inicio, paleta, pecera y laguna con fase recalculada | Saltos de 14 a 69 veces | Fase acumulada y amplitud suavizada |
+| Boya del canal fuera del agua | Separación de hasta 1,07 | 0,14 como máximo |
+| Espuma del canal que disminuía con más viento | Cubría 2,2 % a 12 m/s y 0,8 % a 30 m/s | El umbral baja con el viento y la espuma aparece de a poco |
+
+La ola de Caro conserva su orientación de cara a la cámara. Con Caro como guía, la laguna muestra las olas refractadas hacia la playa. La altura y el labio de la ola siguen la Hs, y cada rompiente dura un período pico. Las trincheras de la laguna son más planas que las crestas y el fondo de agua queda sobre la arena, así que la arena ya no se ve a través del agua.
+
+### Ambiente y fauna
+
+- La ola de Caro usa el material toon del museo, con espuma en manchas de dos tonos.
+- La espuma de los pilotes son manchas que derivan con el oleaje. Las salpicaduras también son manchas de espuma, no aros.
+- Algunos pilotes tienen mejillones y percebes en la franja que moja el oleaje.
+- Cada tanto aparecen un cangrejo que trepa un pilote, una ballena que asoma, sopla y muestra la cola, y un pelícano pardo que planea bajo y se zambulle. Aparecen en mar abierto: una búsqueda con rayos contra cajas de las salas descarta los puntos tapados o los que caen bajo la cabecera, el HUD o la barra. No aparecen durante el tutorial, con un panel abierto ni durante un cambio de rumbo. La ballena y el pelícano respetan la preferencia de movimiento reducido.
+
+[Ballena, pelícano y cangrejo](after/etapa-j-fauna.jpg) · [Ola de Caro con material toon](after/etapa-j-ola-caro.jpg)
+
+### Sensación de juego
+
+- **Globo del guía.** Elige el lugar libre más cercano a la cabeza del guía, sin tapar pines, la cabecera, el HUD, los créditos ni el panel. Tiene histéresis para no saltar, se ajusta al ancho de sus líneas balanceadas y tiene cola hacia el guía.
+- **Globo en móvil.** Cuando el guía queda fuera de cuadro, el globo se acomoda sobre la barra con el nombre de quien habla. Si no hay lugar, se oculta en vez de quedar bajo el HUD.
+- **Pines.** Sólo late con fuerza el pin sugerido. Los pines del reloj, la repisa, las barras, el faro y el póster dejaron de tapar carteles y piezas.
+- **Barra de salas.** En móvil las flechas quedan fijas en los extremos mientras las salas se desplazan.
+- **Créditos.** El logo de PlayaConCiencia ocupa la esquina inferior derecha, sobre un disco claro. «by Anarcomedia» queda a la izquierda. Los dos son obstáculos para los pines.
+- **Inicio.** El anillo de Sergio se distingue sobre la alfombra.
+- **Cambio de rumbo.** El guía ya no repite el aviso.
+
+[Globo del guía y pines](after/etapa-j-globo-pines.jpg)
+
+### Verificación
+
+| Prueba | Resultado |
+|---|---|
+| Matriz de aserciones en Chromium, con paneles, en 1366 × 800 y 390 × 844 | 452 casos, 0 fallas |
+| La misma matriz en 1920 × 1080, 1024 × 768 y 844 × 390 | 384 casos, 0 fallas |
+| La misma matriz en Brave, en 1366 × 800 y 390 × 844 | 256 casos, 0 fallas |
+| Pruebas de física del agente (direcciones, inclinaciones, saltos, boya, cambios rápidos) | Pasan con las cifras de la tabla |
+| Logo y créditos en cuatro tamaños | Sin choques con la barra ni con los pines. En móvil el crédito se oculta con el panel abierto. |
+| Consola | Sin errores ni advertencias |
+
+Rendimiento en Chromium a 1366 × 800, mediana de tres ventanas de 2,5 s. El mar ahora precalcula la parte espacial de cada componente de ola. La altura que resulta difiere del cálculo anterior en menos de 3·10⁻⁷. Así se compensan los agregados y la experiencia queda más fluida que en la Etapa I:
+
+| Sala | Etapa I | Etapa J | Cambio |
+|---|---:|---:|---:|
+| 01 | 49,0 fps | 60,4 fps (tope de sincronización) | +23 % |
+| Fin con Caro | 41,6 fps | 54,8 fps | +32 % |
+
+El README estrena una portada que incluye los cambios y deja de presentar a PlayaConCiencia como «by Anarcomedia». GitHub Pages sigue desactivado a pedido del autor.

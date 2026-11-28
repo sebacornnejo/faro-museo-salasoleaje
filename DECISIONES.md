@@ -35,6 +35,10 @@ El prompt registra 28,10 m sin mar de fondo para Temporal récord frente a 21,67
 
 La espuma donde los pilotes tocan el agua y las tres gaviotas también aparecen en Alta mar, así que esta vista ya no coincide píxel a píxel con la línea base. Los dos detalles son tenues, no tienen interacción y quedan detrás de las piezas. Si se prefiere conservar la vista original, se desactivan en `animateFx()` sin tocar el resto. [Capturas de la Etapa I](qa/REPORT.md).
 
-## Etapa I · Ritmo de la ola de Caro
+## Etapa J · Ola de Caro y laguna refractada
 
-La rompiente recorre la cresta en 0,6·Tp, acotado entre 4,5 y 9 s, para que se lea en la maqueta. Cada ola rompe en sentido contrario a la anterior. Es una representación estilizada, no una escala física. Conviene confirmar si el texto del Final o del pasaporte debería aclararlo.
+La rompiente de Caro tiene una orientación fija para que la cámara vea la cara de la ola. Cuando Caro es la guía, la laguna muestra las olas refractadas hacia la playa, con las crestas paralelas a la orilla. Con los demás guías, la laguna sigue la dirección del viento y la del mar de fondo. Cada ola tarda un período pico en recorrer la cresta, acotado entre 5 y 13 s. Conviene que el oceanógrafo confirme si esta simplificación es aceptable para el texto del Final.
+
+## Etapa J · Fauna ocasional
+
+La ballena, el pelícano y el cangrejo aparecen cada 30 a 75 s, en mar abierto. No aparecen durante el tutorial, con un panel abierto ni durante un cambio de rumbo. Los mejillones y percebes son fijos en algunos pilotes. Si se prefiere un museo más quieto, se desactivan en `animateFauna()`.
