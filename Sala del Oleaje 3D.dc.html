@@ -913,20 +913,43 @@ class Component extends DCLogic {
     { const g = new THREE.Group(); g.position.set(64, -7, -26); g.userData.ri = 8; S.add(g); const p = new THREE.Group(); g.add(p); this.rooms.push({ g, p, nr: 0 });
       [[-3, -3], [3, -3], [-3, 3], [3, 3]].forEach(q => cyl(p, 0.3, 0.34, 4, M('pilote', 0x9a7452), q[0], -1.8, q[1], 12));
       cyl(p, 5, 5.3, 0.6, M('arena', 0xf1d9a8), 0, 0.2, 0, 64);
-      cyl(p, 3.1, 3.1, 0.12, water(0x5fb3d0, 0.95), -1.1, 0.52, -1.1, 64);
+      const islandGeometry = new THREE.RingGeometry(0, 3.1, 64, 8);
+      islandGeometry.rotateX(-Math.PI / 2);
+      const islandMaterial = water(0x5fb3d0, 0.95);
+      cyl(p, 3.1, 3.1, 0.04, islandMaterial, -1.1, 0.48, -1.1, 64);
+      this.islandWater = add(new THREE.Mesh(islandGeometry, islandMaterial), p, -1.1, 0.58, -1.1);
+      this.islandWater.castShadow = false;
       const foam = add(new THREE.Mesh(new THREE.TorusGeometry(3.1, 0.07, 8, 64), M('blanco', 0xfbf6ee)), p, -1.1, 0.58, -1.1); foam.rotation.x = Math.PI / 2;
       const lec = new THREE.Group(); lec.position.set(-3.6, 0.5, 2.6); p.add(lec); cyl(lec, 0.06, 0.1, 0.9, M('pilote', 0x9a7452), 0, 0.45, 0, 8); const bk = box(lec, 0.6, 0.06, 0.45, M('coral', 0xef7f5f), 0, 0.95, 0); bk.rotation.x = -0.4; box(lec, 0.5, 0.02, 0.36, M('papel', 0xffffff), 0, 0.99, 0.01).rotation.x = -0.4;
       hot(lec, 'Libro de visitas: tu pasaporte', this.touch('8-0', null)); this.chObj['8-0'] = lec;
       const SC = {}, R8 = Component.ROLES;
       { const sg = new THREE.Group(); p.add(sg); const wsh = new THREE.Shape(); [[1.3, 0], [-1.0, 0], [-1.0, 0.15], [-0.35, 0.85], [0.1, 1.28], [0.45, 1.27], [0.7, 1.05], [0.95, 0.6], [1.3, 0.1]].forEach((q, i) => i ? wsh.lineTo(q[0], q[1]) : wsh.moveTo(q[0], q[1])); const wgeo = new THREE.ExtrudeGeometry(wsh, { depth: 4.4, bevelEnabled: false, curveSegments: 8 }); wgeo.rotateY(-Math.PI / 2); wgeo.translate(2.2, 0, 0);
-        const wv = add(new THREE.Mesh(wgeo, new THREE.MeshStandardMaterial({ color: 0x3f9cc4, roughness: 0.25, flatShading: true, name: 'ola-surf' })), sg, -1.1, 0.5, -2.2); const foamS = []; for (let i = 0; i < 9; i++) foamS.push(sph(sg, 0.16, M('blanco', 0xfbf6ee), 0, 0, 0)); const lipF = box(sg, 4.4, 0.08, 0.16, M('blanco', 0xfbf6ee), -1.1, 1.74, -1.6);
+        const wv = add(new THREE.Mesh(wgeo, new THREE.MeshStandardMaterial({ color: 0x3f9cc4, roughness: 0.25, flatShading: true, name: 'ola-surf' })), sg, -1.1, 0.5, -2.2); const foamS = []; for (let i = 0; i < 9; i++) foamS.push(sph(sg, 0.16, M('blanco', 0xfbf6ee), 0, 0, 0)); const lipF = Array.from({ length: 11 }, () => {
+          const lip = box(sg, 0.405, 0.075, 0.16, M('blanco', 0xfbf6ee), 0, 0, 0);
+          lip.castShadow = false;
+          return lip;
+        });
         const rider = new THREE.Group(); sg.add(rider); const bd = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 1.15, 6, 16), M('tabla', 0xf5c451)), rider, 0, 0.05, 0); bd.rotation.z = Math.PI / 2; bd.scale.set(0.25, 1, 1.25); box(bd, 0.3, 1.2, 0.001, M('coral', 0xef7f5f), 0, 0, 0); const fg = mkFig(R8[2], 0.8); fg.position.y = 0.1; fg.rotation.y = -Math.PI / 4; if (fg.userData.carry) fg.userData.carry.visible = false; rider.add(fg); const strk = []; for (let i = 0; i < 6; i++) { const b = box(sg, 0.8, 0.025, 0.025, M('blanco', 0xfbf6ee), 0, 0, 0); b.castShadow = false; strk.push(b); } SC.surf = { g: sg, rider, fig: fg, wv, foamS, lipF, strk }; }
-      { const ng = new THREE.Group(); p.add(ng); const bt = new THREE.Group(); ng.add(bt); box(bt, 1.8, 0.38, 0.75, M('coral', 0xef7f5f), 0, 0.2, 0); box(bt, 1.5, 0.05, 0.6, M('piso', 0xe7c49a), 0, 0.41, 0); cyl(bt, 0.035, 0.035, 2, M('pilote', 0x9a7452), 0.25, 1.4, 0, 8);
-        const sl = new THREE.Shape(); sl.moveTo(0, 0); sl.lineTo(0.8, 0); sl.lineTo(0, 1.5); sl.closePath(); add(new THREE.Mesh(new THREE.ExtrudeGeometry(sl, { depth: 0.02, bevelEnabled: false }), M('blanco', 0xfbf6ee)), bt, 0.28, 0.5, 0);
-        const fg = mkFig(R8[1], 0.62); fg.position.set(-0.45, 0.42, 0); bt.add(fg); SC.nave = { g: ng, boat: bt, fig: fg }; }
+      {
+        const ng = new THREE.Group(); p.add(ng);
+        const bt = new THREE.Group(), hull = this.w6.boat.clone(true);
+        hull.position.set(0, 0, 0); hull.rotation.set(0, 0, 0); hull.scale.setScalar(2.05);
+        bt.add(hull); ng.add(bt);
+        const fg = mkFig(R8[1], 0.62); fg.position.set(-0.45, 0.42, 0); bt.add(fg);
+        const wake = Array.from({ length: 4 }, () => {
+          const ripple = box(ng, 0.55, 0.013, 0.04, M('blanco', 0xfbf6ee), 0, 0, 0);
+          ripple.castShadow = false;
+          return ripple;
+        });
+        SC.nave = { g: ng, boat: bt, fig: fg, wake };
+      }
       { const pg = new THREE.Group(); p.add(pg); const cs = new THREE.Group(); cs.position.set(2.3, 0.5, 2.1); pg.add(cs); const sd = M('castillo', 0xe2bf7e); box(cs, 1.1, 0.35, 1.1, sd, 0, 0.18, 0);
         [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]].forEach(q => { cyl(cs, 0.17, 0.2, 0.6, sd, q[0], 0.3, q[1], 12); cyl(cs, 0, 0.2, 0.25, sd, q[0], 0.72, q[1], 12); }); cyl(cs, 0.25, 0.3, 0.9, sd, 0, 0.45, 0, 14); cyl(cs, 0, 0.3, 0.35, M('coral', 0xef7f5f), 0, 1.07, 0, 14); cyl(cs, 0.015, 0.015, 0.4, M('marino', 0x1f3042), 0, 1.4, 0, 6); box(cs, 0.22, 0.13, 0.01, M('coral', 0xef7f5f), 0.11, 1.52, 0);
-        const fg = mkFig(R8[3], 0.72); fg.position.set(1.2, 0.5, 2.9); pg.add(fg); const fl = new THREE.Group(); fl.position.set(3.6, 0.5, 0.4); pg.add(fl); cyl(fl, 0.04, 0.04, 2.4, M('blanco', 0xfbf6ee), 0, 1.2, 0, 8); const flag = box(fl, 0.7, 0.42, 0.02, M('bandera-verde', 0x3fae8a), 0.37, 2.15, 0); SC.peque = { g: pg, fig: fg, flag }; }
+        const fg = mkFig(R8[3], 0.72); fg.position.set(1.2, 0.5, 2.9); pg.add(fg); const fl = new THREE.Group(); fl.position.set(3.6, 0.5, 0.4); pg.add(fl); cyl(fl, 0.04, 0.04, 2.4, M('blanco', 0xfbf6ee), 0, 1.2, 0, 8); const cloth = new THREE.PlaneGeometry(0.7, 0.42, 12, 4);
+        cloth.translate(0.35, 0, 0);
+        const green = M('bandera-verde', 0x3fae8a).clone(); green.side = THREE.DoubleSide;
+        const flag = add(new THREE.Mesh(cloth, green), fl, 0.02, 2.15, 0);
+        flag.userData.rest = cloth.attributes.position.array.slice(); SC.peque = { g: pg, fig: fg, flag }; }
       { const og = new THREE.Group(); p.add(og); const mv = new THREE.Group(); mv.position.set(-3.2, 0.5, -3.2); og.add(mv); [[-0.6, -0.6], [0.6, -0.6], [-0.6, 0.6], [0.6, 0.6]].forEach(q => cyl(mv, 0.06, 0.07, 2.2, M('pilote', 0x9a7452), q[0], 1.1, q[1], 8)); box(mv, 1.5, 0.12, 1.5, M('piso', 0xe7c49a), 0, 2.25, 0);
         box(mv, 1.5, 0.4, 0.05, M('blanco', 0xfbf6ee), 0, 2.5, -0.72); box(mv, 0.05, 0.4, 1.5, M('blanco', 0xfbf6ee), -0.72, 2.5, 0); const fg = mkFig(R8[0], 0.72); fg.position.set(-0.15, 2.31, -0.15); mv.add(fg); box(fg.userData.arms[1], 0.26, 0.32, 0.03, M('coral', 0xef7f5f), 0.05, -0.45, 0.12); cyl(fg.userData.arms[0], 0.014, 0.014, 0.2, M('marino', 0x1f3042), 0, -0.5, 0.06, 6);
         const tri = new THREE.Group(); tri.position.set(0.4, 2.31, 0.4); mv.add(tri); [0, 2.1, 4.2].forEach(a => { const l = cyl(tri, 0.015, 0.015, 0.7, M('marino', 0x1f3042), Math.sin(a) * 0.12, 0.33, Math.cos(a) * 0.12, 6); l.rotation.set(Math.cos(a) * 0.3, 0, -Math.sin(a) * 0.3); }); const hd = box(tri, 0.22, 0.14, 0.14, M('marino', 0x1f3042), 0, 0.72, 0); hd.rotation.y = Math.PI / 4; const ln = cyl(hd, 0.05, 0.06, 0.18, M('boya', 0xf5c451), 0.14, 0, 0, 12); ln.rotation.z = Math.PI / 2;
@@ -1167,22 +1190,121 @@ class Component extends DCLogic {
     if (act(7) && this.ringG) { let tg = 1.83 + (this.ringExtra || 0); if (s.ch != null) tg = s.ch / 365 * Math.PI * 2 - Math.PI / 2 - Math.atan2(D[2], D[0]); const cur = this.ringG.rotation.y, dl = Math.atan2(Math.sin(tg - cur), Math.cos(tg - cur)); this.ringG.rotation.y = cur + dl * Math.min(1, dt * 3); }
     if (s.open === '2-2' && (this.fz = (this.fz || 0) + 1) % 3 === 0) this.drawZoom();
     if (this.fin && this.rooms[8].nr > 0.02) { const F = this.fin, role = this.role();
-      Object.keys(F).forEach(kk => { const o = F[kk], tg = kk === role ? 1 : 0.001, sc = o.g.scale.x + (tg - o.g.scale.x) * Math.min(1, dt * 5); o.g.scale.setScalar(sc); o.g.visible = sc > 0.01; });
-      if (F.surf.g.visible) { const S2 = F.surf, c = Math.sin(t * 0.8), x = -1.1 + 0.8 * Math.sin(t * 0.2), faceY = sx => sx < 0.95 ? 1.05 - (sx - 0.7) * 1.8 : 0.6 - (sx - 0.95) * 1.43;
-        S2.wv.scale.y = 0.97 + 0.03 * Math.sin(t * 0.6);
-        S2.strk.forEach((st, i) => { const u = ((t * 0.55 + i / 6) % 1), sy = 0.72 + (i % 3) * 0.14, sx = 0.7 + (1.05 - sy) / 1.8; st.position.set(-3.3 + u * 4.4, 0.5 + sy, -2.2 + sx + 0.04); st.scale.x = Math.sin(Math.PI * u) * 0.8 + 0.01; });
-        const sx = 0.8 + 0.05 * c, ry = 0.5 + faceY(sx) + 0.06, rz = -2.2 + sx;
-        S2.foamS.forEach((fo, i) => { if (i < 5) { fo.position.set(-3.0 + i * 0.95 + 0.1 * Math.sin(t * 0.7 + i), 1.72 + 0.05 * Math.abs(Math.sin(t * 1.4 + i)), -1.62); fo.scale.setScalar(0.75 + 0.2 * Math.abs(Math.sin(t + i))); } else { const k2 = i - 5, u = ((t * 1.1 + k2 / 4) % 1); fo.position.set(x + 0.55 + u * 0.8, ry + u * 0.25 - u * u * 0.3, rz + 0.08); fo.scale.setScalar(Math.max(0.01, 0.5 * (1 - u))); } });
-        S2.rider.position.set(x, ry, rz); S2.rider.rotation.set(0.45, 0, 0.1 * Math.cos(t * 0.8)); S2.rider.scale.setScalar(1);
-        this.animFig(S2.fig, t, { i: 2, squash: 0.28 + 0.06 * c }); S2.fig.rotation.x = -0.4; S2.fig.userData.arms[0].rotation.z = -1.05 - 0.1 * c; S2.fig.userData.arms[1].rotation.z = 0.95 + 0.1 * c; S2.fig.rotation.y = -Math.PI / 4 + 0.1 * Math.sin(t * 0.8); }
-      if (F.nave.g.visible) { const a = t * 0.35; F.nave.boat.position.set(-1.1 + Math.cos(a) * 1.6, 0.55 + 0.05 * Math.sin(t * 2), -1.1 + Math.sin(a) * 1.6); F.nave.boat.rotation.set(0.08 * Math.sin(t * 1.7), -a - Math.PI / 2, 0.1 * Math.sin(t * 1.3)); this.animFig(F.nave.fig, t, { i: 1, wave: Math.sin(t * 0.6) > 0.85 ? 1 : 0 }); }
-      if (F.peque.g.visible) { this.animFig(F.peque.fig, t, { i: 3, squash: Math.max(0, Math.sin(t * 5)) * 0.3 }); F.peque.fig.userData.arms[1].rotation.z = 0.9 + 0.6 * Math.sin(t * 5); F.peque.fig.rotation.y = 1.4; F.peque.flag.rotation.y = 0.25 * Math.sin(t * 3); }
-      if (F.ocean.g.visible) { this.animFig(F.ocean.fig, t, { i: 0 }); const lk = (t % 8) < 3, W2 = F.ocean.fig.userData; F.ocean.fig.rotation.y = 0.05 * Math.sin(t * 0.6); W2.arms[1].rotation.set(lk ? -0.35 : -1.15, 0, 0.12); W2.arms[0].rotation.set(lk ? -0.25 : -1.02 + 0.05 * Math.sin(t * 8), 0, lk ? -0.18 : -0.3 + 0.05 * Math.sin(t * 8 + 1)); W2.head.rotation.x = lk ? -0.05 : 0.42; W2.head.rotation.y = lk ? 0.55 : 0; F.ocean.buoy.l.material.emissiveIntensity = (t % 1.4) < 0.3 ? 1.3 : 0.2; F.ocean.buoy.g.rotation.z = 0.08 * Math.sin(t * 1.3); } }
+      Object.keys(F).forEach(kk => { const o = F[kk], tg = kk === role ? 1 : 0.001, sc = this.settleFrame ? tg : o.g.scale.x + (tg - o.g.scale.x) * Math.min(1, dt * 5); o.g.scale.setScalar(sc); o.g.visible = sc > 0.01; });
+      const field = this.finalWaveField(t);
+      const waterGeometry = this.islandWater.geometry;
+      const surface = waterGeometry.attributes.position;
+      for (let i = 0; i < surface.count; i++) {
+        const x = surface.getX(i), z = surface.getZ(i);
+        surface.setY(i, field(x - 1.1, z - 1.1));
+      }
+      surface.needsUpdate = true;
+      if (F.surf.g.visible) this.animateSurf(F.surf, t);
+      if (F.nave.g.visible) this.animateFinalBoat(F.nave, t, field);
+      if (F.peque.g.visible) {
+        const fig = F.peque.fig, flag = F.peque.flag, vertices = flag.geometry.attributes.position, rest = flag.userData.rest;
+        this.animFig(fig, t, { i: 3, squash: Math.max(0, Math.sin(t * 5)) * 0.3 });
+        fig.userData.arms[1].rotation.z = 0.9 + 0.6 * Math.sin(t * 5); fig.rotation.y = 1.4;
+        const flutter = 0.06 + Math.min(0.12, this.state.U * 0.006);
+        for (let i = 0; i < vertices.count; i++) {
+          const x = rest[3 * i], y = rest[3 * i + 1], edge = x / 0.7;
+          vertices.setXYZ(i, x, y - edge * edge * 0.06, flutter * edge * Math.sin(t * 5.8 - x * 14 + y * 2));
+        }
+        vertices.needsUpdate = true; flag.geometry.computeVertexNormals();
+      }
+      if (F.ocean.g.visible) {
+        const { fig, buoy } = F.ocean, rig = fig.userData, looking = (t % 8) < 3;
+        this.animFig(fig, t, { i: 0 }); fig.rotation.y = 0.05 * Math.sin(t * 0.6);
+        rig.arms[1].rotation.set(looking ? -0.35 : -1.15, 0, 0.12);
+        rig.arms[0].rotation.set(looking ? -0.25 : -1.02 + 0.05 * Math.sin(t * 8), 0, looking ? -0.18 : -0.3 + 0.05 * Math.sin(t * 8 + 1));
+        rig.head.rotation.x = looking ? -0.05 : 0.42; rig.head.rotation.y = looking ? 0.55 : 0;
+        buoy.l.material.emissiveIntensity = (t % 1.4) < 0.3 ? 1.3 : 0.2;
+        const { x, z } = buoy.g.position, { sx, sz } = this.finalSlopes(field, x, z);
+        buoy.g.position.y = 0.58 + field(x, z);
+        buoy.g.rotation.set(Math.atan(sz), 0, -Math.atan(sx));
+      }
+    }
     if (this.fish) this.fish.forEach(Fi => { const rr = this.rooms[Fi.room], cyc = (t + Fi.off) % Fi.per; if (cyc > 1.1 || !rr || !rr.g.visible) { Fi.g.visible = false; return; } const uu = cyc / 1.1, rp = rr.g.position, bx = rp.x + Math.cos(Fi.ang) * 7.6, bz = rp.z + Math.sin(Fi.ang) * 7.6, A = Fi.ang + Math.PI / 2;
       Fi.g.visible = true; Fi.g.position.set(bx + Math.cos(A) * (uu - 0.5) * 2.4, -5.4 + Math.sin(Math.PI * uu) * 1.9, bz + Math.sin(A) * (uu - 0.5) * 2.4); Fi.g.rotation.set(0, -A, Math.cos(Math.PI * uu) * 0.9); });
     if (this.ndl) { const rot = (o2, tg) => { o2.rotation.y += Math.atan2(Math.sin(tg - o2.rotation.y), Math.cos(tg - o2.rotation.y)) * Math.min(1, dt * 3); }; rot(this.ndl, -s.thW * Math.PI / 180); rot(this.ndlS, -s.thS * Math.PI / 180); this.ndlS.visible = s.hsw > 0.05; }
     if (this.rings) this.rings.forEach(R2 => { const a = (t - R2.t0) / 1.0; if (a < 0 || a >= 1) { R2.m.visible = false; return; } R2.m.visible = true; const sc = 0.3 + 2.2 * a; R2.m.scale.set(sc, sc, sc); R2.m.material.opacity = 0.85 * (1 - a); R2.m.position.y = R2.y0 + a * 0.4; R2.m.lookAt(this.cam.position); });
     this.R.render(this.S, this.cam);
+  }
+
+  finalWaveField(t) {
+    const direction = this.state.thW * Math.PI / 180;
+    const cos = Math.cos(direction), sin = Math.sin(direction);
+    const period = Math.max(1, this.model.Tp), phase = t * 2 * Math.PI / period;
+    const amplitude = Math.min(0.19, 0.028 * this.model.Hs);
+    return (x, z) => {
+      const along = (x + 1.1) * cos + (z + 1.1) * sin;
+      const across = -(x + 1.1) * sin + (z + 1.1) * cos;
+      const fade = Math.max(0, 1 - (along * along + across * across) / (3.1 * 3.1));
+      return amplitude * fade * (0.8 * Math.cos(along * 1.25 - phase) +
+        0.2 * Math.cos(along * 1.72 + across * 0.7 - 2 * phase + 0.65));
+    };
+  }
+
+  finalSlopes(field, x, z) {
+    const step = 0.14;
+    return { sx: (field(x + step, z) - field(x - step, z)) / (2 * step),
+      sz: (field(x, z + step) - field(x, z - step)) / (2 * step) };
+  }
+
+  animateFinalBoat(scene, t, field) {
+    const turn = t * 0.35, radius = 1.6, yaw = -turn - Math.PI / 2;
+    const x = -1.1 + Math.cos(turn) * radius, z = -1.1 + Math.sin(turn) * radius;
+    const { sx, sz } = this.finalSlopes(field, x, z), c = Math.cos(yaw), s = Math.sin(yaw);
+    scene.boat.position.set(x, 0.56 + field(x, z), z);
+    scene.boat.rotation.set(Math.atan(sx * s + sz * c), yaw, Math.atan(sx * c - sz * s));
+    scene.wake.forEach((ripple, i) => {
+      const lag = 0.28 + (i >> 1) * 0.29, a = turn - lag, side = i % 2 ? 1 : -1;
+      const spread = 0.17 + lag * 0.45;
+      const xw = -1.1 + Math.cos(a) * (radius + side * spread);
+      const zw = -1.1 + Math.sin(a) * (radius + side * spread);
+      ripple.position.set(xw, 0.598 + field(xw, zw), zw);
+      ripple.rotation.y = -a - Math.PI / 2 + side * 0.23;
+      ripple.scale.x = 1 - lag * 0.6;
+    });
+    this.animFig(scene.fig, t, { i: 1, wave: Math.sin(t * 0.6) > 0.85 ? 1 : 0 });
+  }
+
+  animateSurf(scene, t) {
+    const phase = t * 2 * Math.PI / Math.max(1, this.model.Tp);
+    const advance = 0.5 - 0.5 * Math.cos(phase), front = -2.85 + 3.48 * advance;
+    const height = 0.98 + 0.035 * Math.sin(phase);
+    const face = cross => cross < 0.95 ? 1.05 - (cross - 0.7) * 1.8 : 0.6 - (cross - 0.95) * 1.43;
+    const crest = x => Math.max(0, 1 - Math.abs(x - front) / 1.15);
+    scene.wv.scale.y = height;
+    scene.lipF.forEach((lip, i) => {
+      const x = -3.1 + i * 0.4, lift = crest(x);
+      lip.position.set(x, 0.5 + 1.24 * height + 0.11 * lift, -1.62 + 0.16 * lift);
+      lip.rotation.x = 0.36 * lift;
+    });
+    const cross = 0.74 + 0.34 * Math.sin(advance * Math.PI) ** 2;
+    const x = front - 0.15, y = 0.5 + height * face(cross) + 0.09, z = -2.2 + cross;
+    scene.rider.position.set(x, y, z);
+    scene.rider.rotation.set(0.45, 0, 0.18 * Math.sin(phase));
+    scene.foamS.forEach((foam, i) => {
+      if (i < 5) {
+        const xf = -3 + 0.95 * i, push = crest(xf);
+        foam.position.set(xf, 0.5 + 1.26 * height + 0.13 * push, -1.6 + 0.17 * push);
+        foam.scale.setScalar(0.56 + 0.56 * push);
+      } else {
+        const rise = (t * 1.4 + (i - 5) / 4) % 1;
+        foam.position.set(front + rise * 0.68, 0.5 + 1.29 * height + rise * (0.5 - 0.4 * rise), -1.57 + rise * 0.35);
+        foam.scale.setScalar(Math.max(0.01, 0.66 * (1 - rise)));
+      }
+    });
+    scene.strk.forEach((streak, i) => {
+      const u = (advance + i / 6) % 1, cross = 0.76 + (i % 3) * 0.065;
+      streak.position.set(-3.28 + u * 4.36, 0.515 + height * face(cross), -2.16 + cross);
+      streak.scale.x = Math.sin(Math.PI * u) * 0.79 + 0.01;
+    });
+    this.animFig(scene.fig, t, { i: 2, squash: 0.28 + 0.06 * Math.sin(phase) });
+    scene.fig.rotation.set(-0.4, -Math.PI / 4 + 0.15 * Math.sin(phase), 0);
+    scene.fig.userData.arms[0].rotation.z = -1.05 - 0.1 * Math.sin(phase);
+    scene.fig.userData.arms[1].rotation.z = 0.95 + 0.1 * Math.sin(phase);
   }
 
   drawZoom() {

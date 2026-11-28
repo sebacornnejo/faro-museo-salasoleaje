@@ -1,5 +1,11 @@
 # Cambios de Sala del Oleaje 3D
 
+## Etapa F · Final
+
+- La ola de Caro rompe a lo largo de la cresta. La surfista baja con el avance de la espuma y el rocío.
+- La boya de Walter y el bote de Claudia responden a la altura y pendiente de un campo de olas que toma Hs y Tp del visitante. El bote reutiliza la maqueta de la Sala 06 y deja estela.
+- La bandera verde de Sergio ondea y el disco de agua de la isla tiene relieve sutil.
+
 ## Etapa E · Rumbos del recorrido
 
 - Incorpora Orilla, Rompiente, Mar adentro y Alta mar, con selección persistente en el tutorial y el encabezado.

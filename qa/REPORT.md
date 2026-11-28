@@ -98,3 +98,9 @@ Se comprobó el quinto paso del tutorial y el selector de encabezado en Codex y 
 | Alta mar | 7 | 24 | 7 | 7 |
 
 Se comprobó que los carteles y la navegación numeran las salas consecutivamente. Las referencias a Sala 01 están disponibles donde aparecen. «La ola más rara» está disponible con Olas errantes desde Mar adentro. La mención del espectro de Sala 05 aparece en la fórmula direccional de Alta mar. El teclado y el parlante mantienen referencias al órgano físico cuando su pieza está oculta en el recorrido. [Comparación en Codex y Brave](after/etapa-e.jpg).
+
+## Etapa F · Animaciones del final
+
+En Codex y Brave revisé el antes y el después para los cuatro guías a 1366 × 800. Capturé dos fases de cada animación a 1366 × 800 y 390 × 844. El rompimiento de Caro conserva la silueta de la ola, la boya de Walter acompaña el agua, el bote de Claudia deja estela y la bandera verde de Sergio ondea. El oleaje de fondo conserva los materiales de la isla. El cambio a Orilla mantuvo el Final accesible en Brave.
+
+[Comparación con la línea base](after/etapa-f.jpg). Las series de movimiento de cada navegador quedaron en la copia local de QA.
