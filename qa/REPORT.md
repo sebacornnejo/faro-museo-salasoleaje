@@ -104,3 +104,44 @@ Se comprobó que los carteles y la navegación numeran las salas consecutivament
 En Codex y Brave revisé el antes y el después para los cuatro guías a 1366 × 800. Capturé dos fases de cada animación a 1366 × 800 y 390 × 844. El rompimiento de Caro conserva la silueta de la ola, la boya de Walter acompaña el agua, el bote de Claudia deja estela y la bandera verde de Sergio ondea. El oleaje de fondo conserva los materiales de la isla. El cambio a Orilla mantuvo el Final accesible en Brave.
 
 [Comparación con la línea base](after/etapa-f.jpg). Las series de movimiento de cada navegador quedaron en la copia local de QA.
+
+## Etapa G · QA del juego
+
+| Vista | Salas por navegador | Paneles por navegador | Codex | Brave |
+|---|---:|---:|---|---|
+| 1366 × 800 | 128 | 392 | Pasa | Pasa |
+| 1920 × 1080 | 128 | — | Pasa | Pasa |
+| 1024 × 768 | 128 | — | Pasa | Pasa |
+| 390 × 844 | 128 | 392 | Pasa | Pasa |
+| 844 × 390 | 128 | — | Pasa | Pasa |
+| Total por navegador | 640 | 784 | 1.424 casos | 1.424 casos |
+
+Cada vista incluye Inicio y Fin, los cuatro guías y los cuatro rumbos. La matriz se capturó con el navegador integrado de Codex y con el ejecutable instalado de Brave. El gancho de depuración permitió asentar la cámara antes de capturar. Las misiones y las pruebas de puntero se verificaron con acciones sobre los controles y el lienzo, respectivamente.
+
+- **Aserciones.** Sin errores de consola en la matriz. Los pines elegibles coinciden con el rumbo activo y las cajas visibles quedan separadas entre sí, del HUD, de la cabecera y de la navegación. El contador de sellos, la navegación y los carteles 3D coinciden con el recorrido. El texto «Hs de 7,7 m» se verifica como magnitud física. La referencia al total de salas se valida por separado.
+- **Entrada real.** Pasaron las 20 misiones por navegador, los cuatro sellos de recorrido y el cambio de rumbo desde las nueve salas de Alta mar, incluyendo las que desaparecen. Se verificaron los avisos y contadores, el tutorial de cinco pasos, la persistencia del rumbo y la prioridad de la consulta. Se recorrieron los deslizadores en tres posiciones y los botones de los 31 paneles de Alta mar.
+- **Clics 3D.** Se comprobaron 109 combinaciones de pieza y rumbo en las salas accesibles, incluidas 11 piezas bloqueadas cuyo objeto sigue presente en la maqueta. La repisa de Sala 03 podía perder el clic al apuntar entre barras delgadas. Su base de madera activa ahora la misma pieza. El clic abre el panel en Rompiente, Mar adentro y Alta mar. En Orilla permanece bloqueado.
+- **Revisión visual.** Revisé las hojas de salas y paneles por navegador, rumbo y tamaño. A 390 × 844 la cabecera se reparte en filas y el HUD queda por debajo. A 844 × 390 el HUD deja espacio para tocar los pines dentro de la altura reducida. Los paneles se desplazan por dentro. El Final presenta el arco de salas correspondiente a cada rumbo. Algunas capturas tomadas al completar una colección incluyen el sello temporal.
+
+[Hoja de muestra de ambos navegadores](after/etapa-g.jpg) · [Hojas y conteo de la matriz](after/matriz/) · [Misiones, tutorial y datos de interacción](after/interacciones/).
+
+### Alta mar frente a la línea base
+
+Se cotejaron 180 pares por navegador, cruzando las nueve salas, los cuatro guías y los cinco tamaños. Las mediciones conservan la diferencia RGB original y la del centro con máscara. Para la comparación registrada se excluyen la cabecera, el HUD, navegación y créditos, los cambios de las barras y pines de Sala 04 y la animación de la isla del Final. Se ajustaron traslación y escala dentro de ±6 px horizontales, ±4 px verticales y ±4 % a 160 × 100 para compensar el recorte del navegador y la fase de cámara y puntero.
+
+Los 360 pares quedaron dentro de la tolerancia operativa del 15 % de diferencia RGB absoluta media del área comparada. El máximo fue 14,83 % en Codex y 12,26 % en Brave. Con la máscara general del centro, siete comparaciones móviles de Sala 04 superaban el 15 % porque incluían las barras, la bandera y la nueva posición de pines. La máscara específica de esa sala se limita al área de esos cambios. Los mapas muestran la diferencia original y permiten localizar los desplazamientos.
+
+[Codex antes/después](diff/alta-mar-codex.jpg) · [Brave antes/después](diff/alta-mar-brave.jpg) · [360 mediciones](diff/alta-mar-medidas.json).
+
+### FPS a 1366 × 800
+
+Mediana de tres ventanas de 2,5 s, con Caro y panel cerrado. En la versión actual se fijó Alta mar por consulta.
+
+| Navegador | Sala | Original | Actual | Cambio |
+|---|---|---:|---:|---:|
+| Codex | 01 | 60,02 | 59,47 | −0,9 % |
+| Codex | Fin | 59,82 | 57,50 | −3,9 % |
+| Brave | 01 | 59,27 | 57,38 | −3,2 % |
+| Brave | Fin | 58,21 | 53,40 | −8,3 % |
+
+Una primera corrida en Brave dio −10,3 % en el Final, con medianas de 55,83 y 50,07 fps. La repetición con Alta mar fijado dio −8,3 %. La variación observada deja este caso cerca del límite del 10 %.

@@ -1,0 +1,58 @@
+{
+  "results": [
+    [
+      "Objeto altamar 3-3",
+      "Pasa"
+    ],
+    [
+      "Raycast de Alta mar",
+      [
+        [
+          "3-3",
+          true
+        ]
+      ]
+    ],
+    [
+      "Objeto orilla 3-3",
+      "Pasa"
+    ],
+    [
+      "Raycast de orilla",
+      [
+        [
+          "3-3",
+          false
+        ]
+      ]
+    ],
+    [
+      "Objeto rompiente 3-3",
+      "Pasa"
+    ],
+    [
+      "Raycast de rompiente",
+      [
+        [
+          "3-3",
+          true
+        ]
+      ]
+    ],
+    [
+      "Objeto maradentro 3-3",
+      "Pasa"
+    ],
+    [
+      "Raycast de maradentro",
+      [
+        [
+          "3-3",
+          true
+        ]
+      ]
+    ]
+  ],
+  "failures": [],
+  "errors": []
+}

@@ -1,0 +1,56 @@
+{
+  "codex": {
+    "1366x800": {
+      "salas": 128,
+      "paneles": 392,
+      "aserciones": 520
+    },
+    "390x844": {
+      "salas": 128,
+      "paneles": 392,
+      "aserciones": 520
+    },
+    "1024x768": {
+      "salas": 128,
+      "paneles": 0,
+      "aserciones": 128
+    },
+    "1920x1080": {
+      "salas": 128,
+      "paneles": 0,
+      "aserciones": 128
+    },
+    "844x390": {
+      "salas": 128,
+      "paneles": 0,
+      "aserciones": 128
+    }
+  },
+  "brave": {
+    "1366x800": {
+      "salas": 128,
+      "paneles": 392,
+      "aserciones": 520
+    },
+    "390x844": {
+      "salas": 128,
+      "paneles": 392,
+      "aserciones": 520
+    },
+    "1024x768": {
+      "salas": 128,
+      "paneles": 0,
+      "aserciones": 128
+    },
+    "1920x1080": {
+      "salas": 128,
+      "paneles": 0,
+      "aserciones": 128
+    },
+    "844x390": {
+      "salas": 128,
+      "paneles": 0,
+      "aserciones": 128
+    }
+  }
+}

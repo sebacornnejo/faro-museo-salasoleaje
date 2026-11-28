@@ -1,5 +1,10 @@
 # Cambios de Sala del Oleaje 3D
 
+## Etapa G · Verificación
+
+- El clic sobre la base de madera de la repisa de Sala 03 abre la pieza Repisa cuando corresponde al rumbo activo.
+- Se verificó la matriz completa en Codex y Brave, las misiones, el tutorial, los controles, el raycast, el rendimiento y la comparación visual de Alta mar.
+
 ## Etapa F · Final
 
 - La ola de Caro rompe a lo largo de la cresta. La surfista baja con el avance de la espuma y el rocío.

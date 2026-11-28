@@ -839,10 +839,11 @@ class Component extends DCLogic {
       hot(gauge, 'Regla: altura y período', this.touch('3-2', null)); this.chObj['3-2'] = gauge;
       const mark = sph(p, 0.09, M('boya', 0xf5c451), 0, 0, 1.2);
       const nr = this.touch('3-1', () => this.setState(s => ({ seed: s.seed + 1, hw: null }))); hot(wv, 'Canal: grabar un registro nuevo', nr); hot(back, 'Canal: grabar un registro nuevo', nr); wv.userData.noPop = true; this.chObj['3-1'] = wv;
-      box(p, 6.0, 0.9, 0.9, M('mesa', 0xc99a6b), 0.8, 0.95, -3.45);
+      const shelfBase = box(p, 6.0, 0.9, 0.9, M('mesa', 0xc99a6b), 0.8, 0.95, -3.45);
       const sg3 = new THREE.BoxGeometry(0.075, 1, 0.34); sg3.translate(0, 0.5, 0); const shelf = new THREE.InstancedMesh(sg3, new THREE.MeshToonMaterial({ color: 0xffffff, gradientMap: gm, name: 'olas-ordenadas' }), 60); shelf.castShadow = true; p.add(shelf); this.shelf = shelf;
       for (let i = 0; i < 60; i++) shelf.setColorAt(i, new THREE.Color(0x5b9bd5));
-      hot(shelf, 'Repisa: las olas ordenadas de mayor a menor', this.touch('3-3', () => this.setState(s => ({ third: !s.third })))); shelf.userData.noPop = true;
+      const openShelf = this.touch('3-3', () => this.setState(s => ({ third: !s.third })));
+      [shelf, shelfBase].forEach(object => { object.userData.noPop = true; hot(object, 'Repisa: las olas ordenadas de mayor a menor', openShelf); });
       this.w3 = { TL, wv, back, mark, mean: 2.2, bottom: 1.45 };
       lighthouse(p, -3.2, -3.1, 0.55); mkBoard(p, -4.1, 3.0, -1.4, '3', 'La altura significativa', '3-2'); }
 
