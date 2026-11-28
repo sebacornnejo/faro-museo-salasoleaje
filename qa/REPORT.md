@@ -17,7 +17,7 @@ La referencia usa el HTML y el runtime originales. Se sirvieron por HTTP local c
 
 Las salas se recorrieron con Caro, Walter, Claudia y Sergio, a 1366×800, 1920×1080, 1024×768, 390×844 y 844×390. Los dos tamaños de las piezas y el tutorial fueron 1366×800 y 390×844. Las 31 piezas se abrieron por teclado para verificar también los paneles cuyos pines están superpuestos o se mueven durante la animación. Codex conservó el tutorial cerrado al recargar.
 
-La versión original ofrece un único recorrido. Es la referencia para Alta mar. Las pruebas de los cuatro rumbos, las misiones por rumbo, las aserciones finales, la diferencia de píxeles y la revisión de GitHub Pages y del README quedan pendientes de sus respectivas etapas.
+La versión original ofrece un único recorrido. Es la referencia para Alta mar. Las pruebas de los cuatro rumbos, las misiones por rumbo, las aserciones finales, la diferencia de píxeles y la revisión del README en GitHub quedan pendientes de sus respectivas etapas.
 
 ### Hojas de contacto de salas
 
@@ -54,7 +54,7 @@ Promedio de cuadros de `requestAnimationFrame` durante 2,5 segundos a 1366×800.
 
 ### Publicación
 
-El commit original se subió a `main` del repositorio público, sin licencia. GitHub Pages corresponde a la Etapa H. [Commit de línea base](https://github.com/sebacornnejo/faro-museo-salasoleaje/commit/a013e549fabecad1a986b94cbc6964acac509f2d).
+El commit original se subió a `main` del repositorio público, sin licencia. [Commit de línea base](https://github.com/sebacornnejo/faro-museo-salasoleaje/commit/a013e549fabecad1a986b94cbc6964acac509f2d).
 
 ## Etapa B · Registro de oleaje de 20 minutos
 

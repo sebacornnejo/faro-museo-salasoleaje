@@ -1,5 +1,9 @@
 # Cambios de Sala del Oleaje 3D
 
+## Etapa H · README en GitHub
+
+- Documenta el faro-museo, los rumbos, la instalación local y los créditos. Incluye la portada de Inicio y los dos logotipos.
+
 ## Etapa G · Verificación
 
 - El clic sobre la base de madera de la repisa de Sala 03 abre la pieza Repisa cuando corresponde al rumbo activo.
