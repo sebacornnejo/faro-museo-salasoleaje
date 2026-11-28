@@ -30,3 +30,11 @@ El prompt registra 28,10 m sin mar de fondo para Temporal récord frente a 21,67
 - La Sala 01 representa viento y mar de fondo superpuestos. El registro y la pecera de la Sala 02 muestran muestreo y variabilidad. El canal de la Sala 03 visualiza cresta y valle de un perfil longitudinal. La pileta de la Sala 06 muestra el efecto de la dirección y el bote acompaña la pendiente de la superficie. Conservé esas representaciones. Las siluetas bajo el muelle corresponden a las sombras de los peces.
 - La bandera del Final conserva el verde que menciona el texto. Un código de colores por estado del mar requeriría ajustar también esa explicación.
 - Para el funcionamiento sin conexión, revisar el empaquetado de versiones fijas de React, ReactDOM, Babel, Three.js y las fuentes junto con sus licencias. La generación debería producir el cargador y actualizar las rutas del HTML como parte del empaquetado, manteniendo intacto el support.js de origen.
+
+## Etapa I · Detalles de ambiente en Alta mar
+
+La espuma donde los pilotes tocan el agua y las tres gaviotas también aparecen en Alta mar, así que esta vista ya no coincide píxel a píxel con la línea base. Los dos detalles son tenues, no tienen interacción y quedan detrás de las piezas. Si se prefiere conservar la vista original, se desactivan en `animateFx()` sin tocar el resto. [Capturas de la Etapa I](qa/REPORT.md).
+
+## Etapa I · Ritmo de la ola de Caro
+
+La rompiente recorre la cresta en 0,6·Tp, acotado entre 4,5 y 9 s, para que se lea en la maqueta. Cada ola rompe en sentido contrario a la anterior. Es una representación estilizada, no una escala física. Conviene confirmar si el texto del Final o del pasaporte debería aclararlo.

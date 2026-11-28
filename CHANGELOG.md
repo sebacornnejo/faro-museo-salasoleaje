@@ -1,5 +1,14 @@
 # Cambios de Sala del Oleaje 3D
 
+## Etapa I · Contactos, ola de Caro y cambio de rumbo
+
+- La rosa de los vientos de la sala «Olas de todas partes» ya no atraviesa el tanque. El tanque retrocede medio metro y la brújula, al 80 %, queda en la esquina delantera con piso libre entre ambos. El guía tampoco roza la base de piedra.
+- La alfombra de Inicio queda dentro del piso y las cuatro patas del mirador de Walter apoyan en la arena de la isla.
+- La ola de Caro deja de ser un prisma. Es una superficie curva que se recalcula en cada cuadro: el labio rompe y avanza a lo largo de la cresta, forma el tubo y deja espuma detrás, con rocío desde el canto. Cada ola rompe en sentido contrario a la anterior, con un ritmo ligado a Tp. Caro baja por la cara delante del labio y gira al terminar cada ola.
+- Al cambiar de rumbo la cámara acompaña a la sala activa, que queda quieta en pantalla. Las salas que salen se inclinan y se hunden en el mar; las demás se corren después. Al estirarse el muelle, primero se abre el espacio y luego la sala nueva emerge con un rebote. Hay salpicaduras con gotas y un sonido breve si el visitante ya interactuó.
+- La barra de salas se estira o se recoge con el muelle y los botones nuevos aparecen cuando emergen sus salas. Respeta la preferencia de movimiento reducido.
+- Detalles de ambiente: espuma donde los pilotes entran al agua y tres gaviotas que vuelan detrás del muelle, sin tapar las piezas.
+
 ## Etapa H · README en GitHub
 
 - Documenta el faro-museo, los rumbos, la instalación local y los créditos. Incluye la portada de Inicio y los dos logotipos.

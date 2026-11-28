@@ -163,3 +163,79 @@ La revisión se hizo en la vista pública de `main` del repositorio. GitHub Page
 La sesión sin iniciar sesión de GitHub en Codex adopta el tema del sistema. Su diálogo de apariencia permite ajustar contraste. El control de escritorio rechazó el acceso a Configuración de Windows. Quedan pendientes las dos capturas claras de Codex.
 
 [Comparación de los encabezados](github/etapa-h.jpg) · [Mediciones de Brave](github/brave/mediciones.json) · [Mediciones de Codex](github/codex/mediciones.json).
+
+## Etapa I · Contactos, ola de Caro y cambio de rumbo
+
+Esta etapa completa el encargo que quedó a medias en Codex: su diagnóstico y su HTML candidato de `.qa_deps/ajustes-3d/` no llegaron a guardarse en el juego. La implementación es nueva y se verificó con Playwright: Chromium 1243 sin ventana y con GPU, y Brave sin ventana. Las capturas crudas quedan fuera del repositorio.
+
+### Auditoría de contactos
+
+Un script recorrió todas las salas y calculó las cajas de cada objeto en el espacio de su sala. Buscó tres cosas: piezas que salen del piso de 9 × 9, interpenetraciones de más de 6 cm entre objetos distintos y objetos que tocan el lugar donde se para el guía. Descartados los contactos intencionales (patas sobre el piso, agua dentro de los tanques, postes del vidrio), quedaron cuatro problemas reales:
+
+| Sala | Problema | Corrección |
+|---|---|---|
+| Olas de todas partes | La rosa de los vientos penetraba 0,58 en la base de piedra y atravesaba el vidrio. El guía rozaba la base. | El tanque retrocede 0,5 y la brújula queda al 80 % en la esquina delantera, con 0,18 de piso libre. Los pines de Pileta, Rosa de los vientos y Barquito acompañan el cambio. |
+| Inicio | La alfombra sobresalía 0,10 del borde del piso. | Se adelanta 0,15 hacia adentro. |
+| Final de Walter | Una pata del mirador quedaba fuera de la arena de la isla. | El mirador entra 0,35 en diagonal. Las cuatro patas quedan a radio ≤ 4,88 < 5 y lejos del aro de espuma de la laguna. |
+
+[Antes y después de los contactos](after/etapa-i-contactos.jpg)
+
+### Ola de Caro
+
+La malla se recalcula en cada cuadro mezclando tres perfiles: mar formado, labio que rompe y espuma. El punto de rompiente avanza a lo largo de la cresta con un período de 0,6·Tp, acotado entre 4,5 y 9 s, y cada ola rompe en sentido contrario a la anterior. La espuma usa dos tonos con bordes netos. Detrás de la rompiente se disipa, y al final del ciclo se aplana sin perder opacidad. Caro conserva su figura y su tabla: baja por la cara delante del labio, con inclinaciones acotadas (rolido ≤ 17°, cabeceo ≤ 17°), y gira al terminar cada ola. La fase se acumula cuadro a cuadro, así que un cambio de Tp no hace saltar la ola.
+
+[Ciclo completo desde la cámara del juego](after/etapa-i-ola-caro.jpg)
+
+### Cambio de rumbo
+
+| Antes | Ahora |
+|---|---|
+| La cámara saltaba al destino final mientras las salas todavía se deslizaban, y la sala activa se alejaba del centro y volvía. | La cámara acompaña a la sala activa, que queda quieta en pantalla. Si el visitante se desplaza durante la animación, la cámara vuelve a su ritmo normal sin saltos. |
+| Las salas que salían o entraban cambiaban de escala de golpe. | Al recogerse el muelle, la sala que sale se inclina y se hunde en el mar (0–0,65 s) y las demás se corren después (0,3–1,05 s). Al estirarse, primero se abre el espacio (0–0,8 s) y luego la sala nueva emerge con un rebote (0,45–1,35 s). |
+| La barra de salas cambiaba de golpe. | La barra se estira o se recoge, y los botones nuevos crecen y aparecen cuando emergen sus salas. |
+| Si desaparecía la sala activa, el guía cruzaba la pantalla volando. | El guía espera a que la cámara se asiente y cae sobre su nueva sala. |
+
+Las salpicaduras tienen anillo y gotas, con un sonido breve solo si el visitante ya interactuó. La instantánea de partida se toma cuando React confirma el nuevo recorrido, así que un segundo cambio a mitad de la animación arranca desde las posiciones visibles. Con `prefers-reduced-motion` la animación se acorta, sin rebote ni inclinación, la barra no se anima y las gaviotas se ocultan.
+
+[Secuencias a 30 fps: muelle que se recoge y que se estira](after/etapa-i-rumbo.jpg) · [Animación del muelle que se estira](after/etapa-i-muelle.gif)
+
+### Ambiente
+
+Agregué espuma tenue donde los pilotes entran al agua y tres gaviotas que vuelan detrás del muelle según la dirección de la cámara. En el Final vuelan dentro del anillo de salas. No tienen interacción ni proyectan sombras.
+
+### Verificación
+
+| Prueba | Resultado |
+|---|---|
+| Matriz de aserciones de la Etapa G (`matrix-g.js`) en Chromium, 4 rumbos × 4 guías × salas visibles, con paneles en 1366 × 800 y 390 × 844 | 452 casos, 0 fallas |
+| La misma matriz sin paneles a 1920 × 1080, 1024 × 768 y 844 × 390 | 384 casos, 0 fallas |
+| La misma matriz en Brave, 1366 × 800 y 390 × 844 | 256 casos, 0 fallas |
+| Clic real sobre la rosa de los vientos | Abre su panel en Alta mar. Un segundo clic gira el viento 45°. En Rompiente queda bloqueada. |
+| Cambio de rumbo repetido a mitad de la animación, desde el Final y con el tutorial abierto | El estado final es coherente: transición cerrada, cámara en la sala activa y sin mensaje durante el tutorial. |
+| Desplazamiento a otra sala durante la animación | Sin saltos rígidos. El primer cuadro mueve la cámara lo mismo que un salto normal entre salas. |
+| Consola | Sin errores ni advertencias. |
+
+Rendimiento en Chromium a 1366 × 800, mediana de tres ventanas de 2,5 s y promedio de dos corridas:
+
+| Sala | Antes | Ahora | Cambio |
+|---|---:|---:|---:|
+| 01 | 49,6 fps | 50,0 fps | +0,8 % |
+| Fin con Caro | 45,4 fps | 43,4 fps | −4,3 % |
+
+La comparación de píxeles de Alta mar contra la línea base ya no es exacta en tres puntos intencionales: la sala «Olas de todas partes», la espuma de los pilotes y las gaviotas. Están descritos arriba y en [DECISIONES.md](../DECISIONES.md).
+
+### Revisión con agentes
+
+Dos agentes revisaron el trabajo por separado. Uno evaluó la sensación de juego sobre las capturas de antes y después. El otro revisó el código.
+
+- El evaluador visual detectó cuatro problemas: Caro rozaba el borde de la laguna, sus poses se leían como caídas, el guía cruzaba la pantalla, y la espuma y las gotas no seguían el estilo. Se corrigieron todos.
+- El revisor de código encontró nueve problemas, todos corregidos:
+  - la cámara podía saltar si el visitante se desplazaba durante la animación;
+  - el Final oculto disparaba una salpicadura falsa;
+  - en móvil, la barra podía dejar el botón activo fuera de la vista;
+  - las gaviotas podían cruzar salas;
+  - las animaciones de la barra quedaban en botones reutilizados;
+  - faltaba una guarda de `Animation.finished`;
+  - la altura de la espuma no seguía la transición del oleaje;
+  - la inclinación no entraba en la instantánea;
+  - la ola hacía asignaciones en cada cuadro.

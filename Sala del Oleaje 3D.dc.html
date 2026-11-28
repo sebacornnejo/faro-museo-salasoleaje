@@ -56,7 +56,7 @@ a{color:#2f6fa8}a:hover{color:#ef7f5f}
 </div>
 <nav data-room-nav ref="{{ navRef }}" style="position:fixed;box-sizing:border-box;width:max-content;bottom:12px;left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:2px;background:rgba(255,250,243,0.95);border-radius:99px;padding:5px;box-shadow:0 8px 24px rgba(31,48,66,0.14);max-width:calc(100vw - 16px);overflow-x:auto">
   <button onClick="{{ prevRoom }}" aria-label="Sala anterior" style="border:none;background:#f3e8da;color:#1f3042;border-radius:99px;min-width:36px;min-height:36px;font:700 16px sans-serif;cursor:pointer">‹</button>
-  <sc-for list="{{ navs }}" as="n" hint-placeholder-count="9"><button onClick="{{ n.go }}" aria-current="{{ n.current }}" style="border:none;background:{{ n.bg }};color:{{ n.fg }};border-radius:99px;min-width:36px;min-height:36px;padding:0 8px;font:600 12px 'JetBrains Mono',monospace;cursor:pointer;white-space:nowrap">{{ n.lab }}{{ n.mark }}</button></sc-for>
+  <sc-for list="{{ navs }}" as="n" hint-placeholder-count="9"><button data-nav-room="{{ n.room }}" onClick="{{ n.go }}" aria-current="{{ n.current }}" style="border:none;background:{{ n.bg }};color:{{ n.fg }};border-radius:99px;min-width:36px;min-height:36px;padding:0 8px;font:600 12px 'JetBrains Mono',monospace;cursor:pointer;white-space:nowrap">{{ n.lab }}{{ n.mark }}</button></sc-for>
   <button onClick="{{ nextRoom }}" aria-label="Sala siguiente" style="border:none;background:#ef7f5f;color:#fff;border-radius:99px;min-width:36px;min-height:36px;font:700 16px sans-serif;cursor:pointer">›</button>
 </nav>
 <aside style="position:fixed;z-index:35;top:{{ dTop }};bottom:{{ dBot }};right:{{ dRight }};left:{{ dLeft }};width:{{ dW }};height:{{ dH }};transform:{{ dX }};transition:transform .45s cubic-bezier(.2,.9,.25,1);background:#fffaf3;border-radius:26px;box-shadow:0 24px 60px rgba(31,48,66,0.25);display:flex;flex-direction:column;overflow:hidden">
@@ -200,6 +200,13 @@ class Component extends DCLogic {
     invierno: { lab: 'Invierno', m: 'jun · jul · ago', c: '#3f6f9f', b: 1.7, a: 3.4, w: 5, info: 'Invierno: pasan más frentes y temporales. La Hs sube y las tormentas duran más: es la temporada de los grandes temporales, tanto en el Pacífico como en el Atlántico Sur.' },
     primavera: { lab: 'Primavera', m: 'sep · oct · nov', c: '#3fae8a', b: 1.2, a: 1.8, w: 7, info: 'Primavera: el mar se va calmando, aunque todavía llegan algunos temporales.' }
   };
+  static SURF = {
+    // Trece puntos de control (z, y) por perfil, desde el pie trasero hasta el pie del frente:
+    // A mar formado, B labio que rompe y forma el tubo, C espuma que avanza.
+    A: [-1.25, 0, -0.95, 0.06, -0.62, 0.28, -0.32, 0.58, -0.05, 0.82, 0.18, 0.95, 0.38, 0.96, 0.56, 0.84, 0.70, 0.66, 0.82, 0.46, 0.95, 0.24, 1.10, 0.07, 1.28, 0],
+    B: [-1.25, 0, -0.92, 0.10, -0.55, 0.46, -0.22, 0.92, 0.10, 1.24, 0.46, 1.40, 0.86, 1.30, 1.16, 1.02, 1.22, 0.64, 0.98, 0.66, 0.60, 0.56, 0.44, 0.24, 0.76, 0],
+    C: [-1.25, 0, -0.92, 0.05, -0.55, 0.18, -0.20, 0.34, 0.12, 0.46, 0.42, 0.52, 0.70, 0.50, 0.90, 0.42, 1.04, 0.32, 1.16, 0.22, 1.28, 0.12, 1.39, 0.05, 1.50, 0]
+  };
   static RUMBOS = [
     { id: 'orilla', title: 'Orilla', phrase: 'Para mojarse los pies: jugar con el viento, escuchar y medir olas.' },
     { id: 'rompiente', title: 'Rompiente', phrase: 'Donde las olas se ordenan: contar, comparar y leer el mar.' },
@@ -228,7 +235,7 @@ class Component extends DCLogic {
     3: [{ id: '3-1', lab: 'Canal', a: [0.2, 3.4, 0.6] }, { id: '3-2', lab: 'Regla', a: [3.7, 3.5, 1.25] }, { id: '3-3', lab: 'Repisa', a: [0.8, 3.9, -3.45] }],
     4: [{ id: '4-1', lab: 'Barras', a: [-1.2, 3.0, 0.4] }, { id: '4-2', lab: 'Bandera', a: 'flag' }, { id: '4-3', lab: 'Pizarra', a: [-4.0, 4.1, -1.4] }, { id: '4-4', lab: 'Olas errantes', a: 'rogue' }],
     5: [{ id: '5-1', lab: 'Órgano', a: [0.6, 3.9, -2.0] }, { id: '5-2', lab: 'Teclado', a: [1.2, 2.2, 1.2] }, { id: '5-3', lab: 'Parlante', a: [1.2, 1.8, 2.6] }],
-    6: [{ id: '6-1', lab: 'Pileta', a: [-2.8, 2.5, 2.8] }, { id: '6-2', lab: 'Rosa de los vientos', a: [3.4, 3.3, 3.7] }, { id: '6-3', lab: 'Barquito', a: [0.1, 2.8, 0.9] }],
+    6: [{ id: '6-1', lab: 'Pileta', a: [-2.8, 2.5, 2.3] }, { id: '6-2', lab: 'Rosa de los vientos', a: [3.45, 2.6, 3.8] }, { id: '6-3', lab: 'Barquito', a: [0.1, 2.8, 0.4] }],
     7: [{ id: '7-1', lab: 'Anillo', a: [-2.9, 2.7, 1.6] }, { id: '7-2', lab: 'Faro', a: [0.3, 4.0, 0.5] }, { id: '7-3', lab: 'Póster', a: [-4.0, 4.2, -1.2] }],
     8: [{ id: '8-1', lab: 'Tu historia', a: [2.7, 4.3, -0.6] }, { id: '8-0', lab: 'Pasaporte', a: [-3.6, 2.2, 2.6] }]
   };
@@ -275,14 +282,13 @@ class Component extends DCLogic {
     const room = this.state.room, open = this.state.open;
     const eligible = Object.keys(Component.CH).map(Number).filter(k => Component.CH[k].some(piece => Component.DIFF.piezas[piece.id] <= level));
     const target = eligible.reduce((closest, k) => Math.abs(k - room) < Math.abs(closest - room) ? k : closest);
-    if (this.built) {
-      this.rumboTransition = { start: this.t, rooms: this.rooms.map(({ g }) => ({
-        x: g.position.x, y: g.position.y, z: g.position.z, scale: g.scale.x, angle: g.rotation.y, visible: g.visible
-      })) };
-    }
+    this.pendingRumboMove = { expanding, target };
     this.pendingRumboRoom = target;
+    if (target !== room && this.gs) { this.gs.room = -1; this.gs.hold = this.t + 0.5; }
+    const nav = this.navRef.current;
+    this.navFlip = nav ? { rooms: new Set(this.slotToRoom), width: nav.getBoundingClientRect().width, expanding } : null;
     this.rumboRings = newPieces;
-    this.nextRumboRing = this.t + 0.3;
+    this.nextRumboRing = this.t + (expanding ? 1.2 : 0.5);
     try { localStorage.setItem('sala-oleaje-rumbo', id); } catch (e) {}
     const message = expanding ? extraRooms
       ? '¡El muelle se estira! Aparecieron ' + extraRooms + (extraRooms === 1 ? ' sala y ' : ' salas y ') + newPieces.length + ' piezas.'
@@ -434,8 +440,18 @@ class Component extends DCLogic {
       const target = this.pendingRumboRoom;
       this.pendingRumboRoom = null;
       this.fRoom = this.roomToSlot[target];
+      const move = this.pendingRumboMove; this.pendingRumboMove = null;
+      if (this.built && move) {
+        // Las salas todavía muestran el layout anterior: se toma esa foto como punto de partida.
+        const calm = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        this.rumboTransition = { start: this.t, expanding: move.expanding, room: move.target, calm,
+          dur: (move.expanding ? 1.45 : 1.15) * (calm ? 0.7 : 1), rooms: this.rooms.map(({ g }) => ({
+            x: g.position.x, y: g.position.y, z: g.position.z, scale: g.scale.x, angle: g.rotation.y, tilt: g.rotation.z, visible: g.visible, splash: false })) };
+      }
+      this.camShift = null;
       this.goRoom(target, 'instant');
       this.drawRoomSigns?.();
+      this.animateNav();
     }
     const navKey = this.state.rumbo + ':' + this.state.room;
     if (this.navKey !== navKey) { this.navKey = navKey; this.revealActiveRoom(); }
@@ -542,7 +558,7 @@ class Component extends DCLogic {
       rumboLabel: (mob ? '⛵ ' : 'Rumbo · ') + rumbo.title, rumboMenu: s.rumboMenu,
       rumboExpanded: String(s.rumboMenu), toggleRumbo: () => this.setState({ rumboMenu: !s.rumboMenu, rumboCheer: '' }),
       stamps: this.numberedRooms.map(k => ({ t: NM[k - 1], href: '#sala-' + k, lab: d[k] ? '✓' : this.displayNum(k), bg: d[k] ? '#3fae8a' : '#fff', fg: d[k] ? '#fff' : '#9a8a78' })),
-      navs: this.slotToRoom.map(k => ({ lab: k === 0 ? 'Inicio' : k === 8 ? 'Fin' : this.displayNum(k), mark: d[k] ? ' ✓' : '', current: k === rm ? 'page' : undefined, go: () => this.goRoom(k), bg: k === rm ? '#1f3042' : 'transparent', fg: k === rm ? '#fff' : '#1f3042' })),
+      navs: this.slotToRoom.map(k => ({ room: String(k), lab: k === 0 ? 'Inicio' : k === 8 ? 'Fin' : this.displayNum(k), mark: d[k] ? ' ✓' : '', current: k === rm ? 'page' : undefined, go: () => this.goRoom(k), bg: k === rm ? '#1f3042' : 'transparent', fg: k === rm ? '#fff' : '#1f3042' })),
       prevRoom: () => this.goRoom(this.slotToRoom[Math.max(0, slot - 1)]),
       nextRoom: () => this.goRoom(this.slotToRoom[Math.min(this.lastSlot, slot + 1)]),
       pins, op, nextLab, goNext, closeD: () => this.setState({ open: null }),
@@ -572,6 +588,33 @@ class Component extends DCLogic {
       finTitle: { surf: 'Caro se va a surfear', nave: 'Claudia sale a navegar', peque: 'Sergio juega en la playa', ocean: 'Walter mide desde el mirador' }[role],
       finTxt: { surf: 'Con olas de ' + f(m.Hs) + ' m y ' + f(m.Tp, 0) + ' s de período, Caro rema, espera la serie y se para en la tabla. Todo lo que aprendiste —el período, la dirección, las series— es lo que ella lee antes de cada sesión.', nave: 'Claudia revisó el pronóstico: Hs de ' + f(m.Hs) + ' m, escala Douglas ' + K.douglas(m.Hs) + '. Sabe que en una hora puede venir una ola de hasta ' + f(m.Hs * 1.9) + ' m, así que navega atenta y con todo preparado.', peque: 'Sergio arma su castillo lejos de la orilla, donde flamea la bandera verde. Aprendió que cada tanto llega una ola más grande que las demás, así que nunca le da la espalda al mar.', ocean: 'Walter anota en su libreta Hs, Tp y dirección, mientras la boya parpadea mar adentro. Con años de datos como estos se arma el clima de oleaje que ayuda a cuidar la costa.' }[role]
     }, dv, eqv);
+  }
+  animateNav() {
+    // La barra de salas se estira o se recoge con el muelle; los botones nuevos aparecen cuando emergen sus salas.
+    const nav = this.navRef.current, F = this.navFlip; this.navFlip = null;
+    if (!nav || !F || !nav.animate || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const token = this.navToken = (this.navToken || 0) + 1, ease = 'cubic-bezier(.2,.9,.25,1)';
+    nav.getAnimations?.({ subtree: true }).forEach(a => a.cancel());
+    nav.style.overflowX = 'auto'; nav.style.justifyContent = '';
+    const done = list => Promise.all(list.map(a => a?.finished ? a.finished.catch(() => {}) : null)).then(() => {
+      if (token !== this.navToken) return;
+      nav.style.overflowX = 'auto'; nav.style.justifyContent = ''; this.revealActiveRoom();
+    });
+    if (F.expanding) {
+      const runs = [];
+      nav.querySelectorAll('[data-nav-room]').forEach(b => {
+        if (F.rooms.has(+b.dataset.navRoom)) return;
+        const w = b.getBoundingClientRect().width, shut = { maxWidth: '0px', minWidth: '0px', paddingLeft: '0px', paddingRight: '0px', marginLeft: '-2px' };
+        runs.push(b.animate([shut, { maxWidth: w + 'px', minWidth: '0px', paddingLeft: '8px', paddingRight: '8px', marginLeft: '0px' }], { duration: 440, easing: ease }));
+        runs.push(b.animate([{ opacity: 0, transform: 'translateY(6px) scale(0.6)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 480, easing: 'cubic-bezier(.3,1.5,.5,1)', fill: 'backwards' }));
+      });
+      done(runs);
+      return;
+    }
+    const width = nav.getBoundingClientRect().width;
+    if (F.width - width < 1) return;
+    nav.style.overflowX = 'hidden'; nav.style.justifyContent = 'center';
+    done([nav.animate([{ width: F.width + 'px' }, { width: width + 'px' }], { duration: 420, delay: 250, easing: ease, fill: 'backwards' })]);
   }
   roomSection(room) { return this.museumRef.current?.querySelector('[data-room="' + room + '"]'); }
   goRoom(room, behavior = 'smooth') {
@@ -612,6 +655,22 @@ class Component extends DCLogic {
   view(slot) {
     if (slot >= this.lastSlot) return { t: [this.lastSlot * 8, -1.2, -26], d: 30 };
     return { t: [slot * 16, -0.4, 0.4], d: 21.5 };
+  }
+  seaEta(wx, wz, t) {
+    const sum = list => { let v = 0; for (const q of list || []) v += q.A * Math.cos(q.kx * (wx - 56) + q.kz * (wz + 20) - q.w * t + q.ph); return v; };
+    const v = sum(this.seaW), P = this.seaWprev, b = P && t - this.seaWt < 1.6 ? (t - this.seaWt) / 1.6 : 1;
+    return b < 1 ? v * b * b * (3 - 2 * b) + sum(P) * (1 - b * b * (3 - 2 * b)) : v;
+  }
+  splashAt(x, z, s, rising) {
+    if (!this.splashFx) return;
+    const F = this.splashFx.reduce((a, b) => (b.t0 < a.t0 ? b : a));
+    Object.assign(F, { t0: this.t, x, z, s, rising });
+    if (this.props.sonido === false || !navigator.userActivation?.hasBeenActive) return;
+    this.ensureAudio(); const ac = this.ac; if (!ac) return;
+    const o = ac.createOscillator(), v = ac.createGain(), n = ac.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(rising ? 150 : 420, n); o.frequency.exponentialRampToValueAtTime(rising ? 380 : 130, n + 0.22);
+    v.gain.setValueAtTime(0.0001, n); v.gain.linearRampToValueAtTime(0.035, n + 0.02); v.gain.exponentialRampToValueAtTime(0.0001, n + 0.32);
+    o.connect(v).connect(ac.destination); o.start(n); o.stop(n + 0.36);
   }
   buoyEta(X, t) { let v = 0; for (const q of this.c1comps) v += q.a * Math.cos(q.k * X - q.w * t + q.ph); return v; }
   drawSea() {
@@ -760,7 +819,7 @@ class Component extends DCLogic {
       [['#3f8fcf', 'Diseñar puertos'], ['#e9b35a', 'Cuidar las playas'], ['#ef7f5f', 'Avisar marejadas']].forEach((q, i) => { c.fillStyle = q[0]; c.beginPath(); c.arc(52, 122 + i * 92, 28, 0, 7); c.fill(); c.fillStyle = '#1f3042'; c.font = "700 30px 'Bricolage Grotesque','Noto Sans', sans-serif"; c.fillText(q[1], 100, 133 + i * 92); });
       posterC[1].needsUpdate = true; this._ek = null; this._zkey = null; this._mk = null; this._bk = null; this._cal = null; this.sync3(); };
 
-    { const p = this.rooms[0].p; cyl(p, 3.4, 3.4, 0.04, M('alfombra', 0xf5c451), 0.6, 0.52, 1.2, 48);
+    { const p = this.rooms[0].p; cyl(p, 3.4, 3.4, 0.04, M('alfombra', 0xf5c451), 0.6, 0.52, 1.05, 48);
       this.chObj['0-0'] = lighthouse(p, -3, -3, 0.9, this.touch('0-0', null));
       const boat = new THREE.Group(); boat.position.set(-3.0, 0.5, -0.5); boat.rotation.y = 1.25; this.boat = boat; p.add(boat);
       box(boat, 2.2, 0.45, 0.9, M('coral', 0xef7f5f), 0, 0.3, 0); box(boat, 0.8, 0.45, 0.7, M('blanco', 0xfbf6ee), -0.3, 0.75, 0); cyl(boat, 0.04, 0.04, 1.8, M('pilote', 0x9a7452), 0.4, 1.4, 0);
@@ -886,7 +945,7 @@ class Component extends DCLogic {
       const strings = [0x3fae8a, 0x5b9bd5, 0xef7f5f].map((c, i) => box(gt, 0.014, 1.85, 0.014, M('cuerda' + i, c), (i - 1) * 0.04, 1.58, 0.1));
       hot(gt, 'Guitarra: cada cuerda es una onda simple', this.touch('5-2', () => { this.pluckT = this.t; this.playChord(); })); this.guitar = { strings }; }
 
-    { const p = this.rooms[6].p, T = this.top || (this.buildTop(), this.top), DW = 8.0, DH = DW * T.GY / T.GX, cx = 0.1, cz = 0.9, y0 = 1.62;
+    { const p = this.rooms[6].p, T = this.top || (this.buildTop(), this.top), DW = 8.0, DH = DW * T.GY / T.GX, cx = 0.1, cz = 0.4, y0 = 1.62;
       box(p, DW + 0.5, 0.6, DH + 0.5, M('piedra', 0xcdbfae), cx, 0.8, cz); box(p, DW, 0.02, DH, M('fondo-pileta', 0x2d6f96), cx, 1.11, cz);
       const wmS = new THREE.MeshStandardMaterial({ color: 0x3f9cc4, transparent: true, opacity: 0.55, roughness: 0.2, name: 'agua-lados', depthWrite: false });
       box(p, DW, 0.5, 0.03, wmS, cx, 1.36, cz + DH / 2); box(p, DW, 0.5, 0.03, wmS, cx, 1.36, cz - DH / 2); box(p, 0.03, 0.5, DH, wmS, cx + DW / 2, 1.36, cz); box(p, 0.03, 0.5, DH, wmS, cx - DW / 2, 1.36, cz);
@@ -895,7 +954,7 @@ class Component extends DCLogic {
       const deck = add(new THREE.Mesh(g6, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.35, flatShading: true, name: 'agua-direccional' })), p, cx, y0, cz); deck.userData.noPop = true;
       hot(deck, 'Toca el lado desde donde vienen las olas', this.touch('6-1', h => { const l = deck.worldToLocal(h.point.clone()); this.setState({ thW: Math.round((((Math.atan2(l.x, -l.z) * 180 / Math.PI) + 360) % 360) / 5) * 5 % 360 }); })); this.chObj['6-1'] = deck;
       const arrow = c => { const g = new THREE.Group(); p.add(g); const sh = cyl(g, 0.08, 0.08, 1.3, M('flecha' + c, c), 0, 0, 0, 12); sh.geometry.rotateX(Math.PI / 2); const cn = cyl(g, 0, 0.26, 0.5, M('flecha' + c, c), 0, 0, 0.85, 20); cn.geometry.rotateX(Math.PI / 2); return g; };
-      const comp = new THREE.Group(); comp.position.set(3.4, 0.5, 3.7); p.add(comp); cyl(comp, 0.14, 0.24, 0.9, M('pilote', 0x9a7452), 0, 0.45, 0, 16); cyl(comp, 0.78, 0.8, 0.1, M('marino', 0x1f3042), 0, 0.95, 0, 48); const cc = tex(256, 256), cx2 = cc[0].getContext('2d'); cx2.fillStyle = '#fffaf2'; cx2.beginPath(); cx2.arc(128, 128, 126, 0, 7); cx2.fill(); cx2.fillStyle = '#e9dcc8'; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, L = i % 2 ? 70 : 104; cx2.beginPath(); cx2.moveTo(128 + Math.sin(a) * L, 128 - Math.cos(a) * L); cx2.lineTo(128 + Math.sin(a + 0.35) * 22, 128 - Math.cos(a + 0.35) * 22); cx2.lineTo(128 + Math.sin(a - 0.35) * 22, 128 - Math.cos(a - 0.35) * 22); cx2.fill(); } cx2.font = "800 34px 'Bricolage Grotesque','Noto Sans', sans-serif"; cx2.textAlign = 'center'; cx2.textBaseline = 'middle'; [['N', 0, '#ef7f5f'], ['E', 90, '#1f3042'], ['S', 180, '#1f3042'], ['O', 270, '#1f3042']].forEach(q => { const a = q[1] * Math.PI / 180; cx2.fillStyle = q[2]; cx2.fillText(q[0], 128 + Math.sin(a) * 104, 128 - Math.cos(a) * 104); }); cc[1].needsUpdate = true; const face = new THREE.Mesh(new THREE.CircleGeometry(0.74, 48), new THREE.MeshBasicMaterial({ map: cc[1], name: 'rosa-vientos' })); face.geometry.rotateX(-Math.PI / 2); face.position.y = 1.005; comp.add(face);
+      const comp = new THREE.Group(); comp.position.set(3.45, 0.5, 3.8); comp.scale.setScalar(0.8); p.add(comp); cyl(comp, 0.14, 0.24, 0.9, M('pilote', 0x9a7452), 0, 0.45, 0, 16); cyl(comp, 0.78, 0.8, 0.1, M('marino', 0x1f3042), 0, 0.95, 0, 48); const cc = tex(256, 256), cx2 = cc[0].getContext('2d'); cx2.fillStyle = '#fffaf2'; cx2.beginPath(); cx2.arc(128, 128, 126, 0, 7); cx2.fill(); cx2.fillStyle = '#e9dcc8'; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, L = i % 2 ? 70 : 104; cx2.beginPath(); cx2.moveTo(128 + Math.sin(a) * L, 128 - Math.cos(a) * L); cx2.lineTo(128 + Math.sin(a + 0.35) * 22, 128 - Math.cos(a + 0.35) * 22); cx2.lineTo(128 + Math.sin(a - 0.35) * 22, 128 - Math.cos(a - 0.35) * 22); cx2.fill(); } cx2.font = "800 34px 'Bricolage Grotesque','Noto Sans', sans-serif"; cx2.textAlign = 'center'; cx2.textBaseline = 'middle'; [['N', 0, '#ef7f5f'], ['E', 90, '#1f3042'], ['S', 180, '#1f3042'], ['O', 270, '#1f3042']].forEach(q => { const a = q[1] * Math.PI / 180; cx2.fillStyle = q[2]; cx2.fillText(q[0], 128 + Math.sin(a) * 104, 128 - Math.cos(a) * 104); }); cc[1].needsUpdate = true; const face = new THREE.Mesh(new THREE.CircleGeometry(0.74, 48), new THREE.MeshBasicMaterial({ map: cc[1], name: 'rosa-vientos' })); face.geometry.rotateX(-Math.PI / 2); face.position.y = 1.005; comp.add(face);
       const ndl = new THREE.Group(); comp.add(ndl); this.ndl = ndl; const ndS = new THREE.Group(); comp.add(ndS); this.ndlS = ndS; const sn2 = cyl(ndS, 0, 0.1, 0.9, M('aguja-fondo', 0x3fae8a), 0, 1.1, -0.26, 3); sn2.geometry.rotateX(-Math.PI / 2); sn2.scale.set(0.5, 0.5, 0.5); const nn = cyl(ndl, 0, 0.18, 0.9, M('coral', 0xef7f5f), 0, 1.06, -0.2, 3); nn.geometry.rotateX(-Math.PI / 2); nn.scale.set(0.6, 0.6, 0.6); const ss = cyl(ndl, 0, 0.18, 0.9, M('marino', 0x1f3042), 0, 1.06, 0.2, 3); ss.geometry.rotateX(Math.PI / 2); ss.scale.set(0.6, 0.6, 0.6);
       hot(comp, 'Rosa de los vientos: girar el viento 45°', this.touch('6-2', () => this.setState(s => ({ thW: (s.thW + 45) % 360 })))); this.chObj['6-2'] = comp;
       const tb = new THREE.Group(); p.add(tb); box(tb, 0.9, 0.22, 0.38, M('coral', 0xef7f5f), 0, 0.08, 0); box(tb, 0.3, 0.2, 0.26, M('blanco', 0xfbf6ee), -0.12, 0.28, 0); cyl(tb, 0.02, 0.02, 0.7, M('pilote', 0x9a7452), 0.12, 0.5, 0, 8);
@@ -924,13 +983,24 @@ class Component extends DCLogic {
       const lec = new THREE.Group(); lec.position.set(-3.6, 0.5, 2.6); p.add(lec); cyl(lec, 0.06, 0.1, 0.9, M('pilote', 0x9a7452), 0, 0.45, 0, 8); const bk = box(lec, 0.6, 0.06, 0.45, M('coral', 0xef7f5f), 0, 0.95, 0); bk.rotation.x = -0.4; box(lec, 0.5, 0.02, 0.36, M('papel', 0xffffff), 0, 0.99, 0.01).rotation.x = -0.4;
       hot(lec, 'Libro de visitas: tu pasaporte', this.touch('8-0', null)); this.chObj['8-0'] = lec;
       const SC = {}, R8 = Component.ROLES;
-      { const sg = new THREE.Group(); p.add(sg); const wsh = new THREE.Shape(); [[1.3, 0], [-1.0, 0], [-1.0, 0.15], [-0.35, 0.85], [0.1, 1.28], [0.45, 1.27], [0.7, 1.05], [0.95, 0.6], [1.3, 0.1]].forEach((q, i) => i ? wsh.lineTo(q[0], q[1]) : wsh.moveTo(q[0], q[1])); const wgeo = new THREE.ExtrudeGeometry(wsh, { depth: 4.4, bevelEnabled: false, curveSegments: 8 }); wgeo.rotateY(-Math.PI / 2); wgeo.translate(2.2, 0, 0);
-        const wv = add(new THREE.Mesh(wgeo, new THREE.MeshStandardMaterial({ color: 0x3f9cc4, roughness: 0.25, flatShading: true, name: 'ola-surf' })), sg, -1.1, 0.5, -2.2); const foamS = []; for (let i = 0; i < 9; i++) foamS.push(sph(sg, 0.16, M('blanco', 0xfbf6ee), 0, 0, 0)); const lipF = Array.from({ length: 11 }, () => {
-          const lip = box(sg, 0.405, 0.075, 0.16, M('blanco', 0xfbf6ee), 0, 0, 0);
-          lip.castShadow = false;
-          return lip;
-        });
-        const rider = new THREE.Group(); sg.add(rider); const bd = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 1.15, 6, 16), M('tabla', 0xf5c451)), rider, 0, 0.05, 0); bd.rotation.z = Math.PI / 2; bd.scale.set(0.25, 1, 1.25); box(bd, 0.3, 1.2, 0.001, M('coral', 0xef7f5f), 0, 0, 0); const fg = mkFig(R8[2], 0.8); fg.position.y = 0.1; fg.rotation.y = -Math.PI / 4; if (fg.userData.carry) fg.userData.carry.visible = false; rider.add(fg); const strk = []; for (let i = 0; i < 6; i++) { const b = box(sg, 0.8, 0.025, 0.025, M('blanco', 0xfbf6ee), 0, 0, 0); b.castShadow = false; strk.push(b); } SC.surf = { g: sg, rider, fig: fg, wv, foamS, lipF, strk }; }
+      {
+        // Ola de Caro: superficie que se recalcula en cada cuadro, con un labio que rompe a lo largo de la cresta.
+        const sg = new THREE.Group(); p.add(sg);
+        const NA = 30, KP = 13, SEG = 2, NC = (KP - 1) * SEG + 1, geo = new THREE.BufferGeometry(), idx = [];
+        for (let i = 0; i < NA; i++) for (let j = 0; j < NC - 1; j++) { const a = i * NC + j, b = a + NC; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+        geo.setIndex(idx);
+        geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((NA + 1) * NC * 3), 3).setUsage(THREE.DynamicDrawUsage));
+        geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array((NA + 1) * NC * 3), 3).setUsage(THREE.DynamicDrawUsage));
+        geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(-1.1, 1.0, -1.3), 3.4);
+        const wv = add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.3, metalness: 0.02, flatShading: true, side: THREE.DoubleSide, name: 'ola-surf' })), sg, 0, 0, 0);
+        wv.receiveShadow = false;
+        const spray = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), M('blanco', 0xfbf6ee), 26);
+        spray.instanceMatrix.setUsage(THREE.DynamicDrawUsage); spray.frustumCulled = false; spray.castShadow = false; sg.add(spray);
+        const rider = new THREE.Group(); sg.add(rider); const bd = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 1.15, 6, 16), M('tabla', 0xf5c451)), rider, 0, 0.05, 0); bd.rotation.z = Math.PI / 2; bd.scale.set(0.25, 1, 1.25); box(bd, 0.3, 1.2, 0.001, M('coral', 0xef7f5f), 0, 0, 0);
+        const fg = mkFig(R8[2], 0.8); fg.position.y = 0.1; if (fg.userData.carry) fg.userData.carry.visible = false; rider.add(fg);
+        const C3 = [0x2f7fa3, 0x3f9cc4, 0x6cc6d3, 0x3a8fb5, 0x2a6a86, 0xfbf6ee, 0x5fb3d0].map(c => new THREE.Color(c));
+        SC.surf = { g: sg, rider, fig: fg, wv, spray, NA, KP, SEG, NC, C3, ctl: new Float32Array(KP * 2),
+          tmp: new THREE.Object3D(), v: [0, 1, 2].map(() => new THREE.Vector3()), c: new THREE.Color() }; }
       {
         const ng = new THREE.Group(); p.add(ng);
         const bt = new THREE.Group(), hull = this.w6.boat.clone(true);
@@ -951,7 +1021,7 @@ class Component extends DCLogic {
         const green = M('bandera-verde', 0x3fae8a).clone(); green.side = THREE.DoubleSide;
         const flag = add(new THREE.Mesh(cloth, green), fl, 0.02, 2.15, 0);
         flag.userData.rest = cloth.attributes.position.array.slice(); SC.peque = { g: pg, fig: fg, flag }; }
-      { const og = new THREE.Group(); p.add(og); const mv = new THREE.Group(); mv.position.set(-3.2, 0.5, -3.2); og.add(mv); [[-0.6, -0.6], [0.6, -0.6], [-0.6, 0.6], [0.6, 0.6]].forEach(q => cyl(mv, 0.06, 0.07, 2.2, M('pilote', 0x9a7452), q[0], 1.1, q[1], 8)); box(mv, 1.5, 0.12, 1.5, M('piso', 0xe7c49a), 0, 2.25, 0);
+      { const og = new THREE.Group(); p.add(og); const mv = new THREE.Group(); mv.position.set(-2.85, 0.5, -2.85); og.add(mv); [[-0.6, -0.6], [0.6, -0.6], [-0.6, 0.6], [0.6, 0.6]].forEach(q => cyl(mv, 0.06, 0.07, 2.2, M('pilote', 0x9a7452), q[0], 1.1, q[1], 8)); box(mv, 1.5, 0.12, 1.5, M('piso', 0xe7c49a), 0, 2.25, 0);
         box(mv, 1.5, 0.4, 0.05, M('blanco', 0xfbf6ee), 0, 2.5, -0.72); box(mv, 0.05, 0.4, 1.5, M('blanco', 0xfbf6ee), -0.72, 2.5, 0); const fg = mkFig(R8[0], 0.72); fg.position.set(-0.15, 2.31, -0.15); mv.add(fg); box(fg.userData.arms[1], 0.26, 0.32, 0.03, M('coral', 0xef7f5f), 0.05, -0.45, 0.12); cyl(fg.userData.arms[0], 0.014, 0.014, 0.2, M('marino', 0x1f3042), 0, -0.5, 0.06, 6);
         const tri = new THREE.Group(); tri.position.set(0.4, 2.31, 0.4); mv.add(tri); [0, 2.1, 4.2].forEach(a => { const l = cyl(tri, 0.015, 0.015, 0.7, M('marino', 0x1f3042), Math.sin(a) * 0.12, 0.33, Math.cos(a) * 0.12, 6); l.rotation.set(Math.cos(a) * 0.3, 0, -Math.sin(a) * 0.3); }); const hd = box(tri, 0.22, 0.14, 0.14, M('marino', 0x1f3042), 0, 0.72, 0); hd.rotation.y = Math.PI / 4; const ln = cyl(hd, 0.05, 0.06, 0.18, M('boya', 0xf5c451), 0.14, 0, 0, 12); ln.rotation.z = Math.PI / 2;
         const bz = buoy(og, 0.4, 0.4, 0.5); bz.g.position.y = 0.55; SC.ocean = { g: og, fig: fg, buoy: bz }; }
@@ -961,6 +1031,21 @@ class Component extends DCLogic {
       for (let i = 0; i < 20; i++) { const d = sph(cg, 1, M(i % 3 ? 'duna' : 'pasto', i % 3 ? 0xead0a0 : 0x9cc59a), -250 + i * 26 + Component.K.hash(i) * 10, 0.5, -4 - Component.K.hash(i + 9) * 6); d.scale.set(9 + Component.K.hash(i + 3) * 6, 2 + Component.K.hash(i + 5) * 2.5, 5); d.castShadow = false; }
       const lh = lighthouse(cg, 30, -6, 2.4); lh.position.y = 0.6; }
     this.fish = []; for (let i = 0; i < 14; i++) { const fg = new THREE.Group(); const b = sph(fg, 0.28, M(i % 3 ? 'pez' : 'pez2', i % 3 ? 0xf5a45b : 0xf5c451), 0, 0, 0); b.scale.set(1.5, 0.8, 0.6); const tl = cyl(fg, 0, 0.24, 0.32, M(i % 3 ? 'pez' : 'pez2', 0), -0.52, 0, 0, 8); tl.rotation.z = -Math.PI / 2; sph(fg, 0.04, M('ojo', 0x1f3042), 0.3, 0.07, 0.14); fg.visible = false; S.add(fg); this.fish.push({ g: fg, room: i % 9, per: 5 + Component.K.hash(i + 200) * 6, off: Component.K.hash(i + 300) * 10, ang: Component.K.hash(i + 400) * 6.28 }); }
+    { const rg = new THREE.RingGeometry(0.8, 1, 56); rg.rotateX(-Math.PI / 2);
+      this.splashFx = Array.from({ length: 4 }, () => { const m = new THREE.Mesh(rg, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, name: 'salpicadura' })); m.visible = false; S.add(m); return { m, t0: -9, x: 0, z: 0, s: 1, rising: false }; });
+      const ico = new THREE.IcosahedronGeometry(1, 0), mk = (n, name) => { const im = new THREE.InstancedMesh(ico, M('espuma', 0xffffff), n); im.name = name; im.frustumCulled = false; im.castShadow = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); S.add(im); return im; };
+      this.splashDrops = mk(64, 'gotas');
+      const tg = new THREE.TorusGeometry(0.48, 0.045, 5, 20); tg.rotateX(Math.PI / 2);
+      this.pileFoam = new THREE.InstancedMesh(tg, new THREE.MeshBasicMaterial({ color: 0xe6f6f3, transparent: true, opacity: 0.6, depthWrite: false, name: 'espuma-pilotes' }), 36); this.pileFoam.frustumCulled = false; this.pileFoam.castShadow = false; this.pileFoam.instanceMatrix.setUsage(THREE.DynamicDrawUsage); S.add(this.pileFoam);
+      this.fxObj = new THREE.Object3D();
+      this.gulls = [0, 1, 2].map(i => { const g = new THREE.Group(); S.add(g);
+        const body = sph(g, 0.16, M('blanco', 0xfbf6ee), 0, 0, 0); body.scale.set(2.1, 0.8, 0.85); sph(g, 0.1, M('blanco', 0xfbf6ee), 0.34, 0.06, 0);
+        const beak = cyl(g, 0, 0.035, 0.12, M('boya', 0xf5c451), 0.47, 0.05, 0, 6); beak.rotation.z = -Math.PI / 2;
+        // Alas en «M»: tramo interior hacia arriba y punta oscura quebrada hacia abajo.
+        const wings = [-1, 1].map(sd => { const w = new THREE.Group(); w.position.set(0.02, 0.05, sd * 0.08); g.add(w); box(w, 0.3, 0.024, 0.42, M('blanco', 0xfbf6ee), 0, 0, sd * 0.21);
+          const tip = new THREE.Group(); tip.position.set(0, 0, sd * 0.42); tip.rotation.x = sd * 0.5; w.add(tip); box(tip, 0.24, 0.022, 0.34, M('blanco', 0xfbf6ee), -0.03, 0, sd * 0.17); box(tip, 0.16, 0.024, 0.12, M('marino', 0x1f3042), -0.06, 0, sd * 0.3); return w; });
+        g.traverse(m => { if (m.isMesh) m.castShadow = m.receiveShadow = false; });
+        return { g, wings, i }; }); }
     this.rings = []; for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.035, 8, 40), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, name: 'onda-sonora' })); m.visible = false; S.add(m); this.rings.push({ m, t0: -9, y0: 0 }); }
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(signs);
     this.built = true; if (window.ResizeObserver) { this.ro = new ResizeObserver(() => this.resize3()); this.ro.observe(host); } this.resize3(); this.measure(); this.sync3();
@@ -1055,28 +1140,15 @@ class Component extends DCLogic {
     }
   }
 
-  frame3(dt) {
-    if (!this.R || !this.built) return;
-    { const pr = this.R.getPixelRatio(), W0 = window.innerWidth, H0 = window.innerHeight; if (W0 && H0 && (this.R.domElement.width !== Math.round(W0 * pr) || this.R.domElement.height !== Math.round(H0 * pr) || !isFinite(this.cam.aspect))) this.resize3(); }
-    const THREE = this.T3, K = Component.K, s = this.state, t = this.t, f = this.fRoom || 0, fl = Math.floor(f), u = f - fl, sm = x => x * x * (3 - 2 * x);
-    const fe = Math.min(this.lastSlot, fl + sm(Math.max(0, Math.min(1, (u - 0.2) / 0.6)))), k0 = Math.floor(fe), q = fe - k0, A = this.view(k0), B = this.view(Math.min(this.lastSlot, k0 + 1)), D = this.dir;
-    let tx = A.t[0] + (B.t[0] - A.t[0]) * q, ty = A.t[1] + (B.t[1] - A.t[1]) * q, tz = A.t[2] + (B.t[2] - A.t[2]) * q, d = A.d + (B.d - A.d) * q;
-    const rk = this.slotToRoom[Math.round(f)], oc = s.open ? this.chInfo(s.open) : null;
-    if (oc && oc.room === rk && rk >= 1 && rk <= 7) { const w = this.anchorW(oc); tx += (w.x - tx) * 0.28; ty += (w.y - ty) * 0.15; tz += (w.z - tz) * 0.28; d *= 0.86; }
-    const k = this.settleFrame ? 1 : 1 - Math.exp(-dt * 3.2), cp = this.camP, ct = this.camT;
-    ct.x += (tx - ct.x) * k; ct.y += (ty - ct.y) * k; ct.z += (tz - ct.z) * k;
-    cp.x += (tx + D[0] * d + this.px * 1.6 - cp.x) * k; cp.y += (ty + D[1] * d - this.py * 1.2 - cp.y) * k; cp.z += (tz + D[2] * d - this.px * 1 - cp.z) * k;
-    this.cam.position.copy(cp); this.cam.lookAt(ct); this.sun.position.set(ct.x + 9, ct.y + 22, ct.z + 7); this.sun.target.position.copy(ct);
-    { const Wd = window.innerWidth, Hd = window.innerHeight, mob = Wd < 820, ox = oc && !mob ? (Math.min(440, Wd - 24) + 12) / 2 : (!mob ? -80 : 0), oy = oc && mob ? Hd * 0.28 : 0;
-      if (Math.abs(ox - this.offX) > 0.3 || Math.abs(oy - this.offY) > 0.3) { this.offX += (ox - this.offX) * k; this.offY += (oy - this.offY) * k; this.cam.setViewOffset(Wd, Hd, this.offX, this.offY, Wd, Hd); this.cam.updateProjectionMatrix(); } }
-    const finalStart = this.lastSlot - 1, czAll = sm(Math.max(0, Math.min(1, f - finalStart)));
+  layoutRooms(f, t, k, rk) {
+    const D = this.dir, sm = x => x * x * (3 - 2 * x), cl = x => Math.max(0, Math.min(1, x));
+    const finalStart = this.lastSlot - 1, czAll = sm(cl(f - finalStart));
     const CX = this.lastSlot * 8, CZ = -26, RR = 27, phc = Math.atan2(D[2], D[0]);
-    const transition = this.rumboTransition;
-    const phase = !transition || this.settleFrame ? 1 : Math.min(1, (t - transition.start) / 1.2);
-    const blend = sm(phase);
+    const transition = this.rumboTransition, since = !transition || this.settleFrame ? Infinity : t - transition.start;
+    const shift = { x: 0, z: 0 };
     this.rooms.forEach((r, id) => {
       const g = r.g, j = this.roomToSlot[id], from = transition?.rooms[id];
-      let x = g.position.x, y = -7, z = g.position.z, scale = 0.001, angle = g.rotation.y;
+      let x = g.position.x, y = -7, z = g.position.z, scale = 0.001, angle = g.rotation.y, tilt = 0;
       if (id === 8) {
         r.nr = czAll; x = CX; y = -3 - (1 - czAll) * 4; z = CZ; scale = Math.max(0.001, czAll);
       } else if (j == null) r.nr = 0;
@@ -1090,17 +1162,109 @@ class Component extends DCLogic {
         x = j * 16 + (ringX - j * 16) * ci; y = -3 + Math.sin(Math.PI * ci) * 2.5; z = ringZ * ci;
         angle = Math.atan2(Math.sin(ps), Math.cos(ps)) * ci;
       }
-      if (from && phase < 1) {
-        const startX = from.visible ? from.x : x, startZ = from.visible ? from.z : z;
-        x = startX + (x - startX) * blend; z = startZ + (z - startZ) * blend;
-        y = from.y + (y - from.y) * blend + (!from.visible && j != null && id !== 8 ? Math.sin(Math.PI * phase) * 2.5 : 0);
-        scale = from.scale + (scale - from.scale) * blend;
-        angle = from.angle + (angle - from.angle) * blend;
+      const fx = x, fz = z;
+      if (from && since < transition.dur) {
+        const shown = id === 8 ? scale > 0.01 : j != null, calm = transition.calm;
+        if (from.visible && !shown) {
+          // La sala que sale se inclina y se hunde en el mar donde estaba.
+          const a = cl(since / 0.65);
+          x = from.x; z = from.z; angle = from.angle; y = from.y - 11 * a * a; tilt = calm ? 0 : from.tilt + ((id % 2 ? 0.1 : -0.1) - from.tilt) * a;
+          scale = a < 1 ? from.scale : 0.001;
+          if (!from.splash && a > 0.42) { from.splash = true; this.splashAt(x, z, from.scale, false); }
+        } else if (!from.visible && shown) {
+          // La sala nueva emerge en su lugar cuando el muelle ya le hizo espacio, con un pequeño rebote.
+          const a = cl((since - (transition.expanding ? 0.45 : 0.2)) / 0.9);
+          const e = calm ? sm(a) : 1 + 2.4 * (a - 1) ** 3 + 1.4 * (a - 1) ** 2;
+          y -= 11 * (1 - e); tilt = calm ? 0 : 0.07 * (1 - a) * Math.sin(a * 10);
+          if (a <= 0) scale = 0.001;
+          if (!from.splash && a > 0.04) { from.splash = true; this.splashAt(x, z, scale, true); }
+        } else if (from.visible) {
+          // Las salas que siguen se corren después de que se hunde la que sale, o antes de que emerja la nueva.
+          const a = transition.expanding ? sm(cl(since / 0.8)) : sm(cl((since - 0.3) / 0.75));
+          x = from.x + (x - from.x) * a; z = from.z + (z - from.z) * a; y = from.y + (y - from.y) * a;
+          scale = from.scale + (scale - from.scale) * a; angle = from.angle + (angle - from.angle) * a; tilt = from.tilt * (1 - a);
+        }
       }
+      if (id === rk) { shift.x = x - fx; shift.z = z - fz; }
       g.visible = scale > 0.01;
-      g.position.set(x, y, z); g.scale.setScalar(scale); g.rotation.y = angle;
+      g.position.set(x, y, z); g.scale.setScalar(scale); g.rotation.set(0, angle, tilt);
     });
-    if (transition && phase >= 1) this.rumboTransition = null;
+    return shift;
+  }
+
+  animateFx(t) {
+    const K = Component.K, o = this.fxObj; if (!o) return;
+    // Salpicadura: anillo de espuma sobre el mar y gotas que saltan alrededor del muelle.
+    let n = 0;
+    this.splashFx.forEach((F, si) => {
+      const age = t - F.t0, a = age / 1.6, y0 = -5.15 + this.seaEta(F.x, F.z, t), on = a >= 0 && a < 1;
+      F.m.visible = on;
+      if (on) { F.m.position.set(F.x, y0, F.z); F.m.scale.setScalar(F.s * (4.8 + 2.2 * Math.sqrt(a))); F.m.material.opacity = 0.55 * (1 - a) ** 1.6; }
+      for (let i = 0; i < 16; i++, n++) {
+        const h1 = K.hash(i + si * 31 + 1200), h2 = K.hash(i + si * 31 + 1300), h3 = K.hash(i + si * 31 + 1400), ang = (i + h3 * 2.5) / 16 * Math.PI * 2;
+        const up = 3 + 2.6 * h1, y = y0 + up * age - 13 * age * age, r = F.s * (3.6 + 1.6 * h2) + (0.6 + 1.4 * h3) * age;
+        const alive = on && y > y0 - 0.05, sc = alive ? F.s * (0.05 + 0.1 * h2 * h3 + 0.04 * h1) * (1 - 0.6 * a) : 0.0001;
+        o.position.set(F.x + Math.cos(ang) * r, y, F.z + Math.sin(ang) * r); o.rotation.set(age * 4 + i, i, 0); o.scale.setScalar(sc);
+        o.updateMatrix(); this.splashDrops.setMatrixAt(n, o.matrix);
+      }
+    });
+    this.splashDrops.instanceMatrix.needsUpdate = true;
+    // Espuma donde los pilotes entran al agua.
+    n = 0;
+    this.rooms.forEach((r, id) => {
+      const g = r.g, L = id === 8 ? 3 : 3.9, sc = g.scale.x, c = Math.cos(g.rotation.y), sn = Math.sin(g.rotation.y);
+      [[-L, -L], [L, -L], [-L, L], [L, L]].forEach(([px, pz]) => {
+        const wx = g.position.x + (px * c + pz * sn) * sc, wz = g.position.z + (-px * sn + pz * c) * sc, sy = -5.2 + this.seaEta(wx, wz, t);
+        const wet = g.visible && sy > g.position.y - 3.8 * sc && sy < g.position.y + 0.2 * sc;
+        const k = wet ? sc * (1 + 0.1 * Math.sin(t * 1.7 + n * 1.3)) : 0.0001, q = wet ? 0.12 * Math.sin(t * 1.1 + n * 2.1) : 0;
+        o.position.set(wx, sy + 0.03, wz); o.rotation.set(0, n, 0); o.scale.set(k * (1 + q), k, k * (1 - q));
+        o.updateMatrix(); this.pileFoam.setMatrixAt(n++, o.matrix);
+      });
+    });
+    this.pileFoam.instanceMatrix.needsUpdate = true;
+    // Gaviotas que planean y aletean alrededor de la sala visible.
+    const c = this.camT, D = this.dir, hl = Math.hypot(D[0], D[2]), bx = D[0] / hl, bz = D[2] / hl, fin = this.rooms[8].nr;
+    const calm = this.calmFx ?? (this.calmFx = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+    this.gulls.forEach(G => {
+      // Vuelan detrás del muelle, vistas desde la cámara, para no tapar las piezas; en el Final quedan dentro del anillo de salas.
+      G.g.visible = !calm; if (calm) return;
+      const i = G.i, w = 0.12 + 0.03 * i, a = t * w + i * 2.1, R = (15 + 3 * i) * (1 - fin) + 11 * fin, back = (15 + 2 * i) * (1 - fin) + (11 + i) * fin;
+      const ca = Math.cos(a) * R, sa = Math.sin(a) * 3.5;
+      G.g.position.set(c.x - bx * back - bz * ca + bx * sa, c.y + 0.6 + 0.8 * i + 0.4 * Math.sin(t * 0.7 + i), Math.min(c.z - 6.5, c.z - bz * back + bx * ca + bz * sa));
+      const vx = bz * Math.sin(a) * R + bx * Math.cos(a) * 3.5, vz = -bx * Math.sin(a) * R + bz * Math.cos(a) * 3.5;
+      G.g.rotation.set(-0.25, Math.atan2(-vz, vx), 0.05 * Math.sin(t * 1.3 + i), 'YXZ');
+      const flap = Math.max(0, Math.sin(t * 0.8 + i * 1.7)), beat = Math.sin(t * 8 + i * 2);
+      G.wings.forEach((wg, sd) => { wg.rotation.x = (sd ? -1 : 1) * (0.28 + flap * 0.5 * beat); });
+    });
+  }
+
+  frame3(dt) {
+    if (!this.R || !this.built) return;
+    { const pr = this.R.getPixelRatio(), W0 = window.innerWidth, H0 = window.innerHeight; if (W0 && H0 && (this.R.domElement.width !== Math.round(W0 * pr) || this.R.domElement.height !== Math.round(H0 * pr) || !isFinite(this.cam.aspect))) this.resize3(); }
+    const THREE = this.T3, K = Component.K, s = this.state, t = this.t, f = this.fRoom || 0, fl = Math.floor(f), u = f - fl, sm = x => x * x * (3 - 2 * x);
+    const fe = Math.min(this.lastSlot, fl + sm(Math.max(0, Math.min(1, (u - 0.2) / 0.6)))), k0 = Math.floor(fe), q = fe - k0, A = this.view(k0), B = this.view(Math.min(this.lastSlot, k0 + 1)), D = this.dir;
+    let tx = A.t[0] + (B.t[0] - A.t[0]) * q, ty = A.t[1] + (B.t[1] - A.t[1]) * q, tz = A.t[2] + (B.t[2] - A.t[2]) * q, d = A.d + (B.d - A.d) * q;
+    const rk = this.slotToRoom[Math.round(f)], oc = s.open ? this.chInfo(s.open) : null;
+    const k = this.settleFrame ? 1 : 1 - Math.exp(-dt * 3.2), cp = this.camP, ct = this.camT;
+    const T = this.rumboTransition;
+    if (T && T.room !== rk) T.follow = false;
+    const follow = T && T.follow !== false && !this.settleFrame;
+    const shift = this.layoutRooms(f, t, k, follow ? T.room : -1);
+    tx += shift.x; tz += shift.z;
+    if (follow) {
+      // Durante el cambio de rumbo la cámara acompaña a la sala activa, que queda quieta en pantalla.
+      // Si el visitante se desplaza a otra sala, la cámara deja de acompañarla y vuelve a su ritmo normal.
+      if (!this.camShift) this.camShift = { x: shift.x, z: shift.z };
+      const mx = shift.x - this.camShift.x, mz = shift.z - this.camShift.z;
+      cp.x += mx; ct.x += mx; cp.z += mz; ct.z += mz; this.camShift.x = shift.x; this.camShift.z = shift.z;
+    } else this.camShift = null;
+    if (this.rumboTransition && t - this.rumboTransition.start >= this.rumboTransition.dur) this.rumboTransition = null;
+    if (oc && oc.room === rk && rk >= 1 && rk <= 7) { const w = this.anchorW(oc); tx += (w.x - tx) * 0.28; ty += (w.y - ty) * 0.15; tz += (w.z - tz) * 0.28; d *= 0.86; }
+    ct.x += (tx - ct.x) * k; ct.y += (ty - ct.y) * k; ct.z += (tz - ct.z) * k;
+    cp.x += (tx + D[0] * d + this.px * 1.6 - cp.x) * k; cp.y += (ty + D[1] * d - this.py * 1.2 - cp.y) * k; cp.z += (tz + D[2] * d - this.px * 1 - cp.z) * k;
+    this.cam.position.copy(cp); this.cam.lookAt(ct); this.sun.position.set(ct.x + 9, ct.y + 22, ct.z + 7); this.sun.target.position.copy(ct);
+    { const Wd = window.innerWidth, Hd = window.innerHeight, mob = Wd < 820, ox = oc && !mob ? (Math.min(440, Wd - 24) + 12) / 2 : (!mob ? -80 : 0), oy = oc && mob ? Hd * 0.28 : 0;
+      if (Math.abs(ox - this.offX) > 0.3 || Math.abs(oy - this.offY) > 0.3) { this.offX += (ox - this.offX) * k; this.offY += (oy - this.offY) * k; this.cam.setViewOffset(Wd, Hd, this.offX, this.offY, Wd, Hd); this.cam.updateProjectionMatrix(); } }
     if (this.rumboRings?.length && this.rings && t >= this.nextRumboRing && !this.settleFrame) {
       const piece = this.rumboRings.shift();
       this.spawnRing(this.anchorW(piece), 0xf5c451);
@@ -1167,18 +1331,20 @@ class Component extends DCLogic {
     { const role = this.role(), G = this.guides[role]; Object.values(this.guides).forEach(g => { if (g !== G) g.visible = false; });
       const gs = this.gs || (this.gs = { room: -1, p: 1, from: new THREE.Vector3(), land: 0, role }); if (gs.role !== role) { gs.role = role; gs.room = -1; }
       const bub = this.bub.current, wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), sp = [-3.4, 3.7];
-      if (rk < 1 || rk > 7) { G.visible = false; gs.room = -1; if (bub) bub.style.opacity = 0; }
+      if (rk < 1 || rk > 7 || gs.hold > t) { G.visible = false; gs.room = -1; if (bub) bub.style.opacity = 0; }
       else { const r = this.rooms[rk], sc = r.g.scale.x, tp = new THREE.Vector3(r.g.position.x + sp[0] * sc, r.g.position.y + 0.53 * sc, sp[1] * sc);
-        if (gs.room !== rk) { gs.from.copy(G.visible && gs.room >= 0 ? G.position : tp.clone().add(new THREE.Vector3(0, 7, 0))); gs.room = rk; gs.p = 0; }
+        if (gs.room !== rk) { gs.from.copy(G.visible && gs.room >= 0 ? G.position : tp.clone().add(new THREE.Vector3(0, gs.hold ? 2.4 : 7, 0))); gs.room = rk; gs.p = 0; gs.far = Math.abs(tp.x - gs.from.x) > 1; }
         G.visible = true; if (this.settleFrame) gs.p = 1; let fly = false, sq = 0, wave = 0;
-        if (gs.p < 1) { gs.p = Math.min(1, gs.p + dt / 1.15); const e = gs.p, ee = e * e * (3 - 2 * e), far = Math.abs(tp.x - gs.from.x) > 1; G.position.lerpVectors(gs.from, tp, ee); G.position.y += Math.sin(Math.PI * e) * (far ? 8 : 3); if (far) {
+        if (gs.p < 1) { gs.p = Math.min(1, gs.p + dt / (gs.hold ? 0.45 : 1.15)); const e = gs.p, ee = e * e * (3 - 2 * e), far = gs.far && !gs.hold; G.position.lerpVectors(gs.from, tp, ee); G.position.y += Math.sin(Math.PI * e) * (far ? 8 : 3);
+          // Tras un cambio de rumbo el guía cae sobre su sala mientras esta se acomoda.
+          if (gs.hold) G.position.copy(tp).setY(tp.y + 2.4 * (1 - ee) + 0.8 * Math.sin(Math.PI * e)); if (far) {
             const front = Math.max(5.7, gs.from.z, tp.z);
             // Exit through the open front, cross the gap, then enter the destination.
             G.position.x = gs.from.x + (tp.x - gs.from.x) * sm(Math.max(0, Math.min(1, (e - 0.18) / 0.60)));
             G.position.z = e < 0.18 ? gs.from.z + (front - gs.from.z) * sm(e / 0.18)
               : e < 0.78 ? front : front + (tp.z - front) * sm((e - 0.78) / 0.22);
           }
-          G.rotation.y = Math.atan2(tp.x - gs.from.x, (tp.z - gs.from.z) || 0.001) - Math.PI / 4; fly = e > 0.08 && e < 0.92; if (gs.p >= 1) gs.land = t; }
+          G.rotation.y = Math.atan2(tp.x - gs.from.x, (tp.z - gs.from.z) || 0.001) - Math.PI / 4; fly = e > 0.08 && e < 0.92; if (gs.p >= 1) { gs.land = t; gs.hold = 0; } }
         else { G.position.copy(tp); const since = t - gs.land; sq = since < 0.45 ? Math.sin(since / 0.45 * Math.PI) * (1 - since / 0.45) : 0; wave = since > 0.35 && since < 2.4 ? 1 : 0;
           const ch = this.cheer && t - this.cheer < 1.4 ? (t - this.cheer) / 1.4 : -1;
           if (ch >= 0) { G.position.y += Math.sin(Math.PI * ch) * 1.4; G.rotation.y = Math.PI / 4 + ch * Math.PI * 2; wave = 1; }
@@ -1200,7 +1366,7 @@ class Component extends DCLogic {
         surface.setY(i, field(x - 1.1, z - 1.1));
       }
       surface.needsUpdate = true;
-      if (F.surf.g.visible) this.animateSurf(F.surf, t);
+      if (F.surf.g.visible) this.animateSurf(F.surf, t, field);
       if (F.nave.g.visible) this.animateFinalBoat(F.nave, t, field);
       if (F.peque.g.visible) {
         const fig = F.peque.fig, flag = F.peque.flag, vertices = flag.geometry.attributes.position, rest = flag.userData.rest;
@@ -1228,6 +1394,7 @@ class Component extends DCLogic {
     if (this.fish) this.fish.forEach(Fi => { const rr = this.rooms[Fi.room], cyc = (t + Fi.off) % Fi.per; if (cyc > 1.1 || !rr || !rr.g.visible) { Fi.g.visible = false; return; } const uu = cyc / 1.1, rp = rr.g.position, bx = rp.x + Math.cos(Fi.ang) * 7.6, bz = rp.z + Math.sin(Fi.ang) * 7.6, A = Fi.ang + Math.PI / 2;
       Fi.g.visible = true; Fi.g.position.set(bx + Math.cos(A) * (uu - 0.5) * 2.4, -5.4 + Math.sin(Math.PI * uu) * 1.9, bz + Math.sin(A) * (uu - 0.5) * 2.4); Fi.g.rotation.set(0, -A, Math.cos(Math.PI * uu) * 0.9); });
     if (this.ndl) { const rot = (o2, tg) => { o2.rotation.y += Math.atan2(Math.sin(tg - o2.rotation.y), Math.cos(tg - o2.rotation.y)) * Math.min(1, dt * 3); }; rot(this.ndl, -s.thW * Math.PI / 180); rot(this.ndlS, -s.thS * Math.PI / 180); this.ndlS.visible = s.hsw > 0.05; }
+    this.animateFx(t);
     if (this.rings) this.rings.forEach(R2 => { const a = (t - R2.t0) / 1.0; if (a < 0 || a >= 1) { R2.m.visible = false; return; } R2.m.visible = true; const sc = 0.3 + 2.2 * a; R2.m.scale.set(sc, sc, sc); R2.m.material.opacity = 0.85 * (1 - a); R2.m.position.y = R2.y0 + a * 0.4; R2.m.lookAt(this.cam.position); });
     this.R.render(this.S, this.cam);
   }
@@ -1270,42 +1437,95 @@ class Component extends DCLogic {
     this.animFig(scene.fig, t, { i: 1, wave: Math.sin(t * 0.6) > 0.85 ? 1 : 0 });
   }
 
-  animateSurf(scene, t) {
-    const phase = t * 2 * Math.PI / Math.max(1, this.model.Tp);
-    const advance = 0.5 - 0.5 * Math.cos(phase), front = -2.85 + 3.48 * advance;
-    const height = 0.98 + 0.035 * Math.sin(phase);
-    const face = cross => cross < 0.95 ? 1.05 - (cross - 0.7) * 1.8 : 0.6 - (cross - 0.95) * 1.43;
-    const crest = x => Math.max(0, 1 - Math.abs(x - front) / 1.15);
-    scene.wv.scale.y = height;
-    scene.lipF.forEach((lip, i) => {
-      const x = -3.1 + i * 0.4, lift = crest(x);
-      lip.position.set(x, 0.5 + 1.24 * height + 0.11 * lift, -1.62 + 0.16 * lift);
-      lip.rotation.x = 0.36 * lift;
-    });
-    const cross = 0.74 + 0.34 * Math.sin(advance * Math.PI) ** 2;
-    const x = front - 0.15, y = 0.5 + height * face(cross) + 0.09, z = -2.2 + cross;
-    scene.rider.position.set(x, y, z);
-    scene.rider.rotation.set(0.45, 0, 0.18 * Math.sin(phase));
-    scene.foamS.forEach((foam, i) => {
-      if (i < 5) {
-        const xf = -3 + 0.95 * i, push = crest(xf);
-        foam.position.set(xf, 0.5 + 1.26 * height + 0.13 * push, -1.6 + 0.17 * push);
-        foam.scale.setScalar(0.56 + 0.56 * push);
-      } else {
-        const rise = (t * 1.4 + (i - 5) / 4) % 1;
-        foam.position.set(front + rise * 0.68, 0.5 + 1.29 * height + rise * (0.5 - 0.4 * rise), -1.57 + rise * 0.35);
-        foam.scale.setScalar(Math.max(0.01, 0.66 * (1 - rise)));
+  animateSurf(scene, t, field) {
+    const { NA, KP, SEG, NC, wv, spray, ctl, tmp, v, C3 } = scene, P = Component.SURF, K = Component.K;
+    const pos = wv.geometry.attributes.position.array, col = wv.geometry.attributes.color.array;
+    const cl = x => Math.max(0, Math.min(1, x)), sm = x => x * x * (3 - 2 * x), bump = (x, c, w) => Math.max(0, 1 - ((x - c) / w) ** 2);
+    // Cada rompiente recorre la cresta con un ritmo ligado a Tp; la siguiente rompe en sentido contrario.
+    const period = Math.min(9, Math.max(4.5, 0.6 * this.model.Tp)), step = t - (scene.lt ?? t);
+    scene.lt = t; scene.ph = step > 0 && step < 1 ? scene.ph + step / period : t / period;
+    const cyc = scene.ph, n = Math.floor(cyc), p = cyc - n, dir = n % 2 ? -1 : 1;
+    const grow = sm(cl(p / 0.14)), reset = sm(cl((p - 0.84) / 0.16)), run = sm(cl((p - 0.06) / 0.8)), live = grow * (1 - reset);
+    // Al final de cada ola la espuma se aplana sin perder el blanco y la siguiente crece desde el agua calma.
+    const env = (0.22 + 0.78 * grow) * (1 - 0.78 * reset), fade = 1 - reset * reset;
+    const ub = (dir > 0 ? 0.15 : 0.85) + dir * 0.7 * run, H = 0.82 + 0.38 * this.model.Hs / (1.8 + this.model.Hs);
+    const S = {};
+    // Mezcla los perfiles para la posición u de la cresta: mar formado delante, labio en la rompiente y espuma detrás.
+    const shape = u => {
+      u = cl(u);
+      const d = (u - ub) * dir, raw = sm(cl(-d / 0.16)) * grow, broken = raw * (1 - reset), curl = Math.exp(-(((d - 0.04) / 0.11) ** 2)) * live;
+      // Detrás de la rompiente la espuma se disipa y queda un mar bajo.
+      const decay = sm(cl((-d - 0.3) / 0.35)) * grow;
+      const hu = Math.pow(Math.sin(Math.PI * u), 0.85), wz = 0.55 + 0.45 * hu, x = -1.1 + 3.8 * (u - 0.5), zc = -1.5 + 0.3 * (u - 0.5) ** 2;
+      for (let k = 0; k < KP * 2; k++) { const base = P.A[k] + (P.C[k] - P.A[k]) * broken; ctl[k] = base + (P.B[k] - base) * curl; }
+      S.d = d; S.broken = broken; S.curl = curl; S.hu = hu; S.wz = wz; S.x = x; S.zc = zc; S.white = raw * (1 - decay) * fade;
+      S.hs = H * hu * env * (1 + 0.08 * curl) * (1 - 0.1 * cl((d - 0.3) / 0.5)) * (1 - 0.65 * decay);
+      S.back = field(x, zc - 1.2 * wz); S.front = field(x, zc + 1.4 * wz);
+    };
+    // Punto de la superficie para el índice fraccional kf de los puntos de control (Catmull-Rom).
+    const cr = (a, b, c, d, f, f2, f3) => 0.5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f2 + (3 * b - a - 3 * c + d) * f3);
+    const at = (kf, out) => {
+      const k = Math.min(KP - 2, Math.max(0, Math.floor(kf))), f = kf - k, f2 = f * f, f3 = f2 * f;
+      const i0 = Math.max(0, k - 1) * 2, i1 = k * 2, i2 = (k + 1) * 2, i3 = Math.min(KP - 1, k + 2) * 2;
+      const Z = cr(ctl[i0], ctl[i1], ctl[i2], ctl[i3], f, f2, f3), Y = cr(ctl[i0 + 1], ctl[i1 + 1], ctl[i2 + 1], ctl[i3 + 1], f, f2, f3), w = cl((Z + 1.25) / 2.9);
+      return out.set(S.x, 0.535 + S.back + (S.front - S.back) * w + Y * S.hs, S.zc + Z * S.wz);
+    };
+    const c = scene.c;
+    for (let i = 0; i <= NA; i++) {
+      shape(i / NA);
+      const feather = S.hu * cl(1 - S.d / 0.35) * live * (1 - S.broken);
+      for (let j = 0; j < NC; j++) {
+        const kf = j / SEG, o = (i * NC + j) * 3;
+        at(kf, v[0]); pos[o] = v[0].x; pos[o + 1] = v[0].y; pos[o + 2] = v[0].z;
+        // Agua más profunda atrás, turquesa en la cresta por la luz que la atraviesa, más oscura dentro del tubo.
+        if (kf < 4) c.copy(C3[0]).lerp(C3[1], kf / 4);
+        else if (kf < 7.5) c.copy(C3[1]).lerp(C3[2], bump(kf, 6.2, 2.4));
+        else c.copy(C3[1]).lerp(C3[3], cl((kf - 7.5) / 4.5));
+        c.lerp(C3[4], S.curl * bump(kf, 10, 1.6) * 0.8).lerp(C3[6], Math.max(bump(kf, 0, 2), bump(kf, 12, 2), 1 - S.hu));
+        const churn = 0.5 + 0.5 * Math.sin(t * 2.3 + K.hash(i * 61 + j * 17) * 6.283);
+        const foam = cl(Math.max(S.curl * bump(kf, 7.6, 1.5), 0.85 * feather * bump(kf, 6, 0.9), S.white * cl((kf - 3.2) / 1.2) * (0.45 + 0.75 * churn)) * S.hu);
+        // Espuma en dos tonos, con bordes netos como el resto del estilo toon.
+        c.lerp(C3[5], foam > 0.55 ? 1 : foam > 0.28 ? 0.5 : 0);
+        col[o] = c.r; col[o + 1] = c.g; col[o + 2] = c.b;
       }
-    });
-    scene.strk.forEach((streak, i) => {
-      const u = (advance + i / 6) % 1, cross = 0.76 + (i % 3) * 0.065;
-      streak.position.set(-3.28 + u * 4.36, 0.515 + height * face(cross), -2.16 + cross);
-      streak.scale.x = Math.sin(Math.PI * u) * 0.79 + 0.01;
-    });
-    this.animFig(scene.fig, t, { i: 2, squash: 0.28 + 0.06 * Math.sin(phase) });
-    scene.fig.rotation.set(-0.4, -Math.PI / 4 + 0.15 * Math.sin(phase), 0);
-    scene.fig.userData.arms[0].rotation.z = -1.05 - 0.1 * Math.sin(phase);
-    scene.fig.userData.arms[1].rotation.z = 0.95 + 0.1 * Math.sin(phase);
+    }
+    wv.geometry.attributes.position.needsUpdate = true; wv.geometry.attributes.color.needsUpdate = true;
+
+    // Caro baja por la cara delante del labio, gira al final de cada ola y toma la siguiente.
+    const lead = 0.18 * sm(cl(p / 0.2)) * (1 - sm(cl((p - 0.8) / 0.2))), us = Math.min(0.88, Math.max(0.12, ub + dir * lead));
+    const carve = Math.sin(2 * Math.PI * p * 2), kfs = 8.4 + 0.8 * carve;
+    shape(us + 0.02); at(kfs, v[1]);
+    shape(us); at(kfs, v[0]); at(kfs + 0.35, v[2]);
+    // La tabla acompaña la cara de la ola con inclinaciones acotadas, para que Caro siga de frente a la cámara.
+    const yaw = (dir > 0 ? 0 : Math.PI) + Math.PI * sm(cl((p - 0.9) / 0.1)), cy = Math.cos(yaw);
+    const slopeU = (v[1].y - v[0].y) / Math.max(1e-3, Math.abs(v[1].x - v[0].x)), face = Math.atan2(v[0].y - v[2].y, Math.max(1e-3, v[2].z - v[0].z));
+    const lim = (x, m) => Math.max(-m, Math.min(m, x));
+    scene.rider.rotation.set(lim(0.4 * face, 0.3) * cy, yaw, lim(0.7 * Math.atan(slopeU * cy), 0.3), 'YZX');
+    scene.rider.position.set(v[0].x, v[0].y + 0.05, v[0].z);
+    this.animFig(scene.fig, t, { i: 2, squash: 0.26 + 0.08 * Math.max(0, -carve) });
+    scene.fig.rotation.set(0, -Math.PI / 4 - yaw + 0.12 * carve, 0.12 * carve * dir);
+    scene.fig.userData.arms[0].rotation.z = -1.05 - 0.14 * carve;
+    scene.fig.userData.arms[1].rotation.z = 0.95 - 0.14 * carve;
+
+    // Rocío desde el labio y espuma que rueda detrás de la rompiente.
+    shape(ub + dir * 0.02); at(7.4, v[2]); const lipHu = S.hu;
+    for (let k = 0; k < spray.count; k++) {
+      const h1 = K.hash(k + 900), h2 = K.hash(k + 930), h3 = K.hash(k + 960);
+      if (k < 16) {
+        const life = 0.75 + 0.35 * h1, a = ((t + h2 * life) % life) / life, s = a * life;
+        tmp.position.set(v[2].x + dir * (h3 - 0.7) * 0.55 * s, v[2].y + (1.1 + 0.9 * h1) * s - 3.2 * s * s, v[2].z + (0.6 + 0.7 * h3) * s);
+        tmp.scale.setScalar(Math.max(0.001, (0.035 + 0.035 * h2) * (1 - a) * live * lipHu));
+      } else {
+        const wob = Math.sin(t * (2 + h2) + k);
+        shape(ub - dir * (0.05 + 0.55 * h1)); at(9.6 + 2 * h3, v[0]);
+        const b = Math.max(0.001, S.white * S.hu * (0.8 + 0.3 * wob));
+        tmp.position.set(v[0].x, v[0].y + 0.03 + 0.03 * wob, v[0].z);
+        tmp.scale.set(0.11 * b, 0.05 * b, 0.09 * b);
+      }
+      tmp.rotation.set(t * (1 + h1), h2 * 6, t * h3);
+      tmp.updateMatrix(); spray.setMatrixAt(k, tmp.matrix);
+    }
+    spray.instanceMatrix.needsUpdate = true;
   }
 
   drawZoom() {
