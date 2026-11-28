@@ -1,0 +1,42 @@
+[
+  {
+    "viewport": [
+      1366,
+      800
+    ],
+    "tema": "dark",
+    "fondo": "rgb(13, 17, 23)",
+    "anchoArticulo": 838,
+    "anchoCaptura": 838,
+    "logos": [
+      32,
+      32
+    ],
+    "logoTop": [
+      1363.375,
+      1363.375
+    ],
+    "centroArticulo": 519.5,
+    "centroFila": 519.4921875
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "tema": "dark",
+    "fondo": "rgb(13, 17, 23)",
+    "anchoArticulo": 309,
+    "anchoCaptura": 309,
+    "logos": [
+      32,
+      32
+    ],
+    "logoTop": [
+      1293.8125,
+      1293.8125
+    ],
+    "centroArticulo": 187.5,
+    "centroFila": 187.4921875
+  }
+]

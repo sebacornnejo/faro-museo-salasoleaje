@@ -1,0 +1,222 @@
+[
+  {
+    "width": 1351,
+    "height": 800,
+    "color": "light",
+    "img": [
+      {
+        "x": 100.5,
+        "y": 870,
+        "w": 838,
+        "h": 471.375,
+        "raw": [
+          1600,
+          900
+        ],
+        "path": "/sebacornnejo/faro-museo-salasoleaje/raw/main/docs/img/captura-faro-museo.png"
+      },
+      {
+        "x": 465.765625,
+        "y": 1363.375,
+        "w": 32,
+        "h": 32,
+        "raw": [
+          64,
+          64
+        ],
+        "path": "/sebacornnejo/faro-museo-salasoleaje/raw/main/docs/img/playaconciencia-64.png"
+      },
+      {
+        "x": 541.21875,
+        "y": 1363.375,
+        "w": 32,
+        "h": 32,
+        "raw": [
+          153,
+          153
+        ],
+        "path": "/sebacornnejo/faro-museo-salasoleaje/raw/main/docs/img/Avatar1_54px.png"
+      }
+    ],
+    "viewport": [
+      1366,
+      800
+    ],
+    "article": 838,
+    "lineWidth": 838,
+    "lineCenter": 519.5,
+    "lineHeight": 38,
+    "lineAlign": "-webkit-center",
+    "lineText": "by",
+    "theme": [
+      "auto",
+      false,
+      "rgb(255, 255, 255)"
+    ]
+  },
+  {
+    "width": 1351,
+    "height": 800,
+    "color": "dark",
+    "img": [
+      {
+        "x": 100.5,
+        "y": 870,
+        "w": 838,
+        "h": 471.375,
+        "raw": [
+          1600,
+          900
+        ],
+        "path": "/sebacornnejo/faro-museo-salasoleaje/raw/main/docs/img/captura-faro-museo.png"
+      },
+      {
+        "x": 465.765625,
+        "y": 1363.375,
+        "w": 32,
+        "h": 32,
+        "raw": [
+          64,
+          64
+        ],
+        "path": "/sebacornnejo/faro-museo-salasoleaje/raw/main/docs/img/playaconciencia-64.png"
+      },
+      {
+        "x": 541.21875,
+        "y": 1363.375,
+        "w": 32,
+        "h": 32,
+        "raw": [
+          153,
+          153
+        ],
+        "path": "/sebacornnejo/faro-museo-salasoleaje/raw/main/docs/img/Avatar1_54px.png"
+      }
+    ],
+    "viewport": [
+      1366,
+      800
+    ],
+    "article": 838,
+    "lineWidth": 838,
+    "lineCenter": 519.5,
+    "lineHeight": 38,
+    "lineAlign": "-webkit-center",
+    "lineText": "by",
+    "theme": [
+      "auto",
+      true,
+      "rgb(13, 17, 23)"
+    ]
+  },
+  {
+    "width": 375,
+    "height": 844,
+    "color": "light",
+    "img": [
+      {
+        "x": 33,
+        "y": 1098,
+        "w": 309,
+        "h": 173.8125,
+        "raw": [
+          1600,
+          900
+        ],
+        "path": "/sebacornnejo/faro-museo-salasoleaje/raw/main/docs/img/captura-faro-museo.png"
+      },
+      {
+        "x": 133.765625,
+        "y": 1293.8125,
+        "w": 32,
+        "h": 32,
+        "raw": [
+          64,
+          64
+        ],
+        "path": "/sebacornnejo/faro-museo-salasoleaje/raw/main/docs/img/playaconciencia-64.png"
+      },
+      {
+        "x": 209.21875,
+        "y": 1293.8125,
+        "w": 32,
+        "h": 32,
+        "raw": [
+          153,
+          153
+        ],
+        "path": "/sebacornnejo/faro-museo-salasoleaje/raw/main/docs/img/Avatar1_54px.png"
+      }
+    ],
+    "viewport": [
+      390,
+      844
+    ],
+    "article": 309,
+    "lineWidth": 309,
+    "lineCenter": 187.5,
+    "lineHeight": 38,
+    "lineAlign": "-webkit-center",
+    "lineText": "by",
+    "theme": [
+      "auto",
+      false,
+      "rgb(255, 255, 255)"
+    ]
+  },
+  {
+    "width": 375,
+    "height": 844,
+    "color": "dark",
+    "img": [
+      {
+        "x": 33,
+        "y": 1098,
+        "w": 309,
+        "h": 173.8125,
+        "raw": [
+          1600,
+          900
+        ],
+        "path": "/sebacornnejo/faro-museo-salasoleaje/raw/main/docs/img/captura-faro-museo.png"
+      },
+      {
+        "x": 133.765625,
+        "y": 1293.8125,
+        "w": 32,
+        "h": 32,
+        "raw": [
+          64,
+          64
+        ],
+        "path": "/sebacornnejo/faro-museo-salasoleaje/raw/main/docs/img/playaconciencia-64.png"
+      },
+      {
+        "x": 209.21875,
+        "y": 1293.8125,
+        "w": 32,
+        "h": 32,
+        "raw": [
+          153,
+          153
+        ],
+        "path": "/sebacornnejo/faro-museo-salasoleaje/raw/main/docs/img/Avatar1_54px.png"
+      }
+    ],
+    "viewport": [
+      390,
+      844
+    ],
+    "article": 309,
+    "lineWidth": 309,
+    "lineCenter": 187.5,
+    "lineHeight": 38,
+    "lineAlign": "-webkit-center",
+    "lineText": "by",
+    "theme": [
+      "auto",
+      true,
+      "rgb(13, 17, 23)"
+    ]
+  }
+]

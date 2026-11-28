@@ -145,3 +145,21 @@ Mediana de tres ventanas de 2,5 s, con Caro y panel cerrado. En la versión actu
 | Brave | Fin | 58,21 | 53,40 | −8,3 % |
 
 Una primera corrida en Brave dio −10,3 % en el Final, con medianas de 55,83 y 50,07 fps. La repetición con Alta mar fijado dio −8,3 %. La variación observada deja este caso cerca del límite del 10 %.
+
+## Etapa H · Verificación en github.com
+
+La revisión se hizo en la vista pública de `main` del repositorio. GitHub Pages permanece desactivado. [Repositorio](https://github.com/sebacornnejo/faro-museo-salasoleaje/tree/main).
+
+| Navegador | 1366 × 800, claro | 1366 × 800, oscuro | 390 × 844, claro | 390 × 844, oscuro |
+|---|---|---|---|---|
+| Codex | Pendiente | [Pasa](github/codex/1366x800-dark.jpg) | Pendiente | [Pasa](github/codex/390x844-dark.jpg) |
+| Brave | [Pasa](github/brave/1366x800-light.jpg) | [Pasa](github/brave/1366x800-dark.jpg) | [Pasa](github/brave/390x844-light.jpg) | [Pasa](github/brave/390x844-dark.jpg) |
+
+- Las tres imágenes cargaron con sus nombres exactos. La portada de Inicio en Alta mar tiene 1.600 × 900 px y pesa 239.593 bytes. El avatar de Anarcomedia coincide con el original.
+- La portada ocupa 838 px de ancho en escritorio y 309 px en móvil, igual que el ancho disponible del artículo. Conserva la proporción 16:9 y no desborda.
+- La línea de crédito queda centrada en una sola fila. Ambos logos miden 32 px de alto y tienen la misma coordenada superior. En oscuro, el fondo amarillo del avatar sigue siendo distinguible.
+- Abrí el HTML local directamente en Brave y recorrí Inicio y Sala 01 en Orilla.
+
+La sesión sin iniciar sesión de GitHub en Codex adopta el tema del sistema. Su diálogo de apariencia permite ajustar contraste. El control de escritorio rechazó el acceso a Configuración de Windows. Quedan pendientes las dos capturas claras de Codex.
+
+[Comparación de los encabezados](github/etapa-h.jpg) · [Mediciones de Brave](github/brave/mediciones.json) · [Mediciones de Codex](github/codex/mediciones.json).
