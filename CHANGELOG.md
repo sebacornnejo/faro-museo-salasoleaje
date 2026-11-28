@@ -1,5 +1,11 @@
 # Cambios de Sala del Oleaje 3D
 
+## Etapa D · Correcciones visuales
+
+- Separa los pines de las etiquetas vecinas y los controles del juego.
+- Calcula el espacio del HUD y del panel desde la altura del encabezado y mantiene visible la sala activa en la barra inferior.
+- Corrige la trayectoria de aterrizaje de la guía, agrega respaldo griego y fija el modo de sombras de Three.js.
+
 ## Etapa C · Crédito de PlayaConCiencia
 
 - Incorpora el logo con dos densidades junto a «by Anarcomedia».

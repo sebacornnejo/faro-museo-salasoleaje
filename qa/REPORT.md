@@ -79,3 +79,9 @@ Los seis recuentos coincidieron en el navegador integrado de Codex y en Brave co
 ## Etapa C · Crédito de PlayaConCiencia
 
 Codex y Brave comprobaron el crédito a 1366×800, 1920×1080, 1024×768, 390×844 y 844×390, con el panel de la Sala 04 abierto y cerrado. El logo de 24 px en escritorio y 22 px en móvil enlaza al sitio de PlayaConCiencia. En móvil el crédito se oculta mientras el panel ocupa ese espacio y vuelve al cerrarlo. Se ajustó su altura sobre la navegación para dejar lugar a la barra de desplazamiento. [Capturas de la Etapa C](after/etapa-c.jpg).
+
+## Etapa D · Correcciones visuales
+
+Se verificaron las nueve salas en los cinco tamaños, en Codex y Brave. Las cajas de los pines y sus etiquetas quedaron separadas entre sí y del encabezado, HUD y navegación. La prueba comprobó el HUD debajo del encabezado y el botón de la sala activa dentro del área visible de la barra. Los pines de la Sala 04 conservaron sus cuatro accesos en escritorio y móvil.
+
+El guía sale y entra por el frente abierto del muelle. Noto Sans carga solo los glifos griegos usados por el juego para los textos proporcionales. Brave comprobó la carga de la fuente. Three.js usa PCFShadowMap explícito y ambos navegadores cargaron la escena sin errores de consola en estas pruebas. [Comparación en Codex y Brave](after/etapa-d.jpg).
