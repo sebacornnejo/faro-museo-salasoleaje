@@ -54,4 +54,24 @@ Promedio de cuadros de `requestAnimationFrame` durante 2,5 segundos a 1366×800.
 
 ### Publicación
 
-El primer commit local conserva el juego original. La creación de `sebacornnejo/faro-museo-salasoleaje` y el primer push quedan pendientes del inicio de sesión de la terminal en GitHub. GitHub Pages corresponde a la Etapa H.
+El commit original se subió a `main` del repositorio público, sin licencia. GitHub Pages corresponde a la Etapa H. [Commit de línea base](https://github.com/sebacornnejo/faro-museo-salasoleaje/commit/a013e549fabecad1a986b94cbc6964acac509f2d).
+
+## Etapa B · Registro de oleaje de 20 minutos
+
+La serie de la Sala 04 ahora contiene 4800 muestras con un intervalo de 0,25 s, equivalentes a 1200 s. El texto de Barras y la leyenda del gráfico muestran los 20 minutos. En la Sala 02 se comprobó que «Cortar el registro en ventanas» sigue explicando la ventana de una hora.
+
+| Escenario | Olas en 20 minutos |
+| --- | ---: |
+| Estado inicial | 152 |
+| Brisa de verano | 264 |
+| Sudestada · Río de la Plata | 135 |
+| Temporal de invierno | 96 |
+| Temporal récord | 63 |
+| Calma | 530 |
+
+Los seis recuentos coincidieron en el navegador integrado de Codex y en Brave con perfil temporal, a 1366×800 y 390×844. En los cuatro casos se abrió la pieza Barras después de elegir cada preset desde Ventilador y se comprobó que el panel de olas errantes mostrara valores finitos. La prueba del modelo confirmó 26 barras para cada escenario. Brave verificó píxeles visibles de las barras en el canvas de los seis escenarios.
+
+- El recuento inicial bajó de 234 a 152 olas. Las diferencias visibles corresponden al texto, el histograma y las estimaciones que usan el período medio de la serie. Las capturas se tomaron en instantes distintos de la animación. [Antes y después en escritorio](diff/registro-30-a-20-min-1366x800.jpg), [antes y después en móvil](diff/registro-30-a-20-min-390x844.jpg).
+- En Récord se ve mayor variación entre barras con 63 olas. Las etiquetas del eje horizontal se amontonan, especialmente a 390×844. La revisión pendiente está registrada en [DECISIONES.md](../DECISIONES.md). [Histogramas en escritorio](after/registro-20-min-histogramas-1366x800.jpg), [histogramas en móvil](after/registro-20-min-histogramas-390x844.jpg).
+- Al pulsar «Soltar las olas» se vieron bolitas en caída y el llenado de las barras, tanto en el estado inicial como en Récord. [Caída y olas errantes en escritorio](after/registro-20-min-caida-errantes-1366x800.jpg), [caída y olas errantes en móvil](after/registro-20-min-caida-errantes-390x844.jpg).
+- El registro de consola conservó el aviso de Three.js documentado en la línea base. En Brave se excluyó de la aserción el 404 del favicon del servidor local ya registrado en la Etapa A.
