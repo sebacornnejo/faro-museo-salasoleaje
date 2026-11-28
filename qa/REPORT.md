@@ -75,3 +75,7 @@ Los seis recuentos coincidieron en el navegador integrado de Codex y en Brave co
 - En Récord se ve mayor variación entre barras con 63 olas. Las etiquetas del eje horizontal se amontonan, especialmente a 390×844. La revisión pendiente está registrada en [DECISIONES.md](../DECISIONES.md). [Histogramas en escritorio](after/registro-20-min-histogramas-1366x800.jpg), [histogramas en móvil](after/registro-20-min-histogramas-390x844.jpg).
 - Al pulsar «Soltar las olas» se vieron bolitas en caída y el llenado de las barras, tanto en el estado inicial como en Récord. [Caída y olas errantes en escritorio](after/registro-20-min-caida-errantes-1366x800.jpg), [caída y olas errantes en móvil](after/registro-20-min-caida-errantes-390x844.jpg).
 - El registro de consola conservó el aviso de Three.js documentado en la línea base. En Brave se excluyó de la aserción el 404 del favicon del servidor local ya registrado en la Etapa A.
+
+## Etapa C · Crédito de PlayaConCiencia
+
+Codex y Brave comprobaron el crédito a 1366×800, 1920×1080, 1024×768, 390×844 y 844×390, con el panel de la Sala 04 abierto y cerrado. El logo de 24 px en escritorio y 22 px en móvil enlaza al sitio de PlayaConCiencia. En móvil el crédito se oculta mientras el panel ocupa ese espacio y vuelve al cerrarlo. Se ajustó su altura sobre la navegación para dejar lugar a la barra de desplazamiento. [Capturas de la Etapa C](after/etapa-c.jpg).
