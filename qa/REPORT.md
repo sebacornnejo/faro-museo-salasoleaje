@@ -300,3 +300,32 @@ Rendimiento en Chromium a 1366 × 800, mediana de tres ventanas de 2,5 s. El mar
 | Fin con Caro | 41,6 fps | 54,8 fps | +32 % |
 
 El README estrena una portada que incluye los cambios y deja de presentar a PlayaConCiencia como «by Anarcomedia». GitHub Pages sigue desactivado a pedido del autor.
+
+## Etapa K · Un solo personaje y tutorial estable
+
+El autor encontró que el personaje elegido seguía en su pedestal de Inicio mientras el guía acompañaba las salas, así que desde la Sala 01 se veían los dos. Lo mismo pasaba en el Final, cuya figura ya se veía desde la Sala 07. Ahora el guía es un solo personaje con un lugar fijo en Inicio y otro en el Final. Sale de ahí volando hacia las salas y vuelve al terminar. Su escala se ajusta durante el vuelo a la de la figura que reemplaza.
+
+[El guía deja su pedestal y sube a su tabla en el Final](after/etapa-k-guia.jpg)
+
+| Prueba | Resultado |
+|---|---|
+| Inicio → Sala 01 → Inicio y Sala 07 → Final → Sala 07, cuadro a cuadro, con Walter, Caro y Sergio | 369 cuadros por guía, sin duplicados |
+| Recorrido completo con desplazamiento real, de Inicio al Final y de vuelta | Sin duplicados. El guía termina en su pedestal. |
+| Entrada directa a una sala, cambio de guía dentro de una sala, cambio de rumbo que retira la sala activa, cambio de guía en Inicio | 10 de 10 comprobaciones |
+| Matriz de aserciones en Chromium, con paneles, en 1366 × 800 y 390 × 844 | 452 casos, 0 fallas |
+| La misma matriz en 1920 × 1080, 1024 × 768 y 844 × 390 | 384 casos, 0 fallas |
+| La misma matriz en Brave, en 1366 × 800 y 390 × 844 | 256 casos, 0 fallas |
+| Consola | Sin errores ni advertencias |
+
+El tutorial apila sus cinco pasos en la misma celda, así que la tarjeta toma el alto del paso más largo:
+
+| Tamaño | Salto del título antes | Ahora |
+|---|---:|---:|
+| 1366 × 800 | 44 px | 0 px |
+| 1024 × 768 | 56 px | 0 px |
+| 390 × 844 | 74 px | 0 px |
+| 844 × 390 | La tarjeta se salía 7 px por arriba y 6 px por abajo | Entra completa, con desplazamiento interno y botones fijos |
+
+La tarjeta usa `border-box`. En escritorio conserva sus 520 px de contenido. En móvil ya no se sale de la pantalla: antes quedaban 8 px afuera de cada lado.
+
+Las tres decisiones pendientes quedaron evaluadas en [DECISIONES.md](../DECISIONES.md). Se mantienen el ambiente de Alta mar y la laguna refractada de Caro. La fauna se mantiene con un ritmo más espaciado.

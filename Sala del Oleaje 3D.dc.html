@@ -100,20 +100,22 @@ a{color:#2f6fa8}a:hover{color:#ef7f5f}
 </aside>
 <sc-if value="{{ tutOn }}" hint-placeholder-val="{{ false }}">
 <div style="position:fixed;inset:0;z-index:60;background:rgba(31,48,66,0.45);display:grid;place-items:center;padding:16px">
-  <div style="width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fffaf3;border-radius:28px;padding:24px;display:grid;gap:16px;box-shadow:0 30px 80px rgba(31,48,66,0.35)">
+  <div style="width:min(568px,100%);box-sizing:border-box;max-height:calc(100vh - 32px);overflow:auto;background:#fffaf3;border-radius:28px;padding:24px;display:grid;gap:16px;box-shadow:0 30px 80px rgba(31,48,66,0.35)">
     <div style="display:flex;gap:6px"><sc-for list="{{ tutDots }}" as="td" hint-placeholder-count="5"><span style="width:28px;height:8px;border-radius:99px;background:{{ td.bg }}"></span></sc-for></div>
-    <sc-if value="{{ tut0 }}" hint-placeholder-val="{{ false }}"><div style="display:grid;gap:12px"><h3 style="margin:0;font:800 clamp(26px,3vw,32px)/1.05 'Bricolage Grotesque','Noto Sans',sans-serif;color:#1f3042;letter-spacing:-.01em">¡Bienvenido al faro-museo del mar!</h3><p style="margin:0;font-size:18px;line-height:1.55;color:#1f3042;text-wrap:pretty">Cada habitación de este muelle es una sala. En cada una vas a armar una historia sobre las olas: cómo nacen, cómo se miden y qué nos cuentan.</p><p style="margin:0;font-size:16px;line-height:1.5;color:#1f3042;text-wrap:pretty">Walter, Claudia, Caro y Sergio te van a acompañar.</p></div></sc-if>
-    <sc-if value="{{ tut1 }}" hint-placeholder-val="{{ false }}"><div style="display:grid;gap:12px"><h3 style="margin:0;font:800 clamp(26px,3vw,32px)/1.05 'Bricolage Grotesque','Noto Sans',sans-serif;color:#1f3042;letter-spacing:-.01em">Recorre el muelle</h3><p style="margin:0;font-size:18px;line-height:1.55;color:#1f3042;text-wrap:pretty">Baja con la rueda del mouse o desliza el dedo para pasar de sala en sala.</p><div style="display:flex;gap:4px;align-items:center;background:#fff;border-radius:99px;padding:5px;justify-self:start;border:1.5px solid #eadccb"><span style="border-radius:99px;padding:6px 10px;font:600 12px 'JetBrains Mono',monospace;background:transparent;color:#1f3042">Inicio</span><span style="border-radius:99px;padding:6px 10px;font:600 12px 'JetBrains Mono',monospace;background:#1f3042;color:#fff">01</span><span style="border-radius:99px;padding:6px 10px;font:600 12px 'JetBrains Mono',monospace;background:transparent;color:#1f3042">02</span><span style="border-radius:99px;padding:6px 10px;font:600 12px 'JetBrains Mono',monospace;background:transparent;color:#1f3042">03</span><span style="border-radius:99px;padding:6px 10px;font:600 12px 'JetBrains Mono',monospace;background:transparent;color:#1f3042">…</span></div><p style="margin:0;font-size:16px;line-height:1.5;color:#1f3042;text-wrap:pretty">También puedes saltar a cualquier sala con estos botones de abajo.</p></div></sc-if>
-    <sc-if value="{{ tut2 }}" hint-placeholder-val="{{ false }}"><div style="display:grid;gap:12px"><h3 style="margin:0;font:800 clamp(26px,3vw,32px)/1.05 'Bricolage Grotesque','Noto Sans',sans-serif;color:#1f3042;letter-spacing:-.01em">Toca los puntos que laten</h3><div style="display:flex;gap:12px;align-items:center"><span style="width:36px;height:36px;border-radius:50%;background:#fff;border:3px solid #1f3042;display:grid;place-items:center;font:800 16px 'Bricolage Grotesque','Noto Sans',sans-serif;box-shadow:0 0 0 6px rgba(239,127,95,0.25);flex:none">1</span><span style="width:36px;height:36px;border-radius:50%;background:#fff;border:3px solid #1f3042;display:grid;place-items:center;font:800 16px 'Bricolage Grotesque','Noto Sans',sans-serif;box-shadow:0 0 0 6px rgba(239,127,95,0.25);flex:none">2</span><span style="width:36px;height:36px;border-radius:50%;background:#fff;border:3px solid #1f3042;display:grid;place-items:center;font:800 16px 'Bricolage Grotesque','Noto Sans',sans-serif;box-shadow:0 0 0 6px rgba(239,127,95,0.25);flex:none">✓</span></div><p style="margin:0;font-size:18px;line-height:1.55;color:#1f3042;text-wrap:pretty">Cada número está sobre un objeto de la sala. Al tocarlo se abre un panel con una pieza de la historia.</p><p style="margin:0;font-size:16px;line-height:1.5;color:#1f3042;text-wrap:pretty">Toca el objeto otra vez para hacerlo funcionar: el ventilador sopla, el reloj avanza, el órgano suena. Cumple la misión de cada sala para ganar un sello.</p></div></sc-if>
-    <sc-if value="{{ tut3 }}" hint-placeholder-val="{{ false }}"><div style="display:grid;gap:12px"><h3 style="margin:0;font:800 clamp(26px,3vw,32px)/1.05 'Bricolage Grotesque','Noto Sans',sans-serif;color:#1f3042;letter-spacing:-.01em">¿Quién te acompaña?</h3><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><sc-for list="{{ roles }}" as="r" hint-placeholder-count="4"><button onClick="{{ r.pick }}" style="text-align:left;display:grid;gap:3px;padding:12px;border-radius:16px;border:2px solid {{ r.c }};background:{{ r.cardBg }};color:#1f3042;cursor:pointer;font-family:'Atkinson Hyperlegible','Noto Sans',sans-serif"><span style="font:700 16px 'Bricolage Grotesque','Noto Sans',sans-serif">{{ r.name }}</span><span style="font-size:13px;color:#56697a">{{ r.role }}</span></button></sc-for></div><p style="margin:0;font-size:16px;line-height:1.5;color:#1f3042;text-wrap:pretty">Puedes cambiar de guía cuando quieras en la barra de arriba.</p></div></sc-if>
-    <sc-if value="{{ tut4 }}" hint-placeholder-val="{{ false }}"><div data-rumbo-control style="display:grid;gap:12px">
+    <div style="display:grid">
+    <div style="grid-area:1/1;visibility:{{ tutV0 }};display:grid;gap:12px;align-content:start"><h3 style="margin:0;font:800 clamp(26px,3vw,32px)/1.05 'Bricolage Grotesque','Noto Sans',sans-serif;color:#1f3042;letter-spacing:-.01em">¡Bienvenido al faro-museo del mar!</h3><p style="margin:0;font-size:18px;line-height:1.55;color:#1f3042;text-wrap:pretty">Cada habitación de este muelle es una sala. En cada una vas a armar una historia sobre las olas: cómo nacen, cómo se miden y qué nos cuentan.</p><p style="margin:0;font-size:16px;line-height:1.5;color:#1f3042;text-wrap:pretty">Walter, Claudia, Caro y Sergio te van a acompañar.</p></div>
+    <div style="grid-area:1/1;visibility:{{ tutV1 }};display:grid;gap:12px;align-content:start"><h3 style="margin:0;font:800 clamp(26px,3vw,32px)/1.05 'Bricolage Grotesque','Noto Sans',sans-serif;color:#1f3042;letter-spacing:-.01em">Recorre el muelle</h3><p style="margin:0;font-size:18px;line-height:1.55;color:#1f3042;text-wrap:pretty">Baja con la rueda del mouse o desliza el dedo para pasar de sala en sala.</p><div style="display:flex;gap:4px;align-items:center;background:#fff;border-radius:99px;padding:5px;justify-self:start;border:1.5px solid #eadccb"><span style="border-radius:99px;padding:6px 10px;font:600 12px 'JetBrains Mono',monospace;background:transparent;color:#1f3042">Inicio</span><span style="border-radius:99px;padding:6px 10px;font:600 12px 'JetBrains Mono',monospace;background:#1f3042;color:#fff">01</span><span style="border-radius:99px;padding:6px 10px;font:600 12px 'JetBrains Mono',monospace;background:transparent;color:#1f3042">02</span><span style="border-radius:99px;padding:6px 10px;font:600 12px 'JetBrains Mono',monospace;background:transparent;color:#1f3042">03</span><span style="border-radius:99px;padding:6px 10px;font:600 12px 'JetBrains Mono',monospace;background:transparent;color:#1f3042">…</span></div><p style="margin:0;font-size:16px;line-height:1.5;color:#1f3042;text-wrap:pretty">También puedes saltar a cualquier sala con estos botones de abajo.</p></div>
+    <div style="grid-area:1/1;visibility:{{ tutV2 }};display:grid;gap:12px;align-content:start"><h3 style="margin:0;font:800 clamp(26px,3vw,32px)/1.05 'Bricolage Grotesque','Noto Sans',sans-serif;color:#1f3042;letter-spacing:-.01em">Toca los puntos que laten</h3><div style="display:flex;gap:12px;align-items:center"><span style="width:36px;height:36px;border-radius:50%;background:#fff;border:3px solid #1f3042;display:grid;place-items:center;font:800 16px 'Bricolage Grotesque','Noto Sans',sans-serif;box-shadow:0 0 0 6px rgba(239,127,95,0.25);flex:none">1</span><span style="width:36px;height:36px;border-radius:50%;background:#fff;border:3px solid #1f3042;display:grid;place-items:center;font:800 16px 'Bricolage Grotesque','Noto Sans',sans-serif;box-shadow:0 0 0 6px rgba(239,127,95,0.25);flex:none">2</span><span style="width:36px;height:36px;border-radius:50%;background:#fff;border:3px solid #1f3042;display:grid;place-items:center;font:800 16px 'Bricolage Grotesque','Noto Sans',sans-serif;box-shadow:0 0 0 6px rgba(239,127,95,0.25);flex:none">✓</span></div><p style="margin:0;font-size:18px;line-height:1.55;color:#1f3042;text-wrap:pretty">Cada número está sobre un objeto de la sala. Al tocarlo se abre un panel con una pieza de la historia.</p><p style="margin:0;font-size:16px;line-height:1.5;color:#1f3042;text-wrap:pretty">Toca el objeto otra vez para hacerlo funcionar: el ventilador sopla, el reloj avanza, el órgano suena. Cumple la misión de cada sala para ganar un sello.</p></div>
+    <div style="grid-area:1/1;visibility:{{ tutV3 }};display:grid;gap:12px;align-content:start"><h3 style="margin:0;font:800 clamp(26px,3vw,32px)/1.05 'Bricolage Grotesque','Noto Sans',sans-serif;color:#1f3042;letter-spacing:-.01em">¿Quién te acompaña?</h3><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><sc-for list="{{ roles }}" as="r" hint-placeholder-count="4"><button onClick="{{ r.pick }}" style="text-align:left;display:grid;gap:3px;padding:12px;border-radius:16px;border:2px solid {{ r.c }};background:{{ r.cardBg }};color:#1f3042;cursor:pointer;font-family:'Atkinson Hyperlegible','Noto Sans',sans-serif"><span style="font:700 16px 'Bricolage Grotesque','Noto Sans',sans-serif">{{ r.name }}</span><span style="font-size:13px;color:#56697a">{{ r.role }}</span></button></sc-for></div><p style="margin:0;font-size:16px;line-height:1.5;color:#1f3042;text-wrap:pretty">Puedes cambiar de guía cuando quieras en la barra de arriba.</p></div>
+    <div data-rumbo-control style="grid-area:1/1;visibility:{{ tutV4 }};display:grid;gap:12px;align-content:start">
       <h3 style="margin:0;font:800 clamp(26px,3vw,32px)/1.05 'Bricolage Grotesque','Noto Sans',sans-serif;color:#1f3042">¿Hasta dónde quieres navegar?</h3>
       <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
         <sc-for list="{{ rumboOptions }}" as="r" hint-placeholder-count="4"><button onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="text-align:left;display:grid;align-content:start;gap:3px;padding:12px;border-radius:16px;border:2px solid #eadccb;background:{{ r.bg }};color:#1f3042;font:14px 'Atkinson Hyperlegible','Noto Sans',sans-serif;cursor:pointer"><strong>{{ r.title }}</strong><span>{{ r.phrase }}</span></button></sc-for>
       </div>
       <p style="margin:0;font-size:16px;line-height:1.5;color:#3b4f61">Todos los rumbos cuentan la misma historia del mar; cambia cuánto te adentras. Puedes cambiar de rumbo cuando quieras en la barra de arriba.</p>
-    </div></sc-if>
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><button onClick="{{ tutSkip }}" style="background:none;border:none;color:#56697a;font:600 14px 'Atkinson Hyperlegible','Noto Sans',sans-serif;cursor:pointer;min-height:42px;padding:0 6px">Saltar</button><button onClick="{{ tutNext }}" style="background:#ef7f5f;color:#fff;border:none;border-radius:99px;padding:12px 18px;font:700 15px 'Atkinson Hyperlegible','Noto Sans',sans-serif;cursor:pointer;min-height:44px">{{ tutNextLab }}</button></div>
+    </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;position:sticky;bottom:0;margin:0 -24px -24px;padding:8px 24px 24px;background:#fffaf3"><button onClick="{{ tutSkip }}" style="background:none;border:none;color:#56697a;font:600 14px 'Atkinson Hyperlegible','Noto Sans',sans-serif;cursor:pointer;min-height:42px;padding:0 6px">Saltar</button><button onClick="{{ tutNext }}" style="background:#ef7f5f;color:#fff;border:none;border-radius:99px;padding:12px 18px;font:700 15px 'Atkinson Hyperlegible','Noto Sans',sans-serif;cursor:pointer;min-height:44px">{{ tutNextLab }}</button></div>
   </div>
 </div>
 </sc-if>
@@ -573,7 +575,7 @@ class Component extends DCLogic {
       hudDots: pcs.map(c => ({ bg: seen[c.id] ? '#3fae8a' : s.open === c.id ? '#1f3042' : '#e6d9c8' })),
       hudHint: rm === 8 ? 'Vuelve a cualquier sala: el muelle se estira de nuevo' : nSeen === 0 ? 'Toca el punto ① que late para empezar' : nSeen < pcs.length ? 'Llevas ' + nSeen + ' de ' + pcs.length + ' piezas de la historia' : '¡Historia completa! Sigue a la próxima sala',
       hudFull: !oc, hudW: oc ? 'auto' : 'min(340px, calc(100vw - 24px))', hudMisOn: !oc && rm >= 1 && rm <= 7, hudMis: mis(Math.min(7, Math.max(1, rm))),
-      tutOn: s.tut != null, tut0: s.tut === 0, tut1: s.tut === 1, tut2: s.tut === 2, tut3: s.tut === 3, tut4: s.tut === 4,
+      tutOn: s.tut != null, tut0: s.tut === 0, tut1: s.tut === 1, tut2: s.tut === 2, tut3: s.tut === 3, tut4: s.tut === 4, ...Object.fromEntries([0, 1, 2, 3, 4].map(i => ['tutV' + i, s.tut === i ? 'visible' : 'hidden'])),
       tutDots: [0, 1, 2, 3, 4].map(i => ({ bg: i === s.tut ? '#ef7f5f' : i < s.tut ? '#1f3042' : '#e6d9c8' })), tutNextLab: s.tut === 4 ? '¡Empezar el recorrido!' : 'Siguiente →',
       tutNext: () => { if (s.tut >= 4) this.endTut(); else this.setState({ tut: s.tut + 1 }); }, tutSkip: () => this.endTut(), openTut: () => this.setState({ tut: 0, open: null }),
       seasons: Component.SORD.map(k => ({ lab: SE[k].lab, sub: SE[k].m, go: () => this.setSeason(k), bg: s.season === k ? SE[k].c : '#fff', fg: s.season === k ? '#fff' : '#1f3042' })), seasonInfo: SE[s.season].info,
@@ -1090,7 +1092,7 @@ class Component extends DCLogic {
         const wings = [-1, 1].map(sd => { const w = new THREE.Group(); w.position.set(0.05, 0.08, sd * 0.15); P.add(w); box(w, 0.42, 0.03, 0.8, B, 0, 0, sd * 0.4);
           const tip = new THREE.Group(); tip.position.set(0, 0, sd * 0.8); w.add(tip); box(tip, 0.34, 0.028, 0.5, B, -0.03, 0, sd * 0.25); box(tip, 0.22, 0.03, 0.22, M('marino', 0x1f3042), -0.06, 0, sd * 0.45); return { w, tip }; });
         P.scale.setScalar(1.0); this.pelican = { g: shade(P), wings, t0: -99 }; }
-      this.fauna = { whale: 22 + 10 * K.hash(11), pelican: 9 + 6 * K.hash(12), crab: 6 + 4 * K.hash(13), n: 0, ray: new THREE.Raycaster(), v: new THREE.Vector2(), a: new THREE.Vector3(), b: new THREE.Vector3() }; }
+      this.fauna = { whale: 22 + 10 * K.hash(11), pelican: 12 + 6 * K.hash(12), crab: 6 + 4 * K.hash(13), n: 0, ray: new THREE.Raycaster(), v: new THREE.Vector2(), a: new THREE.Vector3(), b: new THREE.Vector3() }; }
     this.rings = []; for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.035, 8, 40), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, name: 'onda-sonora' })); m.visible = false; S.add(m); this.rings.push({ m, t0: -9, y0: 0 }); }
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(signs);
     this.built = true; if (window.ResizeObserver) { this.ro = new ResizeObserver(() => this.resize3()); this.ro.observe(host); } this.resize3(); this.measure(); this.sync3();
@@ -1319,7 +1321,7 @@ class Component extends DCLogic {
       // Asoma en el mar abierto, abajo a la derecha de la pantalla, y nada hacia el muelle.
       const W = this.whale, at = tools().openSea(F.a);
       if (at) { const k = W.k = -(W.k || -1); Object.assign(W, { t0: t, x: at.x - bz * 1.5 * k, z: at.z + bx * 1.5 * k, dx: bz * k, dz: -bx * k, splash: 0 }); W.yaw = Math.atan2(-W.dz, W.dx); }
-      F.whale = t + (at ? 45 + 30 * K.hash(F.n++) : 8); F.pelican = Math.max(F.pelican, t + 10);
+      F.whale = t + (at ? 80 + 40 * K.hash(F.n++) : 8); F.pelican = Math.max(F.pelican, t + 15);
     }
     if (t > F.pelican && !busy && !calm) {
       // Cruza la pantalla planeando bajo sobre el agua; a veces se zambulle del lado derecho.
@@ -1334,7 +1336,7 @@ class Component extends DCLogic {
       const ok = best && best.open >= 6;
       if (ok) { const A = seen(q[0] - best.ux * side * 1.3, q[1] - best.uy * side * 1.3, -3.4, F.a), B = seen(q[0] + best.ux * side * 1.3, q[1] + best.uy * side * 1.3, -3.4, F.b);
         Object.assign(P, { t0: t, ax: A.x, az: A.z, ex: B.x, ez: B.z, oy: -3.4, side, dive: K.hash(F.n++) < 0.55, fd: 0.5, splash: 0 }); }
-      F.pelican = t + (ok ? 32 + 20 * K.hash(F.n++) : 8); F.whale = Math.max(F.whale, t + 10);
+      F.pelican = t + (ok ? 55 + 30 * K.hash(F.n++) : 8); F.whale = Math.max(F.whale, t + 15);
     }
     if (t > F.crab && !busy && rk != null && Math.abs(this.rooms[rk].g.rotation.y) < 0.01) {
       const cr = this.crabs.find(q => t - q.t0 > 9.5);
@@ -1577,13 +1579,24 @@ class Component extends DCLogic {
     if (s.open === '6-3' && t - (this._bt || 0) > 0.4) { this._bt = t; this.setState({ tick: t }); }
     if (this.fillT != null && t - this.fillT < 2.2) this.draw5();
     { const role = this.role(), G = this.guides[role]; Object.values(this.guides).forEach(g => { if (g !== G) g.visible = false; });
-      const gs = this.gs || (this.gs = { room: -1, p: 1, from: new THREE.Vector3(), land: 0, role }); if (gs.role !== role) { gs.role = role; gs.room = -1; }
-      const bub = this.bub.current, wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), sp = [-3.4, 3.7];
-      if (rk < 1 || rk > 7 || gs.hold > t) { G.visible = false; gs.room = -1; this.bubState = null; if (bub) bub.style.opacity = 0; }
-      else { const r = this.rooms[rk], sc = r.g.scale.x, tp = new THREE.Vector3(r.g.position.x + sp[0] * sc, r.g.position.y + 0.53 * sc, sp[1] * sc);
-        if (gs.room !== rk) { gs.from.copy(G.visible && gs.room >= 0 ? G.position : tp.clone().add(new THREE.Vector3(0, gs.hold ? 2.4 : 7, 0))); gs.room = rk; gs.p = 0; gs.far = Math.abs(tp.x - gs.from.x) > 1; }
-        G.visible = true; if (this.settleFrame) gs.p = 1; let fly = false, sq = 0, wave = 0;
-        if (gs.p < 1) { gs.p = Math.min(1, gs.p + dt / (gs.hold ? 0.45 : 1.15)); const e = gs.p, ee = e * e * (3 - 2 * e), far = gs.far && !gs.hold; G.position.lerpVectors(gs.from, tp, ee); G.position.y += Math.sin(Math.PI * e) * (far ? 8 : 3);
+      const inRoom = rk >= 1 && rk <= 7, gs = this.gs || (this.gs = { room: -1, p: 1, from: new THREE.Vector3(), land: 0, role, home: inRoom ? null : rk }); if (gs.role !== role) { gs.role = role; gs.room = -1; gs.home = inRoom ? null : rk; }
+      const bub = this.bub.current, wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), sp = [-3.4, 3.7], base = G.userData.base || (G.userData.base = G.scale.x);
+      // El personaje es uno solo: descansa en su pedestal de Inicio o en su lugar del Final y sale de ahí a acompañar las salas.
+      const rest = h => h === 0 ? this.lobby.find(o => o.id === role)?.fig : h === 8 ? this.fin?.[role]?.fig : null, wsc = this._gws || (this._gws = new THREE.Vector3());
+      const spot = (h, out) => { const f = rest(h); f.parent.updateWorldMatrix(true, false); return f.parent.localToWorld(h === 0 ? out.set(0, 0.3, 0) : out.copy(f.position)); };
+      const home = () => { gs.home = rk; gs.room = -1; G.visible = false; G.scale.setScalar(base); this.bubState = null; if (bub) bub.style.opacity = 0; const f = rest(rk); if (f && !this.settleFrame) this.pops.set(f, t); };
+      let tp = null, tsc = base;
+      if (inRoom) { if (!(gs.hold > t)) { const r = this.rooms[rk], sc = r.g.scale.x; tp = new THREE.Vector3(r.g.position.x + sp[0] * sc, r.g.position.y + 0.53 * sc, sp[1] * sc); } }
+      else if (gs.home !== rk) { const f = rest(rk); if (f && G.visible) { tp = spot(rk, new THREE.Vector3()); tsc = f.getWorldScale(wsc).x; } else gs.home = f ? rk : null; }
+      if (!tp) { G.visible = false; gs.room = -1; this.bubState = null; if (bub) bub.style.opacity = 0; }
+      else {
+        if (gs.room !== rk) { const h = gs.home, f = h != null && rest(h);
+          if (f) { spot(h, gs.from); gs.fromS = f.getWorldScale(wsc).x; gs.hold = 0; }
+          else { gs.from.copy(G.visible && gs.room >= 0 ? G.position : tp.clone().add(new THREE.Vector3(0, gs.hold ? 2.4 : 7, 0))); gs.fromS = G.visible ? G.scale.x : base; }
+          if (!inRoom) gs.hold = 0; gs.hl = !!f || !inRoom;
+          gs.home = null; gs.room = rk; gs.p = 0; gs.far = Math.abs(tp.x - gs.from.x) > 1; }
+        G.visible = true; if (this.settleFrame) { gs.p = 1; if (!inRoom) home(); } let fly = false, sq = 0, wave = 0;
+        if (gs.p < 1) { gs.p = Math.min(1, gs.p + dt / (gs.hold ? 0.45 : 1.15)); const e = gs.p, ee = e * e * (3 - 2 * e), far = gs.far && !gs.hold; G.position.lerpVectors(gs.from, tp, ee); G.position.y += Math.sin(Math.PI * e) * (far ? (gs.hl ? 5 : 8) : 3); G.scale.setScalar(gs.fromS + (tsc - gs.fromS) * ee);
           // Tras un cambio de rumbo el guía cae sobre su sala mientras esta se acomoda.
           if (gs.hold) G.position.copy(tp).setY(tp.y + 2.4 * (1 - ee) + 0.8 * Math.sin(Math.PI * e)); if (far) {
             const front = Math.max(5.7, gs.from.z, tp.z);
@@ -1592,14 +1605,18 @@ class Component extends DCLogic {
             G.position.z = e < 0.18 ? gs.from.z + (front - gs.from.z) * sm(e / 0.18)
               : e < 0.78 ? front : front + (tp.z - front) * sm((e - 0.78) / 0.22);
           }
-          G.rotation.y = Math.atan2(tp.x - gs.from.x, (tp.z - gs.from.z) || 0.001) - Math.PI / 4; fly = e > 0.08 && e < 0.92; if (gs.p >= 1) { gs.land = t; gs.hold = 0; } }
-        else { G.position.copy(tp); const since = t - gs.land; sq = since < 0.45 ? Math.sin(since / 0.45 * Math.PI) * (1 - since / 0.45) : 0; wave = since > 0.35 && since < 2.4 ? 1 : 0;
+          G.rotation.y = Math.atan2(tp.x - gs.from.x, (tp.z - gs.from.z) || 0.001) - Math.PI / 4; fly = e > 0.08 && e < 0.92; if (gs.p >= 1) { gs.hold = 0; if (inRoom) gs.land = t; else home(); } }
+        else { G.position.copy(tp); G.scale.setScalar(base); const since = t - gs.land; sq = since < 0.45 ? Math.sin(since / 0.45 * Math.PI) * (1 - since / 0.45) : 0; wave = since > 0.35 && since < 2.4 ? 1 : 0;
           const ch = this.cheer && t - this.cheer < 1.4 ? (t - this.cheer) / 1.4 : -1;
           if (ch >= 0) { G.position.y += Math.sin(Math.PI * ch) * 1.4; G.rotation.y = Math.PI / 4 + ch * Math.PI * 2; wave = 1; }
           else { const cmf = Math.atan2(this.cam.position.x - G.position.x, this.cam.position.z - G.position.z) - Math.PI / 4; let face = cmf; if (oc && oc.room === rk) { const w = this.anchorW(oc); if ((t % 6) < 1.8) face = Math.atan2(w.x - G.position.x, w.z - G.position.z) - Math.PI / 4; wave = wave || (Math.sin(t * 1.3) > 0.7 ? 1 : 0); } else { const ph = (t % 10) / 10; if (ph > 0.7 && ph < 0.85) face = cmf + 0.6; } G.rotation.y = wrap(G.rotation.y); G.rotation.y += wrap(face - G.rotation.y) * Math.min(1, dt * 4); } }
         this.animFig(G, t, { i: 0, wave, fly, squash: sq });
-        if (bub) { const v = G.position.clone(); v.y += 2.3 * G.scale.y; v.project(this.cam); const on = gs.p >= 1 && v.z < 1 && s.tut == null; const msg = this.cheer && t - this.cheer < 3.5 ? (this.cheerMsg || '¡Bien!') : this.say(role, rk);
-          this.bubState = { on, msg, ax: (v.x + 1) / 2 * window.innerWidth, ay: (1 - v.y) / 2 * window.innerHeight }; } } }
+        if (!inRoom) { this.bubState = null; if (bub) bub.style.opacity = 0; }
+        else if (bub) { const v = G.position.clone(); v.y += 2.3 * G.scale.y; v.project(this.cam); const on = gs.p >= 1 && v.z < 1 && s.tut == null; const msg = this.cheer && t - this.cheer < 3.5 ? (this.cheerMsg || '¡Bien!') : this.say(role, rk);
+          this.bubState = { on, msg, ax: (v.x + 1) / 2 * window.innerWidth, ay: (1 - v.y) / 2 * window.innerHeight }; } }
+      // Mientras acompaña las salas, su pedestal y su lugar del Final quedan vacíos.
+      this.lobby.forEach(o => { o.fig.visible = o.id !== role || gs.home === 0; });
+      if (this.fin) Object.keys(this.fin).forEach(k => { this.fin[k].fig.visible = k !== role || gs.home === 8; }); }
     this.asideBox = s.open ? document.querySelector('aside')?.getBoundingClientRect() : null;
     this.layoutPins(t, s);
     this.placeBubble();

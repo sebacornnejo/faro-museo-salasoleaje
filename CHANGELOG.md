@@ -1,5 +1,11 @@
 # Cambios de Sala del Oleaje 3D
 
+## Etapa K · Un solo personaje y tutorial estable
+
+- **Guía.** El personaje elegido ya no queda duplicado. Al pasar a la primera sala salta de su pedestal de Inicio, que queda vacío, y vuela a la sala. Al volver a Inicio regresa al pedestal. En el Final vuela a su lugar favorito, que hasta entonces lo espera vacío. Antes la figura del pedestal seguía en Inicio, y la del Final ya se veía desde la Sala 07, junto al guía.
+- **Tutorial.** Los cinco pasos comparten el alto de la tarjeta, así que el título y el botón «Siguiente» ya no saltan entre un paso y otro. Antes se movían hasta 44 px en escritorio y 74 px en móvil. En móvil la tarjeta entra completa en el ancho de la pantalla. En un teléfono apaisado ya no se corta: se desplaza por dentro y los botones quedan siempre a la vista.
+- **Fauna.** El primer avistamiento sigue llegando pronto. Después la ballena aparece cada 80 a 120 s y el pelícano cada 55 a 85 s, para que sigan siendo una sorpresa.
+
 ## Etapa J · Física, ambiente y sensación de juego
 
 - La física responde a las opciones de forma coherente:

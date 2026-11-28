@@ -35,10 +35,20 @@ El prompt registra 28,10 m sin mar de fondo para Temporal récord frente a 21,67
 
 La espuma donde los pilotes tocan el agua y las tres gaviotas también aparecen en Alta mar, así que esta vista ya no coincide píxel a píxel con la línea base. Los dos detalles son tenues, no tienen interacción y quedan detrás de las piezas. Si se prefiere conservar la vista original, se desactivan en `animateFx()` sin tocar el resto. [Capturas de la Etapa I](qa/REPORT.md).
 
+**Evaluación de la Etapa K: se mantienen.** Alta mar es el recorrido completo, y la vida alrededor del muelle refuerza la idea de un museo sobre el mar. La espuma deriva con el oleaje, así que también muestra hacia dónde va el mar sin agregar texto. La diferencia con la línea base sólo afecta la comparación de capturas. El visitante no la ve.
+
 ## Etapa J · Ola de Caro y laguna refractada
 
 La rompiente de Caro tiene una orientación fija para que la cámara vea la cara de la ola. Cuando Caro es la guía, la laguna muestra las olas refractadas hacia la playa, con las crestas paralelas a la orilla. Con los demás guías, la laguna sigue la dirección del viento y la del mar de fondo. Cada ola tarda un período pico en recorrer la cresta, acotado entre 5 y 13 s. Conviene que el oceanógrafo confirme si esta simplificación es aceptable para el texto del Final.
 
+**Evaluación de la Etapa K: se mantiene.** El Final es una escena de celebración, y la ola de Caro tiene que leerse como una ola surfeable desde la cámara fija. Si la laguna corriera en otra dirección, la ola parecería un error. La refracción que alinea las crestas con la orilla es real cerca de una playa, y el texto del Final no afirma nada que la contradiga. Queda abierta sólo la confirmación del oceanógrafo.
+
 ## Etapa J · Fauna ocasional
 
-La ballena, el pelícano y el cangrejo aparecen cada 30 a 75 s, en mar abierto. No aparecen durante el tutorial, con un panel abierto ni durante un cambio de rumbo. Los mejillones y percebes son fijos en algunos pilotes. Si se prefiere un museo más quieto, se desactivan en `animateFauna()`.
+La ballena, el pelícano y el cangrejo aparecen en mar abierto. No aparecen durante el tutorial, con un panel abierto ni durante un cambio de rumbo. Los mejillones y percebes son fijos en algunos pilotes. Si se prefiere un museo más quieto, se desactivan en `animateFauna()`.
+
+**Evaluación de la Etapa K: se mantiene, con otro ritmo.** En la Etapa J aparecía un animal grande cada 25 s en promedio, y así la sorpresa se vuelve rutina. Ahora el primer avistamiento llega pronto, para que se descubra: el pelícano entre los 12 y los 18 s y la ballena entre los 22 y los 32 s. Después se espacian: el pelícano cada 55 a 85 s y la ballena cada 80 a 120 s, con al menos 15 s entre uno y otro. En una visita de cinco minutos se ven unas tres ballenas y cuatro o cinco pelícanos. El cangrejo es chico y sólo se ve de cerca, así que conserva su ritmo de 14 a 24 s.
+
+## Etapa K · Un solo personaje
+
+El guía elegido es el mismo personaje del pedestal de Inicio y del lugar favorito del Final. Mientras acompaña las salas, su pedestal y su lugar del Final quedan vacíos. Al pasar de Inicio a la primera sala, salta del pedestal y vuela a la sala. Al volver, regresa al pedestal. En el Final vuela a su lugar: el mirador, el bote, la bandera o la tabla. Si se cambia de guía dentro de una sala, el nuevo guía baja del cielo y el anterior reaparece en su pedestal.
