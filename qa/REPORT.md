@@ -85,3 +85,16 @@ Codex y Brave comprobaron el crédito a 1366×800, 1920×1080, 1024×768, 390×8
 Se verificaron las nueve salas en los cinco tamaños, en Codex y Brave. Las cajas de los pines y sus etiquetas quedaron separadas entre sí y del encabezado, HUD y navegación. La prueba comprobó el HUD debajo del encabezado y el botón de la sala activa dentro del área visible de la barra. Los pines de la Sala 04 conservaron sus cuatro accesos en escritorio y móvil.
 
 El guía sale y entra por el frente abierto del muelle. Noto Sans carga solo los glifos griegos usados por el juego para los textos proporcionales. Brave comprobó la carga de la fuente. Three.js usa PCFShadowMap explícito y ambos navegadores cargaron la escena sin errores de consola en estas pruebas. [Comparación en Codex y Brave](after/etapa-d.jpg).
+
+## Etapa E · Rumbos
+
+Se comprobó el quinto paso del tutorial y el selector de encabezado en Codex y Brave. La etiqueta móvil usa «⛵» y el nombre del rumbo para reducir el ancho de la píldora. El cambio a Orilla desde la Sala 04 acerca el recorrido a la sala visible más próxima y cierra la pieza. Brave comprobó el sello de recorrido, el cierre del selector con Escape y al tocar afuera, el valor guardado al recargar y la prioridad de la URL. La API de depuración solo aparece con debug=1.
+
+| Rumbo | Salas numeradas | Piezas en ellas | Misiones | Sellos |
+| --- | ---: | ---: | ---: | ---: |
+| Orilla | 4 | 8 | 2 | 4 |
+| Rompiente | 6 | 17 | 5 | 6 |
+| Mar adentro | 7 | 21 | 6 | 7 |
+| Alta mar | 7 | 24 | 7 | 7 |
+
+Se comprobó que los carteles y la navegación numeran las salas consecutivamente. Las referencias a Sala 01 están disponibles donde aparecen. «La ola más rara» está disponible con Olas errantes desde Mar adentro. La mención del espectro de Sala 05 aparece en la fórmula direccional de Alta mar. El teclado y el parlante mantienen referencias al órgano físico cuando su pieza está oculta en el recorrido. [Comparación en Codex y Brave](after/etapa-e.jpg).

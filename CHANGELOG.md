@@ -1,5 +1,10 @@
 # Cambios de Sala del Oleaje 3D
 
+## Etapa E · Rumbos del recorrido
+
+- Incorpora Orilla, Rompiente, Mar adentro y Alta mar, con selección persistente en el tutorial y el encabezado.
+- Reubica las salas y filtra las piezas, misiones, sellos y pasos del pasaporte según el rumbo.
+
 ## Etapa D · Correcciones visuales
 
 - Separa los pines de las etiquetas vecinas y los controles del juego.
