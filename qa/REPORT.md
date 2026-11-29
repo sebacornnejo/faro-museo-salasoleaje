@@ -329,3 +329,24 @@ El tutorial apila sus cinco pasos en la misma celda, así que la tarjeta toma el
 La tarjeta usa `border-box`. En escritorio conserva sus 520 px de contenido. En móvil ya no se sale de la pantalla: antes quedaban 8 px afuera de cada lado.
 
 Las tres decisiones pendientes quedaron evaluadas en [DECISIONES.md](../DECISIONES.md). Se mantienen el ambiente de Alta mar y la laguna refractada de Caro. La fauna se mantiene con un ritmo más espaciado.
+
+## Etapa L · Fluidez, táctil y detalles por sala
+
+Cinco diagnósticos en paralelo revisaron el juego sala por sala: Inicio y Fin, Salas 01–03, Salas 04–07, táctil y kiosco, y fluidez. El resultado, con lo resuelto y lo pendiente, está en [EVALUACION.md](EVALUACION.md).
+
+[La ballena levanta la cola en V y el guía salta en una sola curva](after/etapa-l-feel.jpg)
+
+| Prueba | Resultado |
+|---|---|
+| Matriz de aserciones en Chromium, con paneles, en 1366 × 800, 390 × 844 y 768 × 1024 | 678 casos, 0 fallas |
+| La misma matriz en Brave, en 1366 × 800 y 390 × 844 | 256 casos, 0 fallas |
+| Guía cuadro a cuadro: Inicio → Sala 01 → Inicio y Sala 07 → Final → Sala 07, con Walter, Caro y Sergio | 369 cuadros por guía, sin duplicados |
+| Entrada directa a una sala, cambio de guía en una sala, cambio de rumbo, recorrido completo y cambio de guía en Inicio | 10 de 10 comprobaciones |
+| Primera visita a cada sala (cuadro más largo) | Antes: 813 ms en la Sala 01, 200 ms en la 06 y 150 ms en el Final. Ahora: 33–50 ms en todas, con todos los programas compilados al abrir. |
+| Primer toque que suena | Antes 109 ms; ahora 4 ms |
+| Pelícano en Inicio, Salas 03, 05 y 07 y el Final | Entra y sale fuera de cuadro y nunca atraviesa una sala |
+| Pellizco con dos dedos en 768 × 1024 | La escala queda en 1; antes llegaba a 5 |
+| Objetivos táctiles de cabecera, navegación y cerrar | Al menos 44 px |
+| Modo kiosco con tiempos cortos | Vuelve a Inicio con sellos, piezas vistas y controles a cero, guía por defecto y tutorial; «Seguir jugando» cancela el aviso |
+| Tutorial en 1366 × 800, 390 × 844 y 844 × 390 | Salto del título: 0 px entre los cinco pasos |
+| Consola | Sin errores ni advertencias |

@@ -52,3 +52,11 @@ La ballena, el pelícano y el cangrejo aparecen en mar abierto. No aparecen dura
 ## Etapa K · Un solo personaje
 
 El guía elegido es el mismo personaje del pedestal de Inicio y del lugar favorito del Final. Mientras acompaña las salas, su pedestal y su lugar del Final quedan vacíos. Al pasar de Inicio a la primera sala, salta del pedestal y vuela a la sala. Al volver, regresa al pedestal. En el Final vuela a su lugar: el mirador, el bote, la bandera o la tabla. Si se cambia de guía dentro de una sala, el nuevo guía baja del cielo y el anterior reaparece en su pedestal.
+
+## Etapa L · Para decidir antes de instalar en kiosco
+
+- **Three.js sin conexión.** Hoy Three.js, React y las fuentes se cargan desde internet. Un kiosco sin red estable no arrancaría el 3D. Se pueden incluir en el repositorio, a cambio de sumar unos megabytes al repositorio.
+- **Navegación por deslizamiento.** Cada sala ocupa una pantalla de desplazamiento y la vista puede quedar a medio camino entre dos salas. Un ajuste automático (scroll-snap) o un gesto de deslizar para cambiar de sala ayudaría en pantallas táctiles. Conviene probarlo en el equipo real, porque puede interferir con el cálculo de la sala actual.
+- **Interfaz en pantallas grandes.** En un kiosco de 1920 px varios textos miden 11–12 px. Se puede escalar toda la interfaz en pantallas anchas.
+- **Cabecera en teléfono.** En 390 px la cabecera ocupa tres filas. Se puede agrupar en un menú.
+- **Modo kiosco.** El reinicio por inactividad se activa solo con `?kiosco=1`, para no interrumpir a quien lee en la web. Los tiempos (90 s y aviso de 10 s) se pueden ajustar.

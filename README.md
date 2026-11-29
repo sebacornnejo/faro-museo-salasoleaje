@@ -28,6 +28,8 @@ Puedes cambiar de rumbo durante la visita desde la barra superior. Inicio y Fin 
 2. Abre [Sala del Oleaje 3D.dc.html](Sala%20del%20Oleaje%203D.dc.html) con un navegador compatible con WebGL. Mantén `support.js` en la misma carpeta.
 3. Si el navegador restringe la ejecución desde archivos locales, inicia un servidor con `python -m http.server 8000` en esa carpeta y abre `http://localhost:8000/Sala%20del%20Oleaje%203D.dc.html`.
 
+Para una pantalla táctil de museo, agrega `?kiosco=1` a la dirección. Tras 90 s sin uso, el faro pregunta «¿Sigues ahí?» y, si nadie responde, vuelve al inicio para el siguiente visitante.
+
 La versión actual usa conexión a internet para cargar React, ReactDOM, Babel, Three.js y las fuentes.
 
 ## Archivos del proyecto
@@ -38,6 +40,7 @@ La versión actual usa conexión a internet para cargar React, ReactDOM, Babel, 
 | [support.js](support.js) | Cargador del documento interactivo. |
 | [docs/img/](docs/img/) | Portada del museo y logotipos. |
 | [qa/REPORT.md](qa/REPORT.md) | Matriz de pruebas, capturas y comparación con el original. |
+| [qa/EVALUACION.md](qa/EVALUACION.md) | Evaluación sala por sala: lo resuelto y lo pendiente. |
 | [CHANGELOG.md](CHANGELOG.md) | Cambios por etapa. |
 | [DECISIONES.md](DECISIONES.md) | Propuestas y observaciones para revisión. |
 

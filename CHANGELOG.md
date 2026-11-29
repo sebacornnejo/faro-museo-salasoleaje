@@ -1,5 +1,45 @@
 # Cambios de Sala del Oleaje 3D
 
+## Etapa L · Fluidez, táctil y detalles por sala
+
+- **Guía.**
+  - **Salto.** Cada salto es una sola curva continua: el guía sale por el frente abierto de la sala, cruza y entra por el frente de la otra. Antes de saltar se agacha y gira hacia su destino. En el aire se estira al subir y se encoge al caer. Al aterrizar rebota con un sonido suave. Antes el trayecto tenía tres tramos que frenaban en cada esquina y el giro al despegar era instantáneo.
+  - **Navegación.** Con los botones de navegación el guía salta directo a la sala de destino. Si cambia de destino en el aire, conserva su velocidad. Antes, al recorrer varias salas, el vuelo se reiniciaba en cada una.
+  - **Arrastre.** Al arrastrar, el guía cambia de sala al pasar el 60 % del recorrido. Así no titubea entre dos salas.
+  - **Final.** En el tramo final el guía viaja montado en su sala mientras las salas forman el anillo. Desde ahí vuela en un arco visible hasta su lugar. Antes su lugar quedaba vacío y él entraba volando desde fuera de cuadro.
+  - **Cambio de personaje.** Al cambiar de personaje en plena visita, el anterior se despide con un salto hacia arriba y el nuevo cae en su lugar. En Inicio y en el Final, la figura nueva entra con un rebote.
+  - **Inicio.** Tocar a un personaje lo elige al instante, y su ficha queda como información.
+- **Fauna.**
+  - **Pelícano.** Entra y sale siempre fuera de cuadro, sin detenerse. Vuela paralelo al muelle o por un hueco entre salas, nunca a través de una, y al salir gana altura aleteando. Antes podía terminar su recorrido en medio de la pantalla, quedar suspendido y desaparecer.
+  - **Ballena.** Hace un solo movimiento continuo: asoma, sopla y rueda con la aleta. Después arquea el lomo y levanta la cola en V de frente a la cámara, goteando. Por último se desliza hacia abajo y deja una huella de espuma. Antes la cola aparecía suelta, como un gancho.
+- **Fluidez.**
+  - **Primera visita.** Los shaders se preparan al abrir, mientras se muestra «Preparando el mar…». La primera visita a cada sala ya no congela la imagen: antes la Sala 01 se detenía hasta 0,8 s.
+  - **Audio.** Se prepara en silencio con el primer gesto. El primer toque ya no se demora 0,1 s.
+  - **Cámara.** Sigue un resorte críticamente amortiguado: arranca suave, no rebota y se asienta en ~1 s.
+  - **Tina de la Sala 01.** Usa tablas precalculadas.
+  - **Pantallas grandes.** La resolución interna tiene un tope por área.
+- **Táctil.**
+  - **Zoom.** Ni el pellizco ni el doble toque hacen zoom de la página.
+  - **Toques.** Al tocar no hay resaltado azul, no se selecciona texto y no aparece el menú de mantener presionado.
+  - **Botones.** Todos tienen al menos 44 px de área de toque.
+  - **Deslizadores.** Son más fáciles de agarrar con el dedo.
+  - **Nombres de las piezas.** Aparecen al tocar, se ocultan solos y se esconden al cambiar de sala o abrir un panel.
+- **Kiosco.** Con `?kiosco=1`, tras 90 s sin interacción aparece «¿Sigues ahí?». Si nadie responde en 10 s, el museo vuelve al inicio con los sellos en cero. En este modo el logo no abre otra pestaña.
+- **Encuadre vertical.** En pantallas verticales la cámara se aleja para que la sala y el guía entren de lado a lado.
+- **Salas.**
+  - **Agua de los tanques.** El agua de la tina y de la pecera ya no sobresale del vidrio en un temporal.
+  - **Sala 01.** Tocar el agua salpica y suena. Los pines «Paleta» y «Boya» ya no se amontonan.
+  - **Sala 03.** El pin «Canal» está sobre el canal, y el faro también lo abre.
+  - **Sala 04.** El palo de «Olas errantes» y el asta tienen zonas de toque más grandes.
+  - **Sala 07.** El día del anillo sale del ángulo tocado.
+  - **Inicio.** Los pines ya no tapan las caras de los personajes.
+- **Textos.**
+  - **Sello.** El aviso dice «Sello 1 de 7». Antes mezclaba el número de sala con el conteo.
+  - **Globo del guía.** No toca los bordes de la pantalla.
+  - **Panel 3-3.** Los datos se leen desde el inicio.
+  - **Final.** La celebración aparece solo con todos los sellos.
+- **Evaluación.** El listado por sala está en [qa/EVALUACION.md](qa/EVALUACION.md), con lo resuelto y lo pendiente.
+
 ## Etapa K · Un solo personaje y tutorial estable
 
 - **Guía.** El personaje elegido ya no queda duplicado. Al pasar a la primera sala salta de su pedestal de Inicio, que queda vacío, y vuela a la sala. Al volver a Inicio regresa al pedestal. En el Final vuela a su lugar favorito, que hasta entonces lo espera vacío. Antes la figura del pedestal seguía en Inicio, y la del Final ya se veía desde la Sala 07, junto al guía.
