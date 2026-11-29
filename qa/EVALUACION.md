@@ -63,6 +63,8 @@ Medido con `qa/herramientas/auditoria-movil.cjs` (24 piezas con un panel abierto
 | M6 | media | En teléfonos lentos el faro podía perder fluidez. | ✅ | Salas lejanas fuera de cuadro sin dibujar, nitidez adaptable y modo liviano automático. |
 | M7 | baja | La primera vez, el niño puede no descubrir que la hoja se arrastra. | ⬜ | Propuesta: el tirador late una vez la primera vez que se abre una pieza. |
 | M8 | baja | En apaisado de 520–699 px de ancho la cabecera no cabe en una fila. | ⬜ | |
+| M9 | alta | El globo del guía y los números de las piezas se empujaban: pasaban de un lado a otro y parpadeaban. | ✅ | Etapa Ñ: el globo se ancla al lugar del guía y se queda quieto 1,5 s; los pines usan un tamaño fijo para sus choques; las mudanzas se deslizan. Saltos en 64 s de observación por tamaño: en apaisado, de 214 a 0 en el globo y de 506 a 12 en los pines (reubicaciones únicas cuando se compacta la tarjeta); en vertical, de 96 a 0 y de 186 a 0. |
+| M10 | alta | Al girar el teléfono, el guía saltaba de sala y se cerraba la pieza abierta. | ✅ | Etapa Ñ: el giro conserva la sala, la pieza y el lugar del guía (6 de 6 giros; antes 1 de 6). |
 
 ## Inicio
 

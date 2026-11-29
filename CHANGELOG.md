@@ -1,5 +1,13 @@
 # Cambios de Sala del Oleaje 3D
 
+## Etapa Ñ · Globo y pines quietos, y giro de pantalla sin saltos
+
+- **Globo y pines quietos.** En la segunda grabación del teléfono, el globo del guía y los números de las piezas se empujaban: pasaban de un lado a otro y parpadeaban. Había tres causas, ya corregidas:
+  - **Ancla del globo.** El globo se anclaba a la cabeza animada del guía, que sube y baja con sus gestos. Ahora se ancla a su lugar en la sala.
+  - **Pin que late.** El pin sugerido medía sus choques con el tamaño que tenía en cada momento de su latido. Al crecer, tocaba a su vecino y se mudaba. Ahora usa siempre el tamaño máximo, y un pin desplazado conserva su lugar mientras siga libre.
+  - **Cambios sin pausa.** Tras cambiar de lugar, el globo se queda quieto al menos 1,5 s, salvo que algo lo tape. Las mudanzas grandes del globo y de los pines se deslizan entre 0,18 y 0,45 s en vez de saltar.
+- **Giro de pantalla.** Al girar el teléfono, el faro conserva la misma sala, la pieza abierta y el lugar del guía. Antes, como cada sala ocupa una pantalla de alto, la misma posición caía dos o tres salas más adelante y el guía saltaba de sala.
+
 ## Etapa N · Teléfonos: la pieza siempre a la vista
 
 Revisé la grabación de pantalla hecha en un teléfono Android y medí cada pieza con una auditoría de oclusión. La auditoría queda en `qa/herramientas/auditoria-movil.cjs`.

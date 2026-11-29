@@ -392,3 +392,32 @@ Auditoría de oclusión (`qa/herramientas/auditoria-movil.cjs`), con un panel ab
 | Tutorial en 1366 × 800, 390 × 844 y 844 × 390 | Salto del título: 0 px |
 | Rendimiento en un teléfono emulado (412 × 780, DPR 2,6) | 60 fps estables; antes, 45–58 |
 | CPU 6 veces más lenta | La nitidez baja de 2 a 1, se activa el modo liviano y los cuadros pasan de 3–4 a 5–7 fps |
+
+## Etapa Ñ · Globo y pines quietos, y giro de pantalla sin saltos
+
+Revisé la segunda grabación del teléfono a 8 cuadros por segundo. El globo saltaba cada segundo entre dos lugares y un pin se corría al ritmo de su latido.
+
+Estabilidad del globo y de los pines, medida cuadro a cuadro durante 64 s por tamaño (2 guías × 4 salas × 8 s). Un salto es moverse más de 60 px de un cuadro al siguiente:
+
+| Tamaño | Antes: saltos del globo / de los pines | Ahora |
+|---|---|---|
+| 412 × 780, vertical | 96 / 186 | 0 / 0 |
+| 844 × 380, apaisado | 214 / 506 | 0 / 12 |
+| 1366 × 800, escritorio | 0 / 2 | 0 / 0 |
+
+Ambas versiones se midieron igual. Ahora solo quedan uno o dos cambios de lugar por sala, casi todos suaves. Los 12 saltos de pines en apaisado son reubicaciones únicas: cuando la tarjeta de misión se compacta, el pin sale directo de su zona en vez de deslizarse por encima de ella.
+
+Giro de pantalla (vertical → apaisado → vertical) con una pieza abierta en Inicio, las Salas 01, 03, 05 y 07 y el Final:
+
+| Versión | Giros que conservan sala, pieza y guía |
+|---|---|
+| Etapa N | 1 de 6. Desde la Sala 03 llegaba a la 06; desde la 05, al Final. |
+| Etapa Ñ | 6 de 6 |
+
+| Prueba | Resultado |
+|---|---|
+| Matriz de aserciones en Chromium, con paneles, en 1366 × 800, 1920 × 1080, 390 × 844 y 844 × 390 | 904 casos, 0 fallas. En móvil (390 × 844, 844 × 390 y 768 × 1024): 678 casos, 0 fallas en dos corridas seguidas |
+| La misma matriz en Brave, en 1366 × 800 y 390 × 844 | 256 casos, 0 fallas |
+| Guía: entrada directa, cambios de guía y de rumbo, recorrido completo | 10 de 10 comprobaciones. Sin duplicados con los cuatro guías |
+| Auditoría de oclusión con panel abierto | 24 de 24 piezas visibles en 390 × 700, 844 × 340 y 1366 × 800; menú de rumbo siempre encima |
+| Doble clic (`file://`) sin red | Carga sin errores ni solicitudes externas |
