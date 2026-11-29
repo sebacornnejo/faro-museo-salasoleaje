@@ -368,3 +368,27 @@ Cinco diagnósticos en paralelo revisaron el juego sala por sala: Inicio y Fin, 
 | Escala de la interfaz | 1 en 1366 × 800, 1280 × 720 y 390 × 844; 1,02 en 1440 × 900; 1,2 en 1080 × 1920; 1,29 en 1920 × 1080; 1,67 en 2560 × 1440; 2 en 3840 × 2160. El panel queda siempre entre la cabecera y la barra, sin desbordes. |
 | Teléfono 390 × 844 | Cabecera de 138 a 86 px; tarjeta de misión de 186 a 44 px a los 5 s |
 | Tutorial en 1366 × 800, 390 × 844 y 844 × 390 | Salto del título: 0 px |
+
+## Etapa N · Teléfonos: la pieza siempre a la vista
+
+Revisé la grabación de pantalla de un teléfono Android cuadro a cuadro. La grabadora toma 24 cuadros por segundo y el faro alcanzó ese tope casi todo el tiempo; solo bajó en los giros de pantalla y con paneles abiertos. Los problemas eran de interfaz: la hoja tapaba la animación y el menú de rumbo quedaba debajo del panel.
+
+Auditoría de oclusión (`qa/herramientas/auditoria-movil.cjs`), con un panel abierto en cada una de las 24 piezas de Alta mar:
+
+| Tamaño | Piezas con su animación visible | 3D libre con panel | Menú de rumbo encima, con panel |
+|---|---|---|---|
+| 390 × 700, táctil | 10 → 24 de 24 | 15 % → 41 % | 3 → 4 de 4 |
+| 412 × 780, táctil | 13 → 24 de 24 | 14 % → 41 % | 4 de 4 |
+| 360 × 640, táctil | 6 → 24 de 24 | 20 % → 40 % | 0 → 4 de 4 |
+| 844 × 340, apaisado | 16 → 24 de 24 | 39 % → 50 % | 0 → 4 de 4 |
+| 1366 × 800, escritorio | 24 de 24 | 63 % (igual) | 0 → 4 de 4 |
+
+| Prueba | Resultado |
+|---|---|
+| Matriz de aserciones en Chromium, con paneles, en 1366 × 800, 390 × 844, 1920 × 1080, 768 × 1024 y 844 × 390 | 1130 casos, 0 fallas |
+| La misma matriz en Brave, en 1366 × 800 y 390 × 844 | 256 casos, 0 fallas |
+| Guía: entrada directa, cambios de guía y de rumbo, recorrido completo | 10 de 10 comprobaciones. Sin duplicados con los cuatro guías |
+| Doble clic (`file://`) sin red | Carga sin errores ni solicitudes externas |
+| Tutorial en 1366 × 800, 390 × 844 y 844 × 390 | Salto del título: 0 px |
+| Rendimiento en un teléfono emulado (412 × 780, DPR 2,6) | 60 fps estables; antes, 45–58 |
+| CPU 6 veces más lenta | La nitidez baja de 2 a 1, se activa el modo liviano y los cuadros pasan de 3–4 a 5–7 fps |

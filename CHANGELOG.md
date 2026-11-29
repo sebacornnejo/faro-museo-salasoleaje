@@ -1,5 +1,22 @@
 # Cambios de Sala del Oleaje 3D
 
+## Etapa N · Teléfonos: la pieza siempre a la vista
+
+Revisé la grabación de pantalla hecha en un teléfono Android y medí cada pieza con una auditoría de oclusión. La auditoría queda en `qa/herramientas/auditoria-movil.cjs`.
+
+- **Menús siempre encima.** El menú de rumbo queda sobre el panel, la tarjeta y los demás elementos. Antes, con un panel abierto, sus opciones quedaban debajo, también en escritorio.
+- **Modo lectura en vertical.** Con una pieza abierta, la tarjeta de misión y la barra de salas se ocultan y la cabecera queda en una fila. La pieza sigue a la vista sobre la hoja.
+- **Hoja de tres alturas.** La hoja tiene tirador y tres alturas: «mirar», «medio» (por defecto) y «leer». Se arrastra con el dedo y un toque en el tirador alterna entre mirar y medio. Si el niño toca el 3D, la hoja baja sola para que vea la escena. Las alturas usan el alto visible real, aunque cambie la barra del navegador.
+- **Teléfono apaisado.** El panel va al costado derecho, angosto y a toda la altura. La cámara se aleja para que la sala entre de arriba abajo.
+- **Cámara.** Centra la pieza en el área que la interfaz deja libre, medida en pantalla.
+- **Globo del guía.** Con una pieza abierta en pantallas chicas, el globo no aparece, porque el panel ya trae el recuadro del guía.
+- **Cierre.** Al cerrar, la hoja ya no baja vacía.
+- **Rendimiento.**
+  - **Salas lejanas.** Las que están a más de dos salas no se actualizan ni se dibujan.
+  - **Equipos lentos.** Si el equipo no sostiene ~40 fps, el faro baja la nitidez de a pasos y pasa a un modo liviano: el mar se recalcula cada dos cuadros y solo se animan las salas que se ven. La nitidez se recupera cuando sobra margen.
+  - **Medición.** En un teléfono emulado ahora va a 60 fps estables; antes, entre 45 y 58.
+- **Barra de gestos.** La hoja y la barra de salas respetan el margen de la barra de gestos del teléfono.
+
 ## Etapa M · Sin internet, en la web y con personajes propios
 
 - **Sin internet.** El faro funciona sin conexión, tanto con doble clic sobre el HTML como servido por la web. React, ReactDOM, Three.js y las tipografías viajan en `vendor/` y `fonts/` con sus licencias. Al cargar ya no se hace ninguna solicitud a otros sitios.

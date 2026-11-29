@@ -12,3 +12,6 @@ _orig/
 *_v1.*
 qa_harness_playwright.py
 PROMPT_Codex_rumbos.md
+# Grabaciones de pruebas en dispositivos: quedan solo en la carpeta local o de Drive
+*.mp4
+*.mov

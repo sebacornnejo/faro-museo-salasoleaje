@@ -49,6 +49,21 @@ Para anotar algo nuevo, agrega una fila en la sala que corresponda con el siguie
 | T12 | baja | El logo abría otra pestaña y sacaba al visitante del kiosco. | ✅ | En modo kiosco el logo no es un enlace. |
 | V1 | alta | En pantallas verticales (kiosco o tablet en retrato) la sala, los carteles y el guía quedaban cortados. | 🔶 | La cámara se aleja según la proporción de la pantalla. Falta reducir el panel en retrato (hoy ~58 %) y colapsar la tarjeta de misión. |
 
+## Teléfonos · Etapa N
+
+Medido con `qa/herramientas/auditoria-movil.cjs` (24 piezas con un panel abierto).
+
+| ID | Sev. | Qué pasaba | Estado | Cómo quedó / nota |
+|---|---|---|---|---|
+| M1 | alta | En vertical, con una pieza abierta, la animación quedaba tapada: solo se veían 10 de 24 piezas y un 15 % de 3D libre. | ✅ | Modo lectura, hoja de tres alturas y cámara centrada en la pieza: 24 de 24 piezas y ~41 % de 3D libre. |
+| M2 | alta | En apaisado la hoja tapaba toda la pantalla y la sala se veía cortada. | ✅ | Panel lateral angosto y cámara alejada: 24 de 24 piezas y 50 % de 3D libre. |
+| M3 | alta | El menú de rumbo quedaba debajo del panel y de la tarjeta, también en escritorio. | ✅ | Siempre encima (4 de 4 opciones en todos los tamaños). |
+| M4 | media | Al cerrar una pieza la hoja bajaba vacía. | ✅ | El contenido se mantiene durante la salida. |
+| M5 | media | El globo del guía se montaba sobre los pines con una pieza abierta. | ✅ | En pantallas chicas se oculta mientras la pieza está abierta. |
+| M6 | media | En teléfonos lentos el faro podía perder fluidez. | ✅ | Salas lejanas fuera de cuadro sin dibujar, nitidez adaptable y modo liviano automático. |
+| M7 | baja | La primera vez, el niño puede no descubrir que la hoja se arrastra. | ⬜ | Propuesta: el tirador late una vez la primera vez que se abre una pieza. |
+| M8 | baja | En apaisado de 520–699 px de ancho la cabecera no cabe en una fila. | ⬜ | |
+
 ## Inicio
 
 | ID | Sev. | Qué pasaba | Estado | Cómo quedó / nota |
