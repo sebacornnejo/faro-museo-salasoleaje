@@ -60,3 +60,16 @@ El guía elegido es el mismo personaje del pedestal de Inicio y del lugar favori
 - **Interfaz en pantallas grandes.** En un kiosco de 1920 px varios textos miden 11–12 px. Se puede escalar toda la interfaz en pantallas anchas.
 - **Cabecera en teléfono.** En 390 px la cabecera ocupa tres filas. Se puede agrupar en un menú.
 - **Modo kiosco.** El reinicio por inactividad se activa solo con `?kiosco=1`, para no interrumpir a quien lee en la web. Los tiempos (90 s y aviso de 10 s) se pueden ajustar.
+
+## Etapa M · Resueltas y abiertas
+
+Resueltas en esta etapa:
+- **Three.js sin conexión.** El faro funciona sin internet.
+- **Interfaz en pantallas grandes.** Escala sola según el tamaño de la pantalla.
+- **Cabecera en teléfono.** Ocupa dos filas como máximo.
+
+Sobre el **modo kiosco**: un kiosco es una pantalla táctil fija en un museo o una sala, que usan muchas personas una tras otra. `?kiosco=1` solo agrega el reinicio por inactividad, para que el siguiente niño empiece desde el principio. En la web normal no se activa.
+
+Siguen abiertas:
+- **Navegación por deslizamiento.** Un ajuste automático entre salas para pantallas táctiles. Conviene probarlo en el equipo real.
+- **Servidor propio.** El faro tendrá su servidor y se abrirá desde la web de PlayaConCiencia. Mientras tanto, la versión de prueba vive en el portafolio del autor.

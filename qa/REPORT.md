@@ -350,3 +350,21 @@ Cinco diagnósticos en paralelo revisaron el juego sala por sala: Inicio y Fin, 
 | Modo kiosco con tiempos cortos | Vuelve a Inicio con sellos, piezas vistas y controles a cero, guía por defecto y tutorial; «Seguir jugando» cancela el aviso |
 | Tutorial en 1366 × 800, 390 × 844 y 844 × 390 | Salto del título: 0 px entre los cinco pasos |
 | Consola | Sin errores ni advertencias |
+
+## Etapa M · Sin internet, en la web y con personajes propios
+
+[Llegadas con personalidad y la interfaz en teléfono, antes y después](after/etapa-m.jpg)
+
+| Prueba | Resultado |
+|---|---|
+| Doble clic (`file://`) con toda la red bloqueada, en Chromium y Brave | Carga en 2,7–4,8 s sin errores, con 9 tipografías cargadas y 0 solicitudes externas |
+| Servido por http con la red externa bloqueada | Igual que con red: mismas tipografías y mismo aspecto |
+| Versión publicada en GitHub Pages: clic en la ficha del portafolio | Abre una pestaña nueva y carga en ~3 s. Todas las solicitudes van a `sebacornnejo.github.io` y la consola queda sin errores (Chromium y Brave) |
+| Comprobaciones del guía contra el sitio publicado | 10 de 10 |
+| Matriz de aserciones en Chromium, con paneles, en 1366 × 800, 390 × 844, 1920 × 1080 y 768 × 1024 | 904 casos, 0 fallas |
+| La misma matriz en Brave, en 1366 × 800 y 390 × 844 | 256 casos, 0 fallas |
+| Matriz con la interfaz escalada en 1366 × 800, 390 × 844, 1920 × 1080 y 2560 × 1440 (antes de sumar personalidades y teléfono) | 904 casos, 0 fallas. Con el ajuste de teléfono, en 390 × 844, 768 × 1024 y 844 × 390: 678 casos, 0 fallas |
+| Guía cuadro a cuadro con las personalidades nuevas | 10 de 10 comprobaciones. Sin duplicados con Walter, Claudia, Caro y Sergio |
+| Escala de la interfaz | 1 en 1366 × 800, 1280 × 720 y 390 × 844; 1,02 en 1440 × 900; 1,2 en 1080 × 1920; 1,29 en 1920 × 1080; 1,67 en 2560 × 1440; 2 en 3840 × 2160. El panel queda siempre entre la cabecera y la barra, sin desbordes. |
+| Teléfono 390 × 844 | Cabecera de 138 a 86 px; tarjeta de misión de 186 a 44 px a los 5 s |
+| Tutorial en 1366 × 800, 390 × 844 y 844 × 390 | Salto del título: 0 px |

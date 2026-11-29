@@ -1,5 +1,23 @@
 # Cambios de Sala del Oleaje 3D
 
+## Etapa M · Sin internet, en la web y con personajes propios
+
+- **Sin internet.** El faro funciona sin conexión, tanto con doble clic sobre el HTML como servido por la web. React, ReactDOM, Three.js y las tipografías viajan en `vendor/` y `fonts/` con sus licencias. Al cargar ya no se hace ninguna solicitud a otros sitios.
+- **En la web.** Hay una versión de prueba publicada en GitHub Pages dentro del portafolio del autor (`/portfoliog/sala-del-oleaje/`). La ficha «Sala del Oleaje» de la sección *In development* la abre en una pestaña nueva. La página tiene título y descripción.
+- **Pantallas de todos los tamaños.**
+  - **Pantallas grandes.** La interfaz crece en proporción según el área de la pantalla: 1 en portátiles, tablets y teléfonos, 1,29 en 1920 × 1080 y hasta 2 en 4K, también en vertical. Los pines, el globo del guía y los nombres de las piezas crecen con ella, y la cámara deja lugar al panel según su tamaño real.
+  - **Teléfonos.** La cabecera ocupa como máximo dos filas, antes tres. La tarjeta de misión se reduce a una línea a los 5 s o al tocar el 3D, y se vuelve a abrir al tocarla. En 390 × 844 la interfaz superior pasa de 324 a 130 px.
+- **Personajes con personalidad.**
+  - **Salto.** Cada guía salta a su manera:
+    - Walter, más bajo y comedido, cuidando su libreta.
+    - Claudia, firme, aterrizando estable como en cubierta.
+    - Caro, con la tabla bajo los pies y los brazos abiertos.
+    - Sergio, con voltereta o giro y un rebotito extra.
+  - **Llegada a una sala.** Ya no saludan siempre igual. Cada uno tiene cuatro reacciones y nunca repite la anterior: mirar o señalar la pieza principal, anotar (Walter), hacer visera hacia el horizonte o revisar la tablet (Claudia), shaka o saltitos (Caro), aplaudir o asombrarse (Sergio). El saludo a la cámara queda para la primera sala.
+  - **Reposo.** Gestos pequeños con tiempos irregulares y propios de cada uno. Con viento fuerte se afirman, y Sergio se sujeta el sombrero.
+  - **Inicio.** El elegido celebra y luego se calma. Los otros tres lo miran, reaccionan y siguen vivos a destiempo.
+  - **Final.** Cada uno tiene gestos propios en su lugar favorito, con transiciones suaves.
+
 ## Etapa L · Fluidez, táctil y detalles por sala
 
 - **Guía.**

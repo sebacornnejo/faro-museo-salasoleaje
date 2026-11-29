@@ -25,12 +25,14 @@ Puedes cambiar de rumbo durante la visita desde la barra superior. Inicio y Fin 
 ## Abrir el faro en tu equipo
 
 1. Descarga el repositorio con **Code → Download ZIP** y descomprime la carpeta.
-2. Abre [Sala del Oleaje 3D.dc.html](Sala%20del%20Oleaje%203D.dc.html) con un navegador compatible con WebGL. Mantén `support.js` en la misma carpeta.
-3. Si el navegador restringe la ejecución desde archivos locales, inicia un servidor con `python -m http.server 8000` en esa carpeta y abre `http://localhost:8000/Sala%20del%20Oleaje%203D.dc.html`.
+2. Abre [Sala del Oleaje 3D.dc.html](Sala%20del%20Oleaje%203D.dc.html) con doble clic en un navegador compatible con WebGL. Mantén `support.js`, `vendor/` y `fonts/` en la misma carpeta.
+3. También puedes servir la carpeta con `python -m http.server 8000` y abrir `http://localhost:8000/Sala%20del%20Oleaje%203D.dc.html`.
 
 Para una pantalla táctil de museo, agrega `?kiosco=1` a la dirección. Tras 90 s sin uso, el faro pregunta «¿Sigues ahí?» y, si nadie responde, vuelve al inicio para el siguiente visitante.
 
-La versión actual usa conexión a internet para cargar React, ReactDOM, Babel, Three.js y las fuentes.
+Funciona sin conexión a internet: React, ReactDOM, Three.js y las fuentes viajan con el proyecto. La interfaz se adapta sola al tamaño de la pantalla, desde un teléfono hasta una pantalla 4K.
+
+Hay una versión de prueba en línea en el [portafolio del autor](https://sebacornnejo.github.io/portfoliog/sala-del-oleaje/). Más adelante el faro-museo tendrá su propio servidor y se abrirá desde la web de PlayaConCiencia.
 
 ## Archivos del proyecto
 
@@ -38,6 +40,8 @@ La versión actual usa conexión a internet para cargar React, ReactDOM, Babel, 
 | --- | --- |
 | [Sala del Oleaje 3D.dc.html](Sala%20del%20Oleaje%203D.dc.html) | Faro-museo, salas y simulación. |
 | [support.js](support.js) | Cargador del documento interactivo. |
+| [vendor/](vendor/) | React, ReactDOM y Three.js locales, con sus licencias. |
+| [fonts/](fonts/) | Tipografías locales (licencia OFL). |
 | [docs/img/](docs/img/) | Portada del museo y logotipos. |
 | [qa/REPORT.md](qa/REPORT.md) | Matriz de pruebas, capturas y comparación con el original. |
 | [qa/EVALUACION.md](qa/EVALUACION.md) | Evaluación sala por sala: lo resuelto y lo pendiente. |

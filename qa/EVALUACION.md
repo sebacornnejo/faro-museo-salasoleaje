@@ -20,7 +20,7 @@ Para anotar algo nuevo, agrega una fila en la sala que corresponda con el siguie
 | F6 | media | En pantallas grandes con DPR 2 caía a 30 fps. | ✅ | La resolución interna tiene un tope por área (~2,6 MP). |
 | F7 | baja | Los pines miden el DOM en cada cuadro (~0,3 ms). | ⬜ | Guardar las medidas y recalcularlas solo al cambiar el tamaño o el panel. |
 | F10 | baja | La malla del mar cuesta 2,5–3 ms en las Salas 05–08. | ⬜ | En el Fin, actualizarla cada 2 cuadros. |
-| F11 | baja | Three.js se baja de unpkg: sin red, el kiosco no arranca el 3D. | ⬜ | Decisión pendiente (ver DECISIONES.md). |
+| F11 | alta | Three.js, React y las fuentes se bajaban de internet: sin red no arrancaba el 3D. | ✅ | Etapa M: todo viaja con el proyecto y funciona sin conexión, con doble clic o por web. |
 
 ## Global · guía (vuelo entre salas)
 
@@ -30,6 +30,7 @@ Para anotar algo nuevo, agrega una fila en la sala que corresponda con el siguie
 | G2 | alta | Al recorrer varias salas seguidas el vuelo se reiniciaba en cada una y avanzaba a tirones. | ✅ | Con los botones de navegación salta directo a la sala de destino. Si cambia de destino en el aire, conserva la velocidad que traía. |
 | G3 | media | Al arrastrar despacio cerca de la mitad entre dos salas, el guía titubeaba entre ellas. | ✅ | Histéresis: solo cambia de sala cuando se pasa el 60 % del recorrido. |
 | G4 | media | Al cambiar de personaje en plena visita, el anterior desaparecía de golpe y el nuevo caía del cielo. | ✅ | El anterior se despide con un salto hacia arriba y el nuevo cae en su lugar. En Inicio y en el Fin, la figura nueva hace un rebote. |
+| G5 | alta | Los cuatro guías se movían igual y saludaban igual en cada sala. | ✅ | Etapa M: salto, llegadas (4 reacciones sin repetir), reposo y gestos de Inicio y Fin propios de cada personaje. |
 
 ## Global · táctil y kiosco
 
@@ -41,8 +42,8 @@ Para anotar algo nuevo, agrega una fila en la sala que corresponda con el siguie
 | T4 | media | Cada sala son 100vh de desplazamiento y sin ajuste la vista puede quedar a medio camino. | ⬜ | El ajuste automático (scroll-snap) puede romper el cálculo de la sala actual; pendiente de prueba en kiosco real. |
 | T5 | media | Los nombres de las piezas 3D solo aparecían con el mouse. | ✅ | Aparecen también al tocar, se ocultan solos y se esconden al cambiar de sala o abrir un panel. |
 | T6 | media | Resaltado azul al tocar, texto seleccionable y menú al mantener presionado. | ✅ | Nada de eso; los botones se hunden levemente al tocarlos. |
-| T7 | media | En el teléfono la cabecera ocupa 3 filas (136 px). | ⬜ | Agrupar personajes, rumbo y fórmulas en un menú. |
-| T8 | media | En un kiosco de 1920 px los textos de 11–12 px no se leen a 60 cm. | ⬜ | Escalar la interfaz en pantallas anchas. |
+| T7 | media | En el teléfono la cabecera ocupaba 3 filas (138 px). | ✅ | Etapa M: dos filas como máximo (86 px). La tarjeta de misión se reduce a una línea a los 5 s. |
+| T8 | media | En un kiosco de 1920 px los textos de 11–12 px no se leían a 60 cm. | ✅ | Etapa M: la interfaz crece sola según el área de la pantalla (1,29 en 1920 × 1080, hasta 2 en 4K). |
 | T9 | media | Los deslizadores medían 16 px de alto. | ✅ | Zona de agarre de ~32 px y perilla de ~28 px. |
 | T10 | baja | En tablet el panel tapa ~59 % y la navegación flota sobre su borde. | ⬜ | |
 | T12 | baja | El logo abría otra pestaña y sacaba al visitante del kiosco. | ✅ | En modo kiosco el logo no es un enlace. |
@@ -57,7 +58,7 @@ Para anotar algo nuevo, agrega una fila en la sala que corresponda con el siguie
 | W1 | alta | La cola de la ballena aparecía suelta, como un gancho, separada del cuerpo. | ✅ | Un movimiento continuo: asoma, sopla, rueda con la aleta, arquea el lomo y levanta la cola en V de frente a la cámara, goteando. Después se desliza y deja una huella de espuma. |
 | IF3 | media | El elegido solo se distingue por un aro tenue. | ⬜ | Aro más marcado o una estrella. |
 | IF4 | media | El pin pasa a verde con solo abrir la ficha y se lee como «elegido». | ⬜ | Separar «visto» de «elegido». |
-| IF6 | baja | Solo el elegido saluda; los otros tres casi no se mueven. | ⬜ | Saludo breve rotativo. |
+| IF6 | baja | Solo el elegido saludaba; los otros tres casi no se movían. | ✅ | Etapa M: los tres miran al elegido, reaccionan y siguen vivos a destiempo. |
 
 ## Sala 01 · Tú mueves el mar
 
